@@ -652,7 +652,7 @@
                 </a>
 
                 <a href="locacao-notebooks.html" class="mega-menu__item svc-notes"
-                   data-img="img/menu/menu-notebooks.png"
+                   data-img="img/menu/menu-notebooks.webp"
                    data-badge="EQUIPAMENTOS DE TI"
                    data-title="Locação de Notebooks"
                    data-desc="Laptops corporativos e desktops sob medida para alta produtividade da sua equipe.">
@@ -669,7 +669,7 @@
                 </a>
 
                 <a href="locacao-mobile.html" class="mega-menu__item svc-mobile"
-                   data-img="img/menu/menu-mobile.jpg"
+                   data-img="img/menu/menu-mobile.webp"
                    data-badge="OPERAÇÃO ÁGIL"
                    data-title="Locação de Mobiles"
                    data-desc="Tablets e smartphones preparados para equipes externas, vendas e logística.">
@@ -686,7 +686,7 @@
                 </a>
 
                 <a href="outsourcing-automacao.html" class="mega-menu__item svc-auto"
-                   data-img="img/menu/menu-automacao.png"
+                   data-img="img/menu/menu-automacao.webp"
                    data-badge="AUTOMAÇÃO COMERCIAL"
                    data-title="Outsourcing Automação"
                    data-desc="Terminais inteligentes, leitores e totens para agilidade no atendimento e vendas.">
@@ -1161,6 +1161,21 @@
     .then(r => r.text())
     .then(d => { document.getElementById('footer-container').innerHTML = d; })
     .catch(() => {});
+
+  // Pré-carrega as imagens do mega menu em cache para troca instantânea
+window.addEventListener('DOMContentLoaded', () => {
+  const menuImages = [
+    'img/menu/menu-impressao.webp',
+    'img/menu/menu-notebooks.webp',
+    'img/menu/menu-mobile.webp',
+    'img/menu/menu-automacao.webp'
+  ];
+  menuImages.forEach(src => {
+    const img = new Image();
+    img.src = src;
+  });
+});
+  
 </script>
 
 </body>
