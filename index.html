@@ -99,11 +99,60 @@
   .menu-toggle span { width: 26px; height: 3px; background: var(--text-dark); border-radius: 2px; transition: 0.3s; }
 
   /* ===== HERO & GRID ===== */
+  /* Hero 100% Full Width com Cobertura Total */
   .hero {
-    position: relative; min-height: 100vh;
-    display: flex; align-items: center;
-    padding: 140px 0 80px;
+    position: relative;
+    width: 100%;
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    background: url('img/hero/fundo-hero.png') no-repeat center center;
+    background-size: cover;
+    background-attachment: scroll; /* Garante cobertura sem falhas de renderização */
+    padding: 100px 0 60px;
     overflow: hidden;
+  }
+    /* Overlay escuro cobrindo todo o fundo */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(8, 14, 28, 0.88) 0%, rgba(8, 14, 28, 0.72) 60%, rgba(8, 14, 28, 0.85) 100%);
+    z-index: 1;
+  }
+    /* Container centralizado com margens generosas */
+  .hero-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 40px; /* Respiro elegante das bordas laterais */
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 40px;
+  }
+    /* Bloco de texto com respiro e harmonia visual */
+  .hero-content {
+    max-width: 620px;
+    padding-left: 10px; /* Garante que não cole na borda */
+  }
+    .hero-content h1 {
+    font-size: clamp(2.3rem, 3.6vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: #ffffff;
+    margin-bottom: 22px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-content p {
+    font-size: 1.08rem;
+    line-height: 1.68;
+    color: #cbd5e1;
+    margin-bottom: 36px;
+    max-width: 560px; /* Mantém o parágrafo em bloco harmônico, sem esticar demais */
   }
   .hero__bg {
     position: absolute; inset: 0; z-index: 0;
@@ -193,29 +242,28 @@
     filter: drop-shadow(0 0 6px #38bdf8);
   }
 
-  /* Centro do Hub */
-  /* Centro do Hub com Logotipo */
+  /* Centro do Hub - Logo maior e bem aproveitado */
   .hub-center {
     position: absolute;
     z-index: 4;
-    width: 124px;
-    height: 124px;
+    width: 130px;
+    height: 130px;
     border-radius: 50%;
-    background: radial-gradient(circle, #0f172a 0%, #030712 100%);
-    border: 3px solid rgba(59, 130, 246, 0.6);
-    box-shadow: 0 0 30px rgba(59, 130, 246, 0.4), inset 0 0 15px rgba(59, 130, 246, 0.3);
+    background: radial-gradient(circle, #0c1222 0%, #030712 100%);
+    border: 3px solid rgba(59, 130, 246, 0.65);
+    box-shadow: 0 0 35px rgba(59, 130, 246, 0.45), inset 0 0 18px rgba(59, 130, 246, 0.35);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 18px;
+    padding: 10px; /* Menor respiro para o logo crescer */
   }
 
   .hub-center img {
-    width: 100%;
+    width: 90%;
     height: auto;
-    max-height: 52px;
+    max-height: 82px; /* Liberado para preencher o miolo */
     object-fit: contain;
-    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
   }
 
   .hub-center::before {
