@@ -14,33 +14,33 @@
     --primary-dark: #1e3a8a;
     --accent: #f97316;
     --accent-hover: #ea580c;
-    --bg-light: #f8fafc;
+    --bg-dark: #080e1c;
     --bg-white: #ffffff;
     --text-dark: #1e293b;
     --text-gray: #64748b;
     --text-light: #94a3b8;
     --border: #e2e8f0;
-    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
-    --shadow-md: 0 4px 14px rgba(0,0,0,0.08);
     --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.12);
-    --radius: 12px;
     --radius-lg: 18px;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; background-color: var(--bg-dark); }
+  
+  /* O fundo do body em tom escuro garante que nenhuma lateral branca apareça */
   body {
     font-family: 'Inter', sans-serif;
     color: var(--text-dark);
-    background: #ffffff;
+    background-color: var(--bg-dark);
     line-height: 1.6;
     overflow-x: hidden;
+    width: 100%;
   }
+
   h1,h2,h3,h4 { font-family: 'Montserrat', sans-serif; font-weight: 800; }
   a { text-decoration: none; color: inherit; }
   img { max-width: 100%; display: block; }
   
-  /* Container Centralizado com Respiro Padrão */
   .container {
     width: 100%;
     max-width: 1280px;
@@ -62,9 +62,10 @@
   }
   .header__container {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 24px; max-width: 1280px; margin: 0 auto;
+    padding: 10px 24px; max-width: 1280px; margin: 0 auto;
   }
-  .header__logo img { height: 68px; width: auto; }
+  /* Logotipo aumentado */
+  .header__logo img { height: 82px; width: auto; }
   .nav__list { display: flex; align-items: center; gap: 4px; list-style: none; }
   .nav__link {
     display: block; padding: 10px 18px;
@@ -111,22 +112,24 @@
   /* ===== HERO SECTION ===== */
   .hero {
     position: relative;
-    width: 100%;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
     min-height: 92vh;
     display: flex;
     align-items: center;
-    /* Padding inferior maior para dar espaço à sobreposição dos cards */
     padding: 140px 0 160px;
     background: #080e1c;
+    border-radius: 0;
   }
 
-  /* Fundo 100% que preenche de ponta a ponta sem bordas brancas */
+  /* Fundo 100% opaco nas pontas: elimina qualquer chance de laterais brancas */
   .hero__bg {
     position: absolute;
     inset: 0;
     z-index: 0;
     background:
-      linear-gradient(90deg, rgba(7, 14, 28, 0.92) 0%, rgba(9, 20, 44, 0.76) 55%, rgba(6, 11, 22, 0.88) 100%),
+      linear-gradient(90deg, #070e1c 0%, rgba(9, 20, 44, 0.84) 15%, rgba(9, 20, 44, 0.76) 50%, rgba(9, 20, 44, 0.84) 85%, #060b16 100%),
       url('img/hero/fundo-hero.png') center center / cover no-repeat;
   }
 
@@ -140,13 +143,11 @@
     width: 100%;
   }
 
-  /* Diagramação Harmoniosa do Texto (Idêntico ao site original) */
   .hero__content {
     color: #fff;
-    max-width: 610px;
+    max-width: 680px;
   }
 
-  /* Linha introdutória com tracinho colorido */
   .hero__intro {
     display: inline-flex;
     align-items: center;
@@ -164,9 +165,10 @@
     border-radius: 2px;
   }
 
+  /* Título diagramado em exatamente 2 linhas */
   .hero__title {
-    font-size: clamp(2.3rem, 3.6vw, 3.3rem);
-    line-height: 1.18;
+    font-size: clamp(1.85rem, 2.5vw, 2.45rem);
+    line-height: 1.22;
     margin-bottom: 22px;
     color: #ffffff;
     font-weight: 800;
@@ -179,7 +181,7 @@
     color: #cbd5e1;
     margin-bottom: 34px;
     line-height: 1.7;
-    max-width: 550px;
+    max-width: 560px;
   }
 
   .hero__buttons {
@@ -189,7 +191,6 @@
     align-items: center;
   }
 
-  /* Botões em formato Pill (Arredondados como no Original) */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -198,7 +199,7 @@
     padding: 14px 34px;
     border-radius: 50px;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     cursor: pointer;
     border: none;
@@ -232,7 +233,7 @@
   .hero__hub {
     position: relative;
     width: 100%;
-    max-width: 500px;
+    max-width: 510px;
     aspect-ratio: 1 / 1;
     margin: 0 auto;
     display: flex;
@@ -249,26 +250,36 @@
     z-index: 1;
   }
 
+  /* Linhas com animação de fluxo contínuo do centro para cada ícone */
   .hub-line {
-    stroke: rgba(255, 255, 255, 0.22);
+    stroke: rgba(255, 255, 255, 0.25);
     stroke-width: 2;
-    stroke-dasharray: 4 4;
-    transition: stroke 0.4s ease, stroke-width 0.4s ease;
+    stroke-dasharray: 6 8;
+    animation: flowPulse 18s linear infinite;
+    transition: stroke 0.35s ease, stroke-width 0.35s ease, filter 0.35s ease;
   }
 
+  @keyframes flowPulse {
+    to { stroke-dashoffset: -200; }
+  }
+
+  /* Quando o nó está ativo: fluxo de luz acelerado */
   .hub-line.active {
-    stroke: #38bdf8;
     stroke-width: 3.5;
-    stroke-dasharray: none;
-    filter: drop-shadow(0 0 6px #38bdf8);
+    stroke-dasharray: 10 6;
+    animation: flowFast 1.2s linear infinite;
   }
 
-  /* Núcleo Central do Hub */
+  @keyframes flowFast {
+    to { stroke-dashoffset: -80; }
+  }
+
+  /* Núcleo Central com Logotipo ampliado */
   .hub-center {
     position: absolute;
     z-index: 4;
-    width: 135px;
-    height: 135px;
+    width: 142px;
+    height: 142px;
     border-radius: 50%;
     background: radial-gradient(circle, #0c1222 0%, #030712 100%);
     border: 3px solid rgba(59, 130, 246, 0.65);
@@ -280,9 +291,9 @@
   }
 
   .hub-center img {
-    width: 90%;
+    width: 92%;
     height: auto;
-    max-height: 82px;
+    max-height: 88px;
     object-fit: contain;
     filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
   }
@@ -301,7 +312,7 @@
     to { transform: rotate(360deg); }
   }
 
-  /* Nós Periféricos */
+  /* Nós Periféricos com Cores Individuais */
   .hub-nodes { position: absolute; inset: 0; z-index: 5; }
 
   .hub-node {
@@ -309,7 +320,7 @@
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    background: rgba(15, 23, 42, 0.85);
+    background: rgba(15, 23, 42, 0.92);
     border: 2px solid rgba(255, 255, 255, 0.35);
     backdrop-filter: blur(8px);
     display: flex;
@@ -318,7 +329,7 @@
     cursor: pointer;
     transform: translate(-50%, -50%) scale(1);
     transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
   }
 
   .hub-node svg {
@@ -332,34 +343,34 @@
     transition: all 0.3s ease;
   }
 
+  /* Destaque individual na cor do respectivo card */
   .hub-node:hover, .hub-node.active {
     transform: translate(-50%, -50%) scale(1.22);
-    border-color: #38bdf8;
-    background: rgba(14, 165, 233, 0.25);
-    box-shadow: 0 0 25px rgba(56, 189, 248, 0.65), 0 0 45px rgba(56, 189, 248, 0.35);
+    border-color: var(--node-color, #38bdf8);
+    background: rgba(15, 23, 42, 0.98);
+    box-shadow: 0 0 25px var(--node-color, #38bdf8), 0 0 45px rgba(0, 0, 0, 0.8);
   }
 
   .hub-node:hover svg, .hub-node.active svg {
-    stroke: #ffffff;
-    filter: drop-shadow(0 0 4px #38bdf8);
+    stroke: var(--node-color, #ffffff);
+    filter: drop-shadow(0 0 5px var(--node-color, #38bdf8));
   }
 
-  /* Tooltips */
+  /* Cards Flutuantes (Tooltips) - 100% Legíveis sem vazar o fundo */
   .hub-tooltip {
     position: absolute;
-    width: 280px;
-    padding: 18px 20px;
-    background: rgba(10, 17, 35, 0.94);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(56, 189, 248, 0.35);
+    width: 285px;
+    padding: 20px;
+    background: linear-gradient(145deg, #0d162b 0%, #060a14 100%);
+    border: 1px solid var(--node-color, rgba(56, 189, 248, 0.4));
     border-radius: 16px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65), 0 0 30px rgba(56, 189, 248, 0.15);
+    box-shadow: 0 25px 55px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 0, 0, 0.5);
     color: #fff;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 10;
+    z-index: 20;
     overflow: hidden;
   }
 
@@ -369,7 +380,7 @@
     bottom: -20px;
     width: 110px;
     height: 110px;
-    opacity: 0.08;
+    opacity: 0.05;
     pointer-events: none;
   }
   .hub-tooltip__watermark svg { width: 100%; height: 100%; stroke: #ffffff; stroke-width: 1.5; }
@@ -377,20 +388,19 @@
   .hub-tooltip__badge {
     display: inline-block;
     padding: 4px 10px;
-    background: rgba(56, 189, 248, 0.15);
-    color: #38bdf8;
     border-radius: 30px;
     font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.08);
   }
 
-  .hub-tooltip__title { font-size: 1.05rem; font-weight: 800; color: #fff; margin-bottom: 6px; line-height: 1.25; }
-  .hub-tooltip__desc { font-size: 0.82rem; color: #cbd5e1; line-height: 1.5; margin-bottom: 14px; position: relative; z-index: 1; }
-  .hub-tooltip__link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; color: #38bdf8; transition: color 0.2s, transform 0.2s; }
-  .hub-tooltip__link:hover { color: #ffffff; transform: translateX(3px); }
+  .hub-tooltip__title { font-size: 1.05rem; font-weight: 800; color: #fff; margin-bottom: 8px; line-height: 1.25; }
+  .hub-tooltip__desc { font-size: 0.83rem; color: #cbd5e1; line-height: 1.55; margin-bottom: 14px; position: relative; z-index: 1; }
+  .hub-tooltip__link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; transition: color 0.2s, transform 0.2s; }
+  .hub-tooltip__link:hover { transform: translateX(3px); filter: brightness(1.2); }
 
   .hub-node[data-tooltip-pos="right"] .hub-tooltip { left: 75px; top: 50%; transform: translateY(-50%) translateX(-10px); }
   .hub-node[data-tooltip-pos="left"] .hub-tooltip { right: 75px; top: 50%; transform: translateY(-50%) translateX(10px); }
@@ -400,13 +410,13 @@
   .hub-node[data-tooltip-pos="bottom"]:hover .hub-tooltip { transform: translateX(-50%) translateY(0); }
   .hub-nodes.is-hovering .hub-node:not(:hover) { opacity: 0.45; transform: translate(-50%, -50%) scale(0.92); }
 
-  /* ===== SEÇÃO DE SERVIÇOS SOBREPOSTA AO HERO ===== */
+  /* ===== SEÇÃO DE SERVIÇOS (SOBREPOSTA AO HERO) ===== */
   .services-overlay {
     position: relative;
     z-index: 20;
-    margin-top: -110px; /* EFEITO DE SOBREPOSIÇÃO: Sobe 110px sobre a imagem do Hero */
+    margin-top: -110px;
     padding-bottom: 90px;
-    background: transparent;
+    background: #ffffff;
   }
 
   .services__grid {
@@ -416,7 +426,6 @@
     align-items: stretch;
   }
 
-  /* Cards Brancos com Sombra Profunda e Elegante */
   .service-card {
     background: #ffffff;
     border-radius: var(--radius-lg);
@@ -516,7 +525,6 @@
     filter: brightness(1.08);
   }
 
-  /* Cores Temáticas dos Cards */
   .card-impressao { --card-color: #f97316; --card-shadow: rgba(249,115,22,0.4); --icon-bg: #fff7ed; --icon-border: #fed7aa; --icon-color: #f97316; --icon-bg-hover: #f97316; }
   .card-notebooks { --card-color: #0284c7; --card-shadow: rgba(2,132,199,0.4); --icon-bg: #f0f9ff; --icon-border: #bae6fd; --icon-color: #0284c7; --icon-bg-hover: #0284c7; }
   .card-mobile { --card-color: #65a30d; --card-shadow: rgba(101,163,13,0.4); --icon-bg: #f7fee7; --icon-border: #d9f99d; --icon-color: #65a30d; --icon-bg-hover: #65a30d; }
@@ -652,7 +660,7 @@
     .hero__subtitle { margin: 0 auto 30px; }
     .hero__buttons { justify-content: center; }
     .hero__hub { max-width: 440px; }
-    .nav { display: none; } /* Mobile toggle ativado */
+    .nav { display: none; }
     .menu-toggle { display: flex; }
   }
 
@@ -663,8 +671,8 @@
     .hero__hub { max-width: 330px; }
     .hub-node { width: 50px; height: 50px; }
     .hub-node svg { width: 22px; height: 22px; }
-    .hub-center { width: 105px; height: 105px; }
-    .hub-center img { max-height: 60px; }
+    .hub-center { width: 110px; height: 110px; }
+    .hub-center img { max-height: 64px; }
     .hub-tooltip { width: 240px; padding: 14px; }
     .stats__grid { grid-template-columns: 1fr; }
   }
@@ -707,13 +715,13 @@
   </div>
 </header>
 
-<!-- HERO COM FUNDO FULL WIDTH -->
+<!-- HERO COM FUNDO FULL WIDTH SEM BORDAS BRANCAS -->
 <section class="hero">
   <div class="hero__bg"></div>
   <div class="container">
     <div class="hero__grid">
       
-      <!-- Coluna Esquerda: Textos & Botões -->
+      <!-- Coluna Esquerda: Título em 2 Linhas -->
       <div class="hero__content">
         <div class="hero__intro">
           <span class="hero__intro-bar"></span>
@@ -735,10 +743,10 @@
         </div>
       </div>
 
-      <!-- Coluna Direita: HUB ECOSSISTEMA INTERATIVO -->
+      <!-- Coluna Direita: HUB ECOSSISTEMA COM LINHAS DE ENERGIA -->
       <div class="hero__hub">
         
-        <!-- Linhas Conectoras SVG (Centro: 250, 250) -->
+        <!-- Linhas SVG (Centro: 250, 250) com pulso contínuo saindo do centro -->
         <svg class="hub-svg-lines" viewBox="0 0 500 500">
           <line id="line-sla" class="hub-line" x1="250" y1="250" x2="250" y2="85" />
           <line id="line-print" class="hub-line" x1="250" y1="250" x2="380" y2="148" />
@@ -749,95 +757,95 @@
           <line id="line-scanner" class="hub-line" x1="250" y1="250" x2="120" y2="148" />
         </svg>
 
-        <!-- Núcleo Central -->
+        <!-- Núcleo Central com Logotipo Aumentado -->
         <div class="hub-center">
           <img src="img/logotipo.png" alt="InfinityCorp">
         </div>
 
-        <!-- Nós Periféricos -->
+        <!-- Nós Periféricos com Cores Individuais e Textos Otimizados -->
         <div class="hub-nodes" id="hubNodes">
 
-          <!-- 1. SLA / SUPORTE -->
-          <div class="hub-node" style="left: 50%; top: 17%;" data-line="line-sla" data-tooltip-pos="bottom">
+          <!-- 1. SLA (Ciano) -->
+          <div class="hub-node" style="left: 50%; top: 17%; --node-color: #38bdf8;" data-line="line-sla" data-color="#38bdf8" data-tooltip-pos="bottom">
             <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
             <div class="hub-tooltip">
               <div class="hub-tooltip__watermark"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-              <span class="hub-tooltip__badge">Gestão & Agilidade</span>
+              <span class="hub-tooltip__badge" style="color: #38bdf8;">Gestão & Agilidade</span>
               <h4 class="hub-tooltip__title">SLA & Suporte Técnico</h4>
               <p class="hub-tooltip__desc">Atendimento presencial garantido, manutenção preditiva e suporte contínuo para sua operação nunca parar.</p>
-              <a href="contato.html" class="hub-tooltip__link">Falar com especialista →</a>
+              <a href="contato.html" class="hub-tooltip__link" style="color: #38bdf8;">Falar com especialista →</a>
             </div>
           </div>
 
-          <!-- 2. IMPRESSORA -->
-          <div class="hub-node" style="left: 76%; top: 29.6%;" data-line="line-print" data-tooltip-pos="left">
+          <!-- 2. IMPRESSORA (Laranja) -->
+          <div class="hub-node" style="left: 76%; top: 29.6%; --node-color: #f97316;" data-line="line-print" data-color="#f97316" data-tooltip-pos="left">
             <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
             <div class="hub-tooltip">
               <div class="hub-tooltip__watermark"><svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/></svg></div>
-              <span class="hub-tooltip__badge" style="color: #f97316; background: rgba(249,115,22,0.15);">Outsourcing</span>
+              <span class="hub-tooltip__badge" style="color: #f97316;">Outsourcing</span>
               <h4 class="hub-tooltip__title">Outsourcing de Impressão</h4>
               <p class="hub-tooltip__desc">Parque moderno de impressoras e multifuncionais com fornecimento automatizado de suprimentos e bilhetagem precisa.</p>
               <a href="outsourcing-impressao.html" class="hub-tooltip__link" style="color: #f97316;">Ver Soluções de Impressão →</a>
             </div>
           </div>
 
-          <!-- 3. NOTEBOOK -->
-          <div class="hub-node" style="left: 82.4%; top: 57.6%;" data-line="line-note" data-tooltip-pos="left">
+          <!-- 3. NOTEBOOK (Azul) -->
+          <div class="hub-node" style="left: 82.4%; top: 57.6%; --node-color: #3b82f6;" data-line="line-note" data-color="#3b82f6" data-tooltip-pos="left">
             <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 20h20"/><path d="M12 17v3"/></svg>
             <div class="hub-tooltip">
               <div class="hub-tooltip__watermark"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/></svg></div>
-              <span class="hub-tooltip__badge">Alta Mobilidade</span>
+              <span class="hub-tooltip__badge" style="color: #3b82f6;">Alta Mobilidade</span>
               <h4 class="hub-tooltip__title">Locação de Notebooks</h4>
               <p class="hub-tooltip__desc">Laptops corporativos de marcas líderes já configurados com a imagem padrão e softwares da sua organização.</p>
-              <a href="locacao-notebooks.html" class="hub-tooltip__link">Conhecer Locação →</a>
+              <a href="locacao-notebooks.html" class="hub-tooltip__link" style="color: #3b82f6;">Conhecer Locação →</a>
             </div>
           </div>
 
-          <!-- 4. DESKTOP / MONITORES -->
-          <div class="hub-node" style="left: 64.4%; top: 80%;" data-line="line-desk" data-tooltip-pos="left">
+          <!-- 4. DESKTOP / MONITORES (Índigo) -->
+          <div class="hub-node" style="left: 64.4%; top: 80%; --node-color: #6366f1;" data-line="line-desk" data-color="#6366f1" data-tooltip-pos="left">
             <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             <div class="hub-tooltip">
               <div class="hub-tooltip__watermark"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/></svg></div>
-              <span class="hub-tooltip__badge">Performance</span>
+              <span class="hub-tooltip__badge" style="color: #818cf8;">Performance</span>
               <h4 class="hub-tooltip__title">Desktops & Monitores</h4>
               <p class="hub-tooltip__desc">Workstations e computadores sob medida para setores de engenharia, finanças, atendimento e estações fixas.</p>
-              <a href="locacao-notebooks.html" class="hub-tooltip__link">Ver Equipamentos →</a>
+              <a href="locacao-notebooks.html" class="hub-tooltip__link" style="color: #818cf8;">Ver Equipamentos →</a>
             </div>
           </div>
 
-          <!-- 5. SMARTPHONE / TABLET -->
-          <div class="hub-node" style="left: 35.6%; top: 80%;" data-line="line-mobile" data-tooltip-pos="right">
+          <!-- 5. SMARTPHONE / TABLET (Verde) -->
+          <div class="hub-node" style="left: 35.6%; top: 80%; --node-color: #22c55e;" data-line="line-mobile" data-color="#22c55e" data-tooltip-pos="right">
             <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
             <div class="hub-tooltip">
               <div class="hub-tooltip__watermark"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/></svg></div>
-              <span class="hub-tooltip__badge" style="color: #65a30d; background: rgba(101,163,13,0.15);">Operação Mobile</span>
+              <span class="hub-tooltip__badge" style="color: #22c55e;">Operação Mobile</span>
               <h4 class="hub-tooltip__title">Smartphones & Tablets</h4>
               <p class="hub-tooltip__desc">Dispositivos portáteis prontos para equipes de campo, vendas, auditorias e rotinas de logística corporativa.</p>
-              <a href="locacao-mobile.html" class="hub-tooltip__link" style="color: #65a30d;">Soluções Mobile →</a>
+              <a href="locacao-mobile.html" class="hub-tooltip__link" style="color: #22c55e;">Soluções Mobile →</a>
             </div>
           </div>
 
-          <!-- 6. TOTENS -->
-          <div class="hub-node" style="left: 17.6%; top: 57.6%;" data-line="line-totem" data-tooltip-pos="right">
+          <!-- 6. TOTENS (Vermelho) -->
+          <div class="hub-node" style="left: 17.6%; top: 57.6%; --node-color: #ef4444;" data-line="line-totem" data-color="#ef4444" data-tooltip-pos="right">
             <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="15" rx="1"/><line x1="12" y1="6" x2="12" y2="10"/><path d="M5 22h14"/><path d="M9 17v5"/><path d="M15 17v5"/></svg>
             <div class="hub-tooltip">
               <div class="hub-tooltip__watermark"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="15" rx="1"/></svg></div>
-              <span class="hub-tooltip__badge" style="color: #dc2626; background: rgba(220,38,38,0.15);">Autoatendimento</span>
+              <span class="hub-tooltip__badge" style="color: #ef4444;">Autoatendimento</span>
               <h4 class="hub-tooltip__title">Totens Interativos</h4>
               <p class="hub-tooltip__desc">Terminais inteligentes para controle de fluxo, impressão rápida de senhas, cadastros e check-in ágil.</p>
-              <a href="outsourcing-automacao.html" class="hub-tooltip__link" style="color: #dc2626;">Conhecer Totens →</a>
+              <a href="outsourcing-automacao.html" class="hub-tooltip__link" style="color: #ef4444;">Conhecer Totens →</a>
             </div>
           </div>
 
-          <!-- 7. SCANNERS -->
-          <div class="hub-node" style="left: 24%; top: 29.6%;" data-line="line-scanner" data-tooltip-pos="right">
+          <!-- 7. SCANNERS (Âmbar/Dourado) - Foco em Locação de Hardware -->
+          <div class="hub-node" style="left: 24%; top: 29.6%; --node-color: #eab308;" data-line="line-scanner" data-color="#eab308" data-tooltip-pos="right">
             <svg viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M5 14V6a2 2 0 012-2h10a2 2 0 012 2v8"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             <div class="hub-tooltip">
               <div class="hub-tooltip__watermark"><svg viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="6" rx="2"/></svg></div>
-              <span class="hub-tooltip__badge">Gestão Documental</span>
-              <h4 class="hub-tooltip__title">Digitalização & Scanners</h4>
-              <p class="hub-tooltip__desc">Scanners de alta velocidade para indexação de prontuários, contratos e integração direta aos sistemas de GED.</p>
-              <a href="outsourcing-impressao.html" class="hub-tooltip__link">Ver Recursos GED →</a>
+              <span class="hub-tooltip__badge" style="color: #eab308;">Locação de Hardware</span>
+              <h4 class="hub-tooltip__title">Locação de Scanners</h4>
+              <p class="hub-tooltip__desc">Scanners profissionais de alta velocidade para locação corporativa. Equipamentos rápidos e robustos para digitalização de grandes volumes.</p>
+              <a href="outsourcing-impressao.html" class="hub-tooltip__link" style="color: #eab308;">Ver Scanners Disponíveis →</a>
             </div>
           </div>
 
@@ -848,12 +856,11 @@
   </div>
 </section>
 
-<!-- CARDS DE SERVIÇOS SOBREPOSTOS AO HERO (IGUAL AO SITE ORIGINAL) -->
+<!-- SEÇÃO DE SERVIÇOS SOBREPOSTA AO HERO -->
 <section class="services-overlay" id="servicos">
   <div class="container">
     <div class="services__grid">
 
-      <!-- Card 1: Impressão -->
       <div class="service-card card-impressao">
         <div>
           <div class="service-card__icon">
@@ -865,7 +872,6 @@
         <a href="outsourcing-impressao.html" class="service-card__btn">Saiba Mais</a>
       </div>
 
-      <!-- Card 2: Notebooks e Desktops -->
       <div class="service-card card-notebooks">
         <div>
           <div class="service-card__icon">
@@ -877,7 +883,6 @@
         <a href="locacao-notebooks.html" class="service-card__btn">Saiba Mais</a>
       </div>
 
-      <!-- Card 3: Mobiles -->
       <div class="service-card card-mobile">
         <div>
           <div class="service-card__icon">
@@ -889,7 +894,6 @@
         <a href="locacao-mobile.html" class="service-card__btn">Saiba Mais</a>
       </div>
 
-      <!-- Card 4: Automação -->
       <div class="service-card card-automacao">
         <div>
           <div class="service-card__icon">
@@ -905,7 +909,7 @@
   </div>
 </section>
 
-<!-- STATS COM FUNDO FULL WIDTH -->
+<!-- STATS -->
 <section class="stats">
   <div class="stats__bg"></div>
   <div class="container">
@@ -934,7 +938,7 @@
   </div>
 </section>
 
-<!-- MARCAS - CARROSSEL -->
+<!-- MARCAS -->
 <section class="brands" id="marcas">
   <div class="container">
     <div class="brands__header">
@@ -957,7 +961,6 @@
         <div class="brand-item"><img src="img/marcas/samsung.png" alt="Samsung"></div>
         <div class="brand-item"><img src="img/marcas/zebra.png" alt="Zebra"></div>
         <div class="brand-item"><img src="img/marcas/avell.png" alt="Avell"></div>
-        <!-- Duplicação para loop contínuo -->
         <div class="brand-item"><img src="img/marcas/hp.png" alt="HP"></div>
         <div class="brand-item"><img src="img/marcas/dell.png" alt="Dell"></div>
         <div class="brand-item"><img src="img/marcas/lenovo.png" alt="Lenovo"></div>
@@ -991,7 +994,7 @@
 <!-- FOOTER -->
 <div id="footer-container"></div>
 
-<!-- WHATSAPP FLUTUANTE -->
+<!-- WHATSAPP -->
 <a href="https://wa.me/5511930001426" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24" width="32" height="32" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
@@ -1004,22 +1007,31 @@
     nav.classList.toggle('active');
   });
 
-  // Interatividade do Hub Ecossistema
+  // Interatividade do Hub: Linhas e Cores Dinâmicas
   const hubNodesContainer = document.getElementById('hubNodes');
   const nodes = document.querySelectorAll('.hub-node');
 
   nodes.forEach(node => {
     const lineId = node.getAttribute('data-line');
+    const nodeColor = node.getAttribute('data-color') || '#38bdf8';
     const lineEl = document.getElementById(lineId);
 
     node.addEventListener('mouseenter', () => {
       hubNodesContainer.classList.add('is-hovering');
-      if (lineEl) lineEl.classList.add('active');
+      if (lineEl) {
+        lineEl.classList.add('active');
+        lineEl.style.stroke = nodeColor;
+        lineEl.style.filter = `drop-shadow(0 0 8px ${nodeColor})`;
+      }
     });
 
     node.addEventListener('mouseleave', () => {
       hubNodesContainer.classList.remove('is-hovering');
-      if (lineEl) lineEl.classList.remove('active');
+      if (lineEl) {
+        lineEl.classList.remove('active');
+        lineEl.style.stroke = '';
+        lineEl.style.filter = '';
+      }
     });
   });
 
