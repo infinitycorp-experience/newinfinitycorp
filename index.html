@@ -39,12 +39,15 @@
   h1,h2,h3,h4 { font-family: 'Montserrat', sans-serif; font-weight: 800; }
   a { text-decoration: none; color: inherit; }
   img { max-width: 100%; display: block; }
-  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .container { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
 
   /* ===== HEADER ===== */
   .header {
-    position: fixed; top: 0; left: 0; width: 100%;
-    background: rgba(255,255,255,0.97);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255,255,255,0.98);
     backdrop-filter: blur(12px);
     z-index: 1000;
     border-bottom: 1px solid var(--border);
@@ -52,9 +55,9 @@
   }
   .header__container {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 24px; max-width: 1280px; margin: 0 auto;
+    padding: 12px 24px; max-width: 1320px; margin: 0 auto;
   }
-  .header__logo img { height: 75px; width: auto; }
+  .header__logo img { height: 70px; width: auto; }
   .nav__list { display: flex; align-items: center; gap: 4px; list-style: none; }
   .nav__link {
     display: block; padding: 10px 18px;
@@ -99,82 +102,43 @@
   .menu-toggle span { width: 26px; height: 3px; background: var(--text-dark); border-radius: 2px; transition: 0.3s; }
 
   /* ===== HERO & GRID ===== */
-  /* Hero 100% Full Width com Cobertura Total */
   .hero {
     position: relative;
     width: 100%;
-    min-height: 88vh;
+    min-height: 90vh;
     display: flex;
     align-items: center;
-    background: url('img/hero/fundo-hero.png') no-repeat center center;
-    background-size: cover;
-    background-attachment: scroll; /* Garante cobertura sem falhas de renderização */
-    padding: 100px 0 60px;
+    padding: 130px 0 70px; /* Garante que o header fixo nunca sobreponha o conteúdo */
     overflow: hidden;
   }
-    /* Overlay escuro cobrindo todo o fundo */
-  .hero::before {
-    content: '';
+
+  /* Fundo único com transparência balanceada para a imagem aparecer com nitidez */
+  .hero__bg {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(8, 14, 28, 0.88) 0%, rgba(8, 14, 28, 0.72) 60%, rgba(8, 14, 28, 0.85) 100%);
-    z-index: 1;
-  }
-    /* Container centralizado com margens generosas */
-  .hero-container {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 0 40px; /* Respiro elegante das bordas laterais */
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    align-items: center;
-    gap: 40px;
-  }
-    /* Bloco de texto com respiro e harmonia visual */
-  .hero-content {
-    max-width: 620px;
-    padding-left: 10px; /* Garante que não cole na borda */
-  }
-    .hero-content h1 {
-    font-size: clamp(2.3rem, 3.6vw, 3.4rem);
-    font-weight: 800;
-    line-height: 1.2;
-    color: #ffffff;
-    margin-bottom: 22px;
-    letter-spacing: -0.5px;
-  }
-
-  .hero-content p {
-    font-size: 1.08rem;
-    line-height: 1.68;
-    color: #cbd5e1;
-    margin-bottom: 36px;
-    max-width: 560px; /* Mantém o parágrafo em bloco harmônico, sem esticar demais */
-  }
-  .hero__bg {
-    position: absolute; inset: 0; z-index: 0;
+    z-index: 0;
     background:
-      linear-gradient(180deg, rgba(8,18,48,0.85) 0%, rgba(12,28,70,0.88) 55%, rgba(4,8,24,0.95) 100%),
-      url('img/hero/fundo-hero.png') center/cover no-repeat;
-    filter: brightness(0.75) saturate(0.9);
-  }
-  .hero__bg::after {
-    content: ''; position: absolute; inset: 0;
-    background: radial-gradient(circle at 75% 50%, rgba(59,130,246,0.15) 0%, transparent 60%);
+      linear-gradient(90deg, rgba(8, 14, 28, 0.90) 0%, rgba(8, 18, 42, 0.72) 55%, rgba(6, 12, 24, 0.88) 100%),
+      url('img/hero/fundo-hero.png') center center / cover no-repeat;
   }
 
   .hero__grid {
-    position: relative; z-index: 1;
+    position: relative;
+    z-index: 2;
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 40px;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
     align-items: center;
+    width: 100%;
   }
 
-  .hero__content { color: #fff; }
+  /* Bloco de texto harmônico com margens elegantes */
+  .hero__content {
+    color: #fff;
+    max-width: 620px;
+    padding-left: 12px;
+  }
+
   .hero__badge {
     display: inline-flex; align-items: center; gap: 8px;
     padding: 8px 20px; background: rgba(255,255,255,0.12);
@@ -192,9 +156,24 @@
     0%,100% { opacity: 1; transform: scale(1); }
     50% { opacity: 0.5; transform: scale(1.3); }
   }
-  .hero__title { font-size: clamp(2.1rem, 3.2vw, 3.1rem); line-height: 1.15; margin-bottom: 20px; color: #fff; }
+
+  .hero__title {
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    line-height: 1.18;
+    margin-bottom: 22px;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+  }
   .hero__title span { color: #fbbf24; }
-  .hero__subtitle { font-size: 1.05rem; color: rgba(255,255,255,0.9); margin-bottom: 32px; line-height: 1.65; max-width: 580px; }
+
+  .hero__subtitle {
+    font-size: 1.05rem;
+    color: #cbd5e1;
+    margin-bottom: 34px;
+    line-height: 1.68;
+    max-width: 540px; /* Garante que quebre de forma idêntica ao site antigo */
+  }
+
   .hero__buttons { display: flex; gap: 16px; flex-wrap: wrap; }
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
@@ -211,7 +190,7 @@
   .hero__hub {
     position: relative;
     width: 100%;
-    max-width: 540px;
+    max-width: 520px;
     aspect-ratio: 1 / 1;
     margin: 0 auto;
     display: flex;
@@ -242,12 +221,12 @@
     filter: drop-shadow(0 0 6px #38bdf8);
   }
 
-  /* Centro do Hub - Logo maior e bem aproveitado */
+  /* Centro do Hub - Logo grande e destacado */
   .hub-center {
     position: absolute;
     z-index: 4;
-    width: 130px;
-    height: 130px;
+    width: 135px;
+    height: 135px;
     border-radius: 50%;
     background: radial-gradient(circle, #0c1222 0%, #030712 100%);
     border: 3px solid rgba(59, 130, 246, 0.65);
@@ -255,13 +234,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px; /* Menor respiro para o logo crescer */
+    padding: 10px;
   }
 
   .hub-center img {
-    width: 90%;
+    width: 92%;
     height: auto;
-    max-height: 82px; /* Liberado para preencher o miolo */
+    max-height: 84px;
     object-fit: contain;
     filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
   }
@@ -273,23 +252,6 @@
     border-radius: 50%;
     border: 2px dashed rgba(255, 255, 255, 0.25);
     animation: rotateHub 25s linear infinite;
-  }
-
-  .hub-center__brand {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 900;
-    letter-spacing: 1px;
-    color: #fff;
-    line-height: 1.1;
-  }
-  .hub-center__brand span { color: #38bdf8; }
-  .hub-center__sub {
-    font-size: 0.65rem;
-    color: #94a3b8;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-top: 4px;
   }
 
   @keyframes rotateHub {
@@ -344,7 +306,7 @@
     filter: drop-shadow(0 0 4px #38bdf8);
   }
 
-  /* Tooltip Glassmorphic com Marca d'Água */
+  /* Tooltips */
   .hub-tooltip {
     position: absolute;
     width: 280px;
@@ -363,7 +325,6 @@
     overflow: hidden;
   }
 
-  /* Marca d'água no card */
   .hub-tooltip__watermark {
     position: absolute;
     right: -15px;
@@ -373,12 +334,7 @@
     opacity: 0.08;
     pointer-events: none;
   }
-  .hub-tooltip__watermark svg {
-    width: 100%;
-    height: 100%;
-    stroke: #ffffff;
-    stroke-width: 1.5;
-  }
+  .hub-tooltip__watermark svg { width: 100%; height: 100%; stroke: #ffffff; stroke-width: 1.5; }
 
   .hub-tooltip__badge {
     display: inline-block;
@@ -393,60 +349,19 @@
     margin-bottom: 8px;
   }
 
-  .hub-tooltip__title {
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: #fff;
-    margin-bottom: 6px;
-    line-height: 1.25;
-  }
-
-  .hub-tooltip__desc {
-    font-size: 0.82rem;
-    color: #cbd5e1;
-    line-height: 1.5;
-    margin-bottom: 14px;
-    position: relative;
-    z-index: 1;
-  }
-
-  .hub-tooltip__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: #38bdf8;
-    transition: color 0.2s, transform 0.2s;
-  }
+  .hub-tooltip__title { font-size: 1.05rem; font-weight: 800; color: #fff; margin-bottom: 6px; line-height: 1.25; }
+  .hub-tooltip__desc { font-size: 0.82rem; color: #cbd5e1; line-height: 1.5; margin-bottom: 14px; position: relative; z-index: 1; }
+  .hub-tooltip__link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; color: #38bdf8; transition: color 0.2s, transform 0.2s; }
   .hub-tooltip__link:hover { color: #ffffff; transform: translateX(3px); }
 
-  /* Posições dos Tooltips */
-  .hub-node[data-tooltip-pos="right"] .hub-tooltip {
-    left: 80px; top: 50%; transform: translateY(-50%) translateX(-10px);
-  }
-  .hub-node[data-tooltip-pos="left"] .hub-tooltip {
-    right: 80px; top: 50%; transform: translateY(-50%) translateX(10px);
-  }
-  .hub-node[data-tooltip-pos="bottom"] .hub-tooltip {
-    left: 50%; top: 75px; transform: translateX(-50%) translateY(-10px);
-  }
+  .hub-node[data-tooltip-pos="right"] .hub-tooltip { left: 80px; top: 50%; transform: translateY(-50%) translateX(-10px); }
+  .hub-node[data-tooltip-pos="left"] .hub-tooltip { right: 80px; top: 50%; transform: translateY(-50%) translateX(10px); }
+  .hub-node[data-tooltip-pos="bottom"] .hub-tooltip { left: 50%; top: 75px; transform: translateX(-50%) translateY(-10px); }
 
-  .hub-node:hover .hub-tooltip, .hub-node.active .hub-tooltip {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(-50%) translateX(0);
-  }
-  .hub-node[data-tooltip-pos="bottom"]:hover .hub-tooltip {
-    transform: translateX(-50%) translateY(0);
-  }
+  .hub-node:hover .hub-tooltip, .hub-node.active .hub-tooltip { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(-50%) translateX(0); }
+  .hub-node[data-tooltip-pos="bottom"]:hover .hub-tooltip { transform: translateX(-50%) translateY(0); }
 
-  /* Dim nos outros nós */
-  .hub-nodes.is-hovering .hub-node:not(:hover) {
-    opacity: 0.45;
-    transform: translate(-50%, -50%) scale(0.92);
-  }
+  .hub-nodes.is-hovering .hub-node:not(:hover) { opacity: 0.45; transform: translate(-50%, -50%) scale(0.92); }
 
   /* ===== SERVIÇOS ===== */
   .services { padding: 100px 0; background: var(--bg-white); }
@@ -507,8 +422,8 @@
     inset: 0;
     z-index: 0;
     background:
-      linear-gradient(180deg, rgba(10, 16, 30, 0.70) 0%, rgba(10, 16, 30, 0.78) 100%),
-      url('img/hero/fundo-stats.jpeg') center/cover no-repeat fixed;
+      linear-gradient(180deg, rgba(10, 16, 30, 0.72) 0%, rgba(10, 16, 30, 0.82) 100%),
+      url('img/hero/fundo-stats.jpeg') center/cover no-repeat;
   }
   .stats__grid {
     position: relative;
@@ -540,27 +455,15 @@
   /* ===== MARCAS - CARROSSEL ===== */
   .brands { padding: 80px 0; background: var(--bg-white); overflow: hidden; }
   .brands__header { text-align: center; margin-bottom: 48px; }
-  .brands-carousel {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    padding: 20px 0;
-  }
+  .brands-carousel { position: relative; width: 100%; overflow: hidden; padding: 20px 0; }
   .brands-carousel::before,
   .brands-carousel::after {
-    content: '';
-    position: absolute;
-    top: 0; bottom: 0;
-    width: 150px;
-    z-index: 2;
-    pointer-events: none;
+    content: ''; position: absolute; top: 0; bottom: 0; width: 150px; z-index: 2; pointer-events: none;
   }
   .brands-carousel::before { left: 0; background: linear-gradient(to right, #fff 0%, transparent 100%); }
   .brands-carousel::after { right: 0; background: linear-gradient(to left, #fff 0%, transparent 100%); }
   .brands-track {
-    display: flex;
-    align-items: center;
-    gap: 40px;
+    display: flex; align-items: center; gap: 40px;
     animation: scroll-brands 30s linear infinite;
     width: max-content;
   }
@@ -570,12 +473,8 @@
     100% { transform: translateX(-50%); }
   }
   .brand-item {
-    flex-shrink: 0;
-    width: 140px;
-    height: 80px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-shrink: 0; width: 140px; height: 80px;
+    display: flex; align-items: center; justify-content: center;
     filter: grayscale(100%) opacity(0.5);
     transition: all 0.4s ease;
     transform: scale(1);
@@ -611,19 +510,19 @@
   /* ===== RESPONSIVO ===== */
   @media (max-width: 1024px) {
     .hero__grid { grid-template-columns: 1fr; gap: 60px; }
-    .hero__content { text-align: center; max-width: 700px; margin: 0 auto; }
+    .hero__content { text-align: center; max-width: 700px; margin: 0 auto; padding-left: 0; }
     .hero__subtitle { margin: 0 auto 32px; }
     .hero__buttons { justify-content: center; }
     .hero__hub { max-width: 460px; }
   }
 
   @media (max-width: 768px) {
-    .hero { padding: 130px 0 60px; }
+    .hero { padding: 120px 0 60px; }
     .hero__hub { max-width: 360px; }
     .hub-node { width: 50px; height: 50px; }
     .hub-node svg { width: 22px; height: 22px; }
-    .hub-center { width: 95px; height: 95px; }
-    .hub-center__brand { font-size: 0.75rem; }
+    .hub-center { width: 105px; height: 105px; }
+    .hub-center img { max-height: 62px; }
     .hub-tooltip { width: 230px; padding: 14px; }
     .stats__grid { grid-template-columns: repeat(2, 1fr); }
   }
@@ -633,6 +532,7 @@
     .stats__grid { grid-template-columns: 1fr; }
   }
 </style>
+
 </head>
 <body>
 
