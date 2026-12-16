@@ -1,27 +1,26 @@
-/* ===== WHATSAPP FLOAT ===== */
+/* ===== WHATSAPP FLUTUANTE ===== */
 .whatsapp-float {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    width: 60px;
-    height: 60px;
-    background-color: #25d366;
-    border-radius: var(--radius-full);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
-    z-index: var(--z-whatsapp);
-    transition: all var(--transition-base);
-    animation: pulse 2s infinite;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+  z-index: var(--z-whatsapp);
+  transition: all var(--transition-base);
 }
 
 .whatsapp-float:hover {
-    transform: scale(1.1);
-    box-shadow: 0 6px 24px rgba(37, 211, 102, 0.6);
+  transform: scale(1.1);
 }
 
-@keyframes pulse {
-    0%, 100% { box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4); }
-    50% { box-shadow: 0 4px 24px rgba(37, 211, 102, 0.7); }
+.whatsapp-float svg {
+  width: 32px;
+  height: 32px;
+  fill: #fff;
 }
