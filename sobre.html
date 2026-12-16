@@ -1,152 +1,330 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sobre Nós | InfinityCorp - Excelência em Outsourcing de TI e Impressão</title>
-  
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- CSS Base do Projeto -->
-  <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/header.css">
-  <link rel="stylesheet" href="css/footer.css">
-  <link rel="stylesheet" href="css/whatsapp.css">
-  <link rel="stylesheet" href="css/sobre.css">
-  <link rel="stylesheet" href="css/responsive.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre Nós | InfinityCorp - Excelência em Tecnologia e Outsourcing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- CSS Modular do Projeto -->
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/sobre.css">
+<link rel="stylesheet" href="css/whatsapp.css">
 </head>
 <body>
 
-  <!-- ==================== HEADER ==================== -->
-  <header class="main-header" id="header">
-    <div class="header-container">
-      <a href="index.html" class="logo">
-        <img src="img/logotipo.png" alt="InfinityCorp Logo" height="42">
+<!-- HEADER -->
+<header class="header">
+  <div class="header__container">
+    <a href="index.html" class="header__logo">
+      <img src="img/logotipop.png" alt="InfinityCorp">
+    </a>
+    
+    <nav class="nav" id="nav">
+      <ul class="nav__list">
+        <li><a href="index.html" class="nav__link">Home</a></li>
+        <li><a href="sobre.html" class="nav__link active">Sobre Nós</a></li>
+        
+        <li class="nav__item--dropdown">
+          <a href="index.html#servicos" class="nav__link">
+            Serviços <span class="nav__chevron">▾</span>
+          </a>
+          
+          <div class="mega-menu" id="megaMenu">
+            <div class="mega-menu__header">
+              <span class="mega-menu__tag">NOSSAS SOLUÇÕES</span>
+              <span class="mega-menu__subtitle">Infraestrutura completa de hardwares e serviços gerenciados para sua empresa.</span>
+            </div>
+
+            <div class="mega-menu__body">
+              <div class="mega-menu__services">
+                
+                <a href="outsourcing-impressao.html" class="mega-menu__item svc-print" 
+                   data-img="img/menu/menu-impressao.webp"
+                   data-badge="OUTSOURCING"
+                   data-title="Outsourcing de Impressão"
+                   data-desc="Parque moderno de impressoras e multifuncionais com bilhetagem e suprimentos automatizados.">
+                  <div class="mega-menu__item-icon">
+                    <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  </div>
+                  <div class="mega-menu__item-info">
+                    <div class="mega-menu__item-title">
+                      <span>Outsourcing Impressão</span>
+                      <span class="mega-menu__item-arrow">→</span>
+                    </div>
+                    <p class="mega-menu__item-desc">Gestão completa, suprimentos inclusos e bilhetagem precisa.</p>
+                  </div>
+                </a>
+
+                <a href="locacao-notebooks.html" class="mega-menu__item svc-notes"
+                   data-img="img/menu/menu-notebooks.webp"
+                   data-badge="EQUIPAMENTOS DE TI"
+                   data-title="Locação de Notebooks"
+                   data-desc="Laptops corporativos e desktops sob medida para alta produtividade da sua equipe.">
+                  <div class="mega-menu__item-icon">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 20h20"/><path d="M12 17v3"/></svg>
+                  </div>
+                  <div class="mega-menu__item-info">
+                    <div class="mega-menu__item-title">
+                      <span>Locação de Notebooks</span>
+                      <span class="mega-menu__item-arrow">→</span>
+                    </div>
+                    <p class="mega-menu__item-desc">Laptops e Desktops configurados para seu fluxo corporativo.</p>
+                  </div>
+                </a>
+
+                <a href="locacao-mobile.html" class="mega-menu__item svc-mobile"
+                   data-img="img/menu/menu-mobile.webp"
+                   data-badge="OPERAÇÃO ÁGIL"
+                   data-title="Locação de Mobiles"
+                   data-desc="Tablets e smartphones preparados para equipes externas, vendas e logística.">
+                  <div class="mega-menu__item-icon">
+                    <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+                  </div>
+                  <div class="mega-menu__item-info">
+                    <div class="mega-menu__item-title">
+                      <span>Locação de Mobiles</span>
+                      <span class="mega-menu__item-arrow">→</span>
+                    </div>
+                    <p class="mega-menu__item-desc">Smartphones e tablets homologados para operações de campo.</p>
+                  </div>
+                </a>
+
+                <a href="outsourcing-automacao.html" class="mega-menu__item svc-auto"
+                   data-img="img/menu/menu-automacao.webp"
+                   data-badge="AUTOMAÇÃO COMERCIAL"
+                   data-title="Outsourcing Automação"
+                   data-desc="Terminais inteligentes, leitores e totens para agilidade no atendimento e vendas.">
+                  <div class="mega-menu__item-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><circle cx="12" cy="12" r="4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/></svg>
+                  </div>
+                  <div class="mega-menu__item-info">
+                    <div class="mega-menu__item-title">
+                      <span>Outsourcing Automação</span>
+                      <span class="mega-menu__item-arrow">→</span>
+                    </div>
+                    <p class="mega-menu__item-desc">Totens e terminais para agilidade operacional e controle.</p>
+                  </div>
+                </a>
+
+              </div>
+
+              <div class="mega-menu__featured" id="megaFeatured">
+                <div class="mega-menu__featured-bg" id="megaFeaturedBg" style="background-image: url('img/hero/fundo-hero.png');"></div>
+                <div class="mega-menu__featured-content">
+                  <span class="mega-menu__featured-badge" id="megaFeaturedBadge">ATENDIMENTO ESPECIALIZADO</span>
+                  <h4 class="mega-menu__featured-title" id="megaFeaturedTitle">Vamos conversar?</h4>
+                  <p class="mega-menu__featured-text" id="megaFeaturedDesc">Um especialista da InfinityCorp mostra a solução que melhor se encaixa na sua operação.</p>
+                  <a href="contato.html" class="mega-menu__featured-btn">Falar com especialista →</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </li>
+        
+        <li><a href="contato.html" class="nav__link">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__cta">
+      <a href="tel:+5511930001426" class="header__phone">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+        (11) 93000-1426
       </a>
-      
-      <nav class="nav-menu">
-        <ul class="nav-list">
-          <li><a href="index.html" class="nav-link">Início</a></li>
-          <li><a href="sobre.html" class="nav-link active">Sobre Nós</a></li>
-          <li><a href="index.html#servicos" class="nav-link">Serviços</a></li>
-          <li><a href="contato.html" class="nav-link">Contato</a></li>
-        </ul>
-      </nav>
-
-      <a href="contato.html" class="btn-primary">Fale Conosco</a>
+      <a href="contato.html" class="header__btn">Fale Conosco</a>
     </div>
-  </header>
 
-  <main>
-    <!-- ==================== HERO SOBRE ==================== -->
-    <section class="about-hero">
-      <div class="container">
-        <span class="badge">Nossa Trajetória</span>
-        <h1>Há mais de três décadas conectando tecnologia, eficiência e pessoas.</h1>
-        <p>Da fundação em infraestrutura de redes até a consolidação como referência nacional em Outsourcing de TI e Impressão.</p>
+    <div class="menu-toggle" id="menuToggle">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- HERO INTERNO -->
+<section class="page-hero">
+  <div class="page-hero__bg"></div>
+  <div class="container">
+    <div class="page-hero__content">
+      <span class="page-hero__tag">Nossa Trajetória</span>
+      <h1 class="page-hero__title">
+        Há mais de três décadas conectando <span>tecnologia, eficiência</span> e pessoas.
+      </h1>
+      <p class="page-hero__subtitle">
+        Da fundação em infraestrutura de redes até a consolidação como referência nacional em Outsourcing de Hardwares de T.I. e Impressão.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- QUEM SOMOS -->
+<section class="about-story">
+  <div class="container">
+    <div class="about-story__grid">
+      <div class="about-story__content">
+        <span class="about-story__badge">Quem Somos</span>
+        <h2>Inovação contínua moldada para a realidade do seu negócio</h2>
+        <p>
+          A história da <strong>InfinityCorp</strong> começou há mais de 32 anos no mercado corporativo de tecnologia. Iniciamos nossas operações com foco em infraestrutura de redes estruturadas, manutenção de servidores e conexões de telecomunicação de missão crítica.
+        </p>
+        <p>
+          Compreendendo de perto a dor dos gestores de TI — que precisavam lidar com chamados constantes, quebras de equipamentos e falta de suporte ágil —, expandimos nosso portfólio para o <strong>Outsourcing de Impressão</strong> e a <strong>Locação de Hardwares de TI</strong> (notebooks, desktops, mobilidade e automação).
+        </p>
+        <p>
+          Hoje, com matriz em São Paulo e presença consolidada em todo o território nacional, não entregamos apenas máquinas: entregamos continuidade operacional, previsibilidade orçamentária e tranquilidade técnica para sua empresa crescer.
+        </p>
       </div>
-    </section>
 
-    <!-- ==================== HISTÓRIA & CONTEXTO ==================== -->
-    <section class="about-story section-spacing">
-      <div class="container grid-story">
-        <div class="story-content">
-          <span class="section-tag">Quem Somos</span>
-          <h2>Inovação contínua moldada para a realidade do seu negócio</h2>
-          
-          <p>Nossa jornada começou há mais de 32 anos comercializando instalação de redes estruturadas e manutenção de servidores e conexões WAN. Logo cedo, nossos fundadores identificaram um desafio crítico enfrentado pelas empresas: o gargalo operacional na gestão e uso de impressoras.</p>
-          
-          <p>Foi assim que nasceu a <strong>Infinity</strong> focada em <strong>Outsourcing de Impressão</strong>. Ao longo dos anos, com adaptação ao mercado e investimento contínuo em novos talentos, estruturamos uma governança pragmática que nos posicionou entre os maiores players do segmento no Brasil.</p>
-
-          <p>Hoje, nossa excelência também abrange a <strong>Locação e Gestão de Hardwares de T.I.</strong> (Notebooks e Desktops corporativos). Um marco expressivo da nossa expansão foi a abertura da nossa filial em <strong>Fortaleza (CE)</strong>, aproximando ainda mais o atendimento estratégico de clientes em nível nacional.</p>
-        </div>
-
-        <div class="story-stats-card">
-          <div class="stat-item">
-            <span class="stat-number">+32</span>
-            <span class="stat-label">Anos de atuação no mercado corporativo</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">4h</span>
-            <span class="stat-label">Tempo médio de SLA garantido</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">SP & CE</span>
-            <span class="stat-label">Matriz em São Paulo e filial em Fortaleza</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">100%</span>
-            <span class="stat-label">Foco no sucesso e continuidade do cliente</span>
-          </div>
-        </div>
+      <div class="about-card-box">
+        <h3>Nosso Compromisso Operacional</h3>
+        <p>
+          Tratamos cada cliente com uma visão consultiva de longo prazo. Entendemos a rotina do seu setor para aplicar exatamente a máquina e o SLA necessários.
+        </p>
+        <ul class="about-card-box__features">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Atendimento presencial ágil com técnicos próprios
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Mais de 1.500 manutenções preventivas mensais
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Equipamentos homologados das marcas líderes mundiais
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Parque 100% gerenciado e sem despesas surpresas
+          </li>
+        </ul>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <!-- ==================== PILARES / VALORES ==================== -->
-    <section class="about-pillars section-spacing">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="section-tag">Nossos Pilares</span>
-          <h2>O padrão Infinity de entrega</h2>
-          <p>O que nos move e garante a parceria de longo prazo com nossos clientes.</p>
+<!-- PILARES -->
+<section class="pillars">
+  <div class="container">
+    <div class="pillars__header">
+      <h2>Por que as empresas escolhem a InfinityCorp?</h2>
+      <p>Desenvolvemos diferenciais práticos que eliminam os gargalos operacionais da sua gestão de TI.</p>
+    </div>
+
+    <div class="pillars__grid">
+      <div class="pillar-card">
+        <div class="pillar-card__icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-
-        <div class="pillars-grid">
-          <!-- Pilar 1 -->
-          <div class="pillar-card">
-            <div class="pillar-icon">🎯</div>
-            <h3>Comprometimento</h3>
-            <p>Desenvolvemos soluções singulares e sob medida. Não entregamos pacotes prontos; entendemos a realidade de cada operação.</p>
-          </div>
-
-          <!-- Pilar 2 -->
-          <div class="pillar-card">
-            <div class="pillar-icon">💡</div>
-            <h3>Entendimento</h3>
-            <p>Preparamos planos estratégicos e personalizados que garantem escalabilidade, redução de custos e previsibilidade orçamentária.</p>
-          </div>
-
-          <!-- Pilar 3 -->
-          <div class="pillar-card featured">
-            <div class="pillar-icon">⚡</div>
-            <h3>Visão Técnica & SLA</h3>
-            <p>Atendimento de alta performance com SLA garantido e <strong>tempo médio de resposta de até 4 horas</strong> para manter sua operação 100% ativa.</p>
-          </div>
-        </div>
+        <h3>DNA Técnico & SLA Ágil</h3>
+        <p>Nossa equipe compreende profundamente de redes e arquitetura de TI. Solucionamos problemas na raiz com atendimento presencial veloz.</p>
       </div>
-    </section>
 
-    <!-- ==================== CTA FINAL ==================== -->
-    <section class="about-cta section-spacing">
-      <div class="container">
-        <div class="cta-box">
-          <h2>Pronto para otimizar a infraestrutura da sua empresa?</h2>
-          <p>Solicite um diagnóstico completo com os nossos especialistas e comprove a diferença de um parceiro estratégico.</p>
-          <div class="cta-actions">
-            <a href="contato.html" class="btn-primary">Falar com um Consultor</a>
-            <a href="https://wa.me/551140630424" target="_blank" class="btn-secondary">Conversar via WhatsApp</a>
-          </div>
+      <div class="pillar-card">
+        <div class="pillar-card__icon">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
         </div>
+        <h3>Previsibilidade Financeira</h3>
+        <p>Transforme custos imprevisíveis de compras e manutenções em OPEX inteligente, liberando fluxo de caixa para a atividade-fim da sua empresa.</p>
       </div>
-    </section>
-  </main>
 
-  <!-- Footer injetado via fetch ou estático -->
-  <footer id="footer-placeholder"></footer>
+      <div class="pillar-card">
+        <div class="pillar-card__icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        </div>
+        <h3>Capilaridade Nacional</h3>
+        <p>Atendimento homologado em mais de 400 localidades e 27 estados, garantindo logística rápida na substituição ou expansão de equipamentos.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- Scripts -->
-  <script src="js/menu.js"></script>
-  <script>
-    // Carrega o footer unificado
-    fetch('footer.html')
-      .then(res => res.text())
-      .then(html => {
-        document.getElementById('footer-placeholder').innerHTML = html;
-      });
-  </script>
+<!-- STATS -->
+<section class="stats">
+  <div class="stats__bg"></div>
+  <div class="container">
+    <div class="stats__grid">
+      <div class="stat-item">
+        <div class="stat-item__number"><span class="counter" data-target="32">0</span><span class="suffix">+</span></div>
+        <div class="stat-item__label">Anos de Experiência</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__number"><span class="counter" data-target="27">0</span><span class="suffix">+</span></div>
+        <div class="stat-item__label">Estados Atendidos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__number"><span class="counter" data-target="400">0</span><span class="suffix">+</span></div>
+        <div class="stat-item__label">Localidades</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__number"><span class="counter" data-target="1500">0</span><span class="suffix">+</span></div>
+        <div class="stat-item__label">Preventiva/Mês</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__number"><span class="counter" data-target="700">0</span><span>hs</span><span class="suffix">+</span></div>
+        <div class="stat-item__label">Atendimento Presencial</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta__content">
+    <h2 class="cta__title">Pronto para elevar o nível da sua T.I.?</h2>
+    <p class="cta__text">Fale com nossos consultores e descubra como a InfinityCorp pode acelerar a produtividade da sua equipe.</p>
+    <div class="cta__buttons">
+      <a href="contato.html" class="btn btn-primary">Solicitar Orçamento</a>
+      <a href="https://wa.me/5511930001426" class="btn btn-outline" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div id="footer-container"></div>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/5511930001426" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" width="32" height="32" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- SCRIPTS -->
+<script src="js/menu.js"></script>
+
+<script>
+  // Contadores animados
+  const counters = document.querySelectorAll('.counter');
+  const animateCounter = (counter) => {
+    const target = +counter.getAttribute('data-target');
+    const duration = 2000;
+    const start = performance.now();
+    const update = (now) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      counter.textContent = Math.floor(eased * target).toLocaleString('pt-BR');
+      if (progress < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { animateCounter(entry.target); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => observer.observe(c));
+
+  // Footer fetch
+  fetch('footer.html')
+    .then(r => r.text())
+    .then(d => { document.getElementById('footer-container').innerHTML = d; })
+    .catch(() => {});
+</script>
+
 </body>
 </html>
