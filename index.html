@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><script src="https://myhub.ia.br/canvas-vendor/tailwind.js"></script>
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>InfinityCorp | Outsourcing de Impressão e Tecnologia</title>
@@ -12,8 +12,8 @@
     --primary: #1e40af;
     --primary-light: #3b82f6;
     --primary-dark: #1e3a8a;
-    --accent: #ef4444;
-    --accent-hover: #dc2626;
+    --accent: #f97316;
+    --accent-hover: #ea580c;
     --bg-light: #f8fafc;
     --bg-white: #ffffff;
     --text-dark: #1e293b;
@@ -21,10 +21,10 @@
     --text-light: #94a3b8;
     --border: #e2e8f0;
     --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
-    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
-    --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+    --shadow-md: 0 4px 14px rgba(0,0,0,0.08);
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.12);
     --radius: 12px;
-    --radius-lg: 20px;
+    --radius-lg: 18px;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -32,14 +32,21 @@
   body {
     font-family: 'Inter', sans-serif;
     color: var(--text-dark);
-    background: var(--bg-light);
+    background: #ffffff;
     line-height: 1.6;
     overflow-x: hidden;
   }
   h1,h2,h3,h4 { font-family: 'Montserrat', sans-serif; font-weight: 800; }
   a { text-decoration: none; color: inherit; }
   img { max-width: 100%; display: block; }
-  .container { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+  
+  /* Container Centralizado com Respiro Padrão */
+  .container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
 
   /* ===== HEADER ===== */
   .header {
@@ -55,9 +62,9 @@
   }
   .header__container {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 24px; max-width: 1320px; margin: 0 auto;
+    padding: 12px 24px; max-width: 1280px; margin: 0 auto;
   }
-  .header__logo img { height: 70px; width: auto; }
+  .header__logo img { height: 68px; width: auto; }
   .nav__list { display: flex; align-items: center; gap: 4px; list-style: none; }
   .nav__link {
     display: block; padding: 10px 18px;
@@ -71,7 +78,7 @@
   .dropdown {
     position: absolute; top: 110%; left: 0;
     background: #fff; border: 1px solid var(--border);
-    border-radius: 12px; box-shadow: var(--shadow-lg);
+    border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.12);
     padding: 8px; min-width: 260px;
     opacity: 0; visibility: hidden; transform: translateY(10px);
     transition: all 0.3s ease;
@@ -93,32 +100,33 @@
     display: flex; align-items: center; gap: 8px;
   }
   .header__btn {
-    padding: 12px 28px; background: var(--accent); color: #fff;
-    border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+    padding: 12px 28px; background: #ef4444; color: #fff;
+    border-radius: 50px; font-weight: 700; font-size: 0.95rem;
     transition: all 0.3s;
   }
-  .header__btn:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(239,68,68,0.35); }
+  .header__btn:hover { background: #dc2626; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(239,68,68,0.35); }
   .menu-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
   .menu-toggle span { width: 26px; height: 3px; background: var(--text-dark); border-radius: 2px; transition: 0.3s; }
 
-  /* ===== HERO & GRID ===== */
+  /* ===== HERO SECTION ===== */
   .hero {
     position: relative;
     width: 100%;
-    min-height: 90vh;
+    min-height: 92vh;
     display: flex;
     align-items: center;
-    padding: 130px 0 70px; /* Garante que o header fixo nunca sobreponha o conteúdo */
-    overflow: hidden;
+    /* Padding inferior maior para dar espaço à sobreposição dos cards */
+    padding: 140px 0 160px;
+    background: #080e1c;
   }
 
-  /* Fundo único com transparência balanceada para a imagem aparecer com nitidez */
+  /* Fundo 100% que preenche de ponta a ponta sem bordas brancas */
   .hero__bg {
     position: absolute;
     inset: 0;
     z-index: 0;
     background:
-      linear-gradient(90deg, rgba(8, 14, 28, 0.90) 0%, rgba(8, 18, 42, 0.72) 55%, rgba(6, 12, 24, 0.88) 100%),
+      linear-gradient(90deg, rgba(7, 14, 28, 0.92) 0%, rgba(9, 20, 44, 0.76) 55%, rgba(6, 11, 22, 0.88) 100%),
       url('img/hero/fundo-hero.png') center center / cover no-repeat;
   }
 
@@ -132,36 +140,36 @@
     width: 100%;
   }
 
-  /* Bloco de texto harmônico com margens elegantes */
+  /* Diagramação Harmoniosa do Texto (Idêntico ao site original) */
   .hero__content {
     color: #fff;
-    max-width: 620px;
-    padding-left: 12px;
+    max-width: 610px;
   }
 
-  .hero__badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 8px 20px; background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 50px; font-size: 0.85rem; font-weight: 700;
-    letter-spacing: 1px; margin-bottom: 24px;
-    backdrop-filter: blur(8px);
+  /* Linha introdutória com tracinho colorido */
+  .hero__intro {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
   }
-  .hero__badge::before {
-    content: ''; width: 8px; height: 8px;
-    background: #fbbf24; border-radius: 50%;
-    animation: pulse-dot 2s infinite;
-  }
-  @keyframes pulse-dot {
-    0%,100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(1.3); }
+  .hero__intro-bar {
+    width: 28px;
+    height: 3px;
+    background: #f97316;
+    border-radius: 2px;
   }
 
   .hero__title {
-    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    font-size: clamp(2.3rem, 3.6vw, 3.3rem);
     line-height: 1.18;
     margin-bottom: 22px;
     color: #ffffff;
+    font-weight: 800;
     letter-spacing: -0.5px;
   }
   .hero__title span { color: #fbbf24; }
@@ -170,27 +178,61 @@
     font-size: 1.05rem;
     color: #cbd5e1;
     margin-bottom: 34px;
-    line-height: 1.68;
-    max-width: 540px; /* Garante que quebre de forma idêntica ao site antigo */
+    line-height: 1.7;
+    max-width: 550px;
   }
 
-  .hero__buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero__buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* Botões em formato Pill (Arredondados como no Original) */
   .btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 14px 28px; border-radius: 12px;
-    font-weight: 700; font-size: 0.95rem;
-    transition: all 0.3s; cursor: pointer; border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 34px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
   }
-  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 16px rgba(239,68,68,0.4); }
-  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(239,68,68,0.5); }
-  .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border: 2px solid rgba(255,255,255,0.4); backdrop-filter: blur(8px); }
-  .btn-outline:hover { background: #fff; color: var(--primary-dark); border-color: #fff; transform: translateY(-3px); }
+  .btn-primary {
+    background: #f97316;
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+  }
+  .btn-primary:hover {
+    background: #ea580c;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(249, 115, 22, 0.5);
+  }
+  .btn-outline {
+    background: rgba(10, 16, 32, 0.7);
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+  }
+  .btn-outline:hover {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #ffffff;
+    transform: translateY(-2px);
+  }
 
-  /* ===== INTERACTIVE HUB ECOSYSTEM ===== */
+  /* ===== HUB ECOSSISTEMA INTERATIVO ===== */
   .hero__hub {
     position: relative;
     width: 100%;
-    max-width: 520px;
+    max-width: 500px;
     aspect-ratio: 1 / 1;
     margin: 0 auto;
     display: flex;
@@ -221,7 +263,7 @@
     filter: drop-shadow(0 0 6px #38bdf8);
   }
 
-  /* Centro do Hub - Logo grande e destacado */
+  /* Núcleo Central do Hub */
   .hub-center {
     position: absolute;
     z-index: 4;
@@ -238,9 +280,9 @@
   }
 
   .hub-center img {
-    width: 92%;
+    width: 90%;
     height: auto;
-    max-height: 84px;
+    max-height: 82px;
     object-fit: contain;
     filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
   }
@@ -260,19 +302,15 @@
   }
 
   /* Nós Periféricos */
-  .hub-nodes {
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-  }
+  .hub-nodes { position: absolute; inset: 0; z-index: 5; }
 
   .hub-node {
     position: absolute;
-    width: 62px;
-    height: 62px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     background: rgba(15, 23, 42, 0.85);
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.35);
     backdrop-filter: blur(8px);
     display: flex;
     align-items: center;
@@ -284,8 +322,8 @@
   }
 
   .hub-node svg {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     stroke: #e2e8f0;
     fill: none;
     stroke-width: 2;
@@ -311,7 +349,7 @@
     position: absolute;
     width: 280px;
     padding: 18px 20px;
-    background: rgba(10, 17, 35, 0.92);
+    background: rgba(10, 17, 35, 0.94);
     backdrop-filter: blur(16px);
     border: 1px solid rgba(56, 189, 248, 0.35);
     border-radius: 16px;
@@ -354,61 +392,135 @@
   .hub-tooltip__link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; color: #38bdf8; transition: color 0.2s, transform 0.2s; }
   .hub-tooltip__link:hover { color: #ffffff; transform: translateX(3px); }
 
-  .hub-node[data-tooltip-pos="right"] .hub-tooltip { left: 80px; top: 50%; transform: translateY(-50%) translateX(-10px); }
-  .hub-node[data-tooltip-pos="left"] .hub-tooltip { right: 80px; top: 50%; transform: translateY(-50%) translateX(10px); }
+  .hub-node[data-tooltip-pos="right"] .hub-tooltip { left: 75px; top: 50%; transform: translateY(-50%) translateX(-10px); }
+  .hub-node[data-tooltip-pos="left"] .hub-tooltip { right: 75px; top: 50%; transform: translateY(-50%) translateX(10px); }
   .hub-node[data-tooltip-pos="bottom"] .hub-tooltip { left: 50%; top: 75px; transform: translateX(-50%) translateY(-10px); }
 
   .hub-node:hover .hub-tooltip, .hub-node.active .hub-tooltip { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(-50%) translateX(0); }
   .hub-node[data-tooltip-pos="bottom"]:hover .hub-tooltip { transform: translateX(-50%) translateY(0); }
-
   .hub-nodes.is-hovering .hub-node:not(:hover) { opacity: 0.45; transform: translate(-50%, -50%) scale(0.92); }
 
-  /* ===== SERVIÇOS ===== */
-  .services { padding: 100px 0; background: var(--bg-white); }
-  .section-header { text-align: center; margin-bottom: 64px; }
-  .section-label {
-    display: inline-block; padding: 6px 16px;
-    background: rgba(30,64,175,0.08); color: var(--primary);
-    border-radius: 50px; font-size: 0.8rem; font-weight: 700;
-    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px;
+  /* ===== SEÇÃO DE SERVIÇOS SOBREPOSTA AO HERO ===== */
+  .services-overlay {
+    position: relative;
+    z-index: 20;
+    margin-top: -110px; /* EFEITO DE SOBREPOSIÇÃO: Sobe 110px sobre a imagem do Hero */
+    padding-bottom: 90px;
+    background: transparent;
   }
-  .section-title { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--text-dark); margin-bottom: 16px; }
-  .section-subtitle { font-size: 1.1rem; color: var(--text-gray); max-width: 600px; margin: 0 auto; }
-  .services__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 28px; }
+
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  /* Cards Brancos com Sombra Profunda e Elegante */
   .service-card {
-    background: #fff; border-radius: var(--radius-lg);
-    padding: 40px 28px; text-align: center;
-    border: 1px solid var(--border);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative; overflow: hidden;
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 38px 24px 32px;
+    text-align: center;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: var(--shadow-card);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
+
   .service-card::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0;
-    height: 4px; background: var(--card-color, var(--primary));
-    transform: scaleX(0); transition: transform 0.4s;
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--card-color, var(--primary));
+    transform: scaleX(0);
+    transition: transform 0.35s ease;
     transform-origin: left;
   }
-  .service-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); border-color: transparent; }
-  .service-card:hover::before { transform: scaleX(1); }
-  .service-card__icon {
-    width: 88px; height: 88px; margin: 0 auto 24px;
-    border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    background: var(--icon-bg, #f1f5f9);
-    border: 3px solid var(--icon-border, #e2e8f0);
-    transition: all 0.4s;
-  }
-  .service-card:hover .service-card__icon { transform: scale(1.1) rotate(5deg); background: var(--icon-bg-hover, var(--card-color)); border-color: var(--icon-bg-hover, var(--card-color)); }
-  .service-card__icon svg { width: 40px; height: 40px; stroke: var(--icon-color, var(--card-color)); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: all 0.4s; }
-  .service-card:hover .service-card__icon svg { stroke: #fff; }
-  .service-card__title { font-size: 1.3rem; margin-bottom: 14px; color: var(--text-dark); }
-  .service-card__text { color: var(--text-gray); font-size: 0.95rem; line-height: 1.7; margin-bottom: 28px; }
-  .service-card__btn { display: inline-block; padding: 12px 28px; background: var(--card-color); color: #fff; border-radius: 10px; font-weight: 700; font-size: 0.95rem; transition: all 0.3s; }
-  .service-card__btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--card-shadow); filter: brightness(1.1); }
 
+  .service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.16);
+    border-color: transparent;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-card__icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--icon-bg, #f8fafc);
+    border: 2px solid var(--icon-border, #e2e8f0);
+    transition: all 0.35s ease;
+  }
+  .service-card:hover .service-card__icon {
+    transform: scale(1.08) rotate(4deg);
+    background: var(--icon-bg-hover, var(--card-color));
+    border-color: var(--icon-bg-hover, var(--card-color));
+  }
+  .service-card__icon svg {
+    width: 36px;
+    height: 36px;
+    stroke: var(--icon-color, var(--card-color));
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: all 0.3s;
+  }
+  .service-card:hover .service-card__icon svg { stroke: #fff; }
+
+  .service-card__title {
+    font-size: 1.18rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    color: var(--text-dark);
+    line-height: 1.3;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .service-card__text {
+    color: var(--text-gray);
+    font-size: 0.90rem;
+    line-height: 1.65;
+    margin-bottom: 26px;
+    flex-grow: 1;
+  }
+
+  .service-card__btn {
+    display: inline-block;
+    padding: 10px 24px;
+    background: var(--card-color);
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    transition: all 0.3s;
+    align-self: center;
+  }
+  .service-card__btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px var(--card-shadow);
+    filter: brightness(1.08);
+  }
+
+  /* Cores Temáticas dos Cards */
   .card-impressao { --card-color: #f97316; --card-shadow: rgba(249,115,22,0.4); --icon-bg: #fff7ed; --icon-border: #fed7aa; --icon-color: #f97316; --icon-bg-hover: #f97316; }
-  .card-notebooks { --card-color: #3b82f6; --card-shadow: rgba(59,130,246,0.4); --icon-bg: #eff6ff; --icon-border: #bfdbfe; --icon-color: #3b82f6; --icon-bg-hover: #3b82f6; }
-  .card-mobile { --card-color: #22c55e; --card-shadow: rgba(34,197,94,0.4); --icon-bg: #f0fdf4; --icon-border: #bbf7d0; --icon-color: #22c55e; --icon-bg-hover: #22c55e; }
-  .card-automacao { --card-color: #ef4444; --card-shadow: rgba(239,68,68,0.4); --icon-bg: #fef2f2; --icon-border: #fecaca; --icon-color: #ef4444; --icon-bg-hover: #ef4444; }
+  .card-notebooks { --card-color: #0284c7; --card-shadow: rgba(2,132,199,0.4); --icon-bg: #f0f9ff; --icon-border: #bae6fd; --icon-color: #0284c7; --icon-bg-hover: #0284c7; }
+  .card-mobile { --card-color: #65a30d; --card-shadow: rgba(101,163,13,0.4); --icon-bg: #f7fee7; --icon-border: #d9f99d; --icon-color: #65a30d; --icon-bg-hover: #65a30d; }
+  .card-automacao { --card-color: #dc2626; --card-shadow: rgba(220,38,38,0.4); --icon-bg: #fef2f2; --icon-border: #fecaca; --icon-color: #dc2626; --icon-bg-hover: #dc2626; }
 
   /* ===== STATS ===== */
   .stats {
@@ -422,15 +534,15 @@
     inset: 0;
     z-index: 0;
     background:
-      linear-gradient(180deg, rgba(10, 16, 30, 0.72) 0%, rgba(10, 16, 30, 0.82) 100%),
+      linear-gradient(180deg, rgba(8, 14, 28, 0.82) 0%, rgba(8, 14, 28, 0.88) 100%),
       url('img/hero/fundo-stats.jpeg') center/cover no-repeat;
   }
   .stats__grid {
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 28px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
     align-items: center;
   }
   .stat-item { text-align: center; padding: 10px; }
@@ -453,8 +565,17 @@
   }
 
   /* ===== MARCAS - CARROSSEL ===== */
-  .brands { padding: 80px 0; background: var(--bg-white); overflow: hidden; }
+  .brands { padding: 80px 0; background: #ffffff; overflow: hidden; }
   .brands__header { text-align: center; margin-bottom: 48px; }
+  .section-label {
+    display: inline-block; padding: 6px 16px;
+    background: rgba(30,64,175,0.08); color: var(--primary);
+    border-radius: 50px; font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section-title { font-size: clamp(1.9rem, 3.5vw, 2.6rem); color: var(--text-dark); margin-bottom: 14px; }
+  .section-subtitle { font-size: 1.05rem; color: var(--text-gray); max-width: 600px; margin: 0 auto; }
+
   .brands-carousel { position: relative; width: 100%; overflow: hidden; padding: 20px 0; }
   .brands-carousel::before,
   .brands-carousel::after {
@@ -479,13 +600,22 @@
     transition: all 0.4s ease;
     transform: scale(1);
   }
-  .brand-item.active { filter: grayscale(0%) opacity(1); transform: scale(1.25); }
+  .brand-item.active { filter: grayscale(0%) opacity(1); transform: scale(1.22); }
   .brand-item:hover { filter: grayscale(0%) opacity(1); transform: scale(1.15); }
   .brand-item img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
   /* ===== CTA ===== */
-  .cta { padding: 100px 0; background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); color: #fff; text-align: center; position: relative; overflow: hidden; }
-  .cta::before { content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(249,115,22,0.2) 0%, transparent 70%); border-radius: 50%; }
+  .cta {
+    padding: 95px 0;
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    color: #fff; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta::before {
+    content: ''; position: absolute; top: -50%; right: -20%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(249,115,22,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
   .cta__content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
   .cta__title { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 16px; color: #fff; }
   .cta__text { font-size: 1.15rem; color: rgba(255,255,255,0.9); margin-bottom: 36px; }
@@ -507,32 +637,38 @@
     50% { box-shadow: 0 4px 24px rgba(37,211,102,0.7); }
   }
 
-  /* ===== RESPONSIVO ===== */
-  @media (max-width: 1024px) {
-    .hero__grid { grid-template-columns: 1fr; gap: 60px; }
-    .hero__content { text-align: center; max-width: 700px; margin: 0 auto; padding-left: 0; }
-    .hero__subtitle { margin: 0 auto 32px; }
-    .hero__buttons { justify-content: center; }
-    .hero__hub { max-width: 460px; }
+  /* ===== RESPONSIVIDADE ===== */
+  @media (max-width: 1100px) {
+    .services__grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .services-overlay { margin-top: -60px; }
+    .hero { padding-bottom: 110px; }
+    .stats__grid { grid-template-columns: repeat(3, 1fr); }
   }
 
-  @media (max-width: 768px) {
-    .hero { padding: 120px 0 60px; }
-    .hero__hub { max-width: 360px; }
+  @media (max-width: 900px) {
+    .hero__grid { grid-template-columns: 1fr; gap: 50px; }
+    .hero__content { text-align: center; max-width: 700px; margin: 0 auto; }
+    .hero__intro { justify-content: center; }
+    .hero__subtitle { margin: 0 auto 30px; }
+    .hero__buttons { justify-content: center; }
+    .hero__hub { max-width: 440px; }
+    .nav { display: none; } /* Mobile toggle ativado */
+    .menu-toggle { display: flex; }
+  }
+
+  @media (max-width: 640px) {
+    .services__grid { grid-template-columns: 1fr; }
+    .services-overlay { margin-top: -40px; }
+    .hero { padding: 120px 0 80px; }
+    .hero__hub { max-width: 330px; }
     .hub-node { width: 50px; height: 50px; }
     .hub-node svg { width: 22px; height: 22px; }
     .hub-center { width: 105px; height: 105px; }
-    .hub-center img { max-height: 62px; }
-    .hub-tooltip { width: 230px; padding: 14px; }
-    .stats__grid { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  @media (max-width: 480px) {
-    .hero__hub { max-width: 320px; }
+    .hub-center img { max-height: 60px; }
+    .hub-tooltip { width: 240px; padding: 14px; }
     .stats__grid { grid-template-columns: 1fr; }
   }
 </style>
-
 </head>
 <body>
 
@@ -571,7 +707,7 @@
   </div>
 </header>
 
-<!-- HERO COM HUB INTERATIVO -->
+<!-- HERO COM FUNDO FULL WIDTH -->
 <section class="hero">
   <div class="hero__bg"></div>
   <div class="container">
@@ -579,19 +715,27 @@
       
       <!-- Coluna Esquerda: Textos & Botões -->
       <div class="hero__content">
-        <div class="hero__badge">+30 ANOS DE EXPERIÊNCIA</div>
-        <h1 class="hero__title">Soluções em <span>Outsourcing</span> & Locação de Hardwares de T.I.</h1>
-        <p class="hero__subtitle">Temos uma metodologia de trabalho única no mercado, com diferenciais significativos para facilitar a vida de gestores de TI. Vamos surpreendê-los em vários aspectos na operação, proporcionando mais controle e produtividade ao usuário.</p>
+        <div class="hero__intro">
+          <span class="hero__intro-bar"></span>
+          <span>A InfinityCorp é especialista em</span>
+        </div>
+        
+        <h1 class="hero__title">
+          Soluções em <span>Outsourcing</span> &amp;<br>
+          Locação de Hardwares de T.I.
+        </h1>
+        
+        <p class="hero__subtitle">
+          Temos uma metodologia de trabalho única no mercado, com diferenciais significativos para facilitar a vida de gestores de TI. Proporcionamos mais controle, previsibilidade e produtividade à sua operação.
+        </p>
+        
         <div class="hero__buttons">
-          <a href="contato.html" class="btn btn-primary">
-            Solicite um Orçamento
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <a href="#servicos" class="btn btn-outline">Conheça Nossos Serviços</a>
+          <a href="contato.html" class="btn btn-primary">Pedir Orçamento</a>
+          <a href="#servicos" class="btn btn-outline">Saber Mais</a>
         </div>
       </div>
 
-      <!-- Coluna Direita: HUB INTERATIVO (Código Puro) -->
+      <!-- Coluna Direita: HUB ECOSSISTEMA INTERATIVO -->
       <div class="hero__hub">
         
         <!-- Linhas Conectoras SVG (Centro: 250, 250) -->
@@ -610,10 +754,10 @@
           <img src="img/logotipo.png" alt="InfinityCorp">
         </div>
 
-        <!-- Conjunto de Nós Periféricos -->
+        <!-- Nós Periféricos -->
         <div class="hub-nodes" id="hubNodes">
 
-          <!-- 1. SLA / SUPORTE (Topo: 50%, 17%) -->
+          <!-- 1. SLA / SUPORTE -->
           <div class="hub-node" style="left: 50%; top: 17%;" data-line="line-sla" data-tooltip-pos="bottom">
             <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
             <div class="hub-tooltip">
@@ -625,7 +769,7 @@
             </div>
           </div>
 
-          <!-- 2. IMPRESSORA (Topo-Direita: 76%, 29.6%) -->
+          <!-- 2. IMPRESSORA -->
           <div class="hub-node" style="left: 76%; top: 29.6%;" data-line="line-print" data-tooltip-pos="left">
             <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
             <div class="hub-tooltip">
@@ -637,7 +781,7 @@
             </div>
           </div>
 
-          <!-- 3. NOTEBOOK (Direita: 82.4%, 57.6%) -->
+          <!-- 3. NOTEBOOK -->
           <div class="hub-node" style="left: 82.4%; top: 57.6%;" data-line="line-note" data-tooltip-pos="left">
             <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 20h20"/><path d="M12 17v3"/></svg>
             <div class="hub-tooltip">
@@ -649,7 +793,7 @@
             </div>
           </div>
 
-          <!-- 4. DESKTOP / MONITORES (Baixo-Direita: 64.4%, 80%) -->
+          <!-- 4. DESKTOP / MONITORES -->
           <div class="hub-node" style="left: 64.4%; top: 80%;" data-line="line-desk" data-tooltip-pos="left">
             <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             <div class="hub-tooltip">
@@ -661,31 +805,31 @@
             </div>
           </div>
 
-          <!-- 5. SMARTPHONE / TABLET (Baixo-Esquerda: 35.6%, 80%) -->
+          <!-- 5. SMARTPHONE / TABLET -->
           <div class="hub-node" style="left: 35.6%; top: 80%;" data-line="line-mobile" data-tooltip-pos="right">
             <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
             <div class="hub-tooltip">
               <div class="hub-tooltip__watermark"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/></svg></div>
-              <span class="hub-tooltip__badge" style="color: #22c55e; background: rgba(34,197,94,0.15);">Operação Mobile</span>
+              <span class="hub-tooltip__badge" style="color: #65a30d; background: rgba(101,163,13,0.15);">Operação Mobile</span>
               <h4 class="hub-tooltip__title">Smartphones & Tablets</h4>
               <p class="hub-tooltip__desc">Dispositivos portáteis prontos para equipes de campo, vendas, auditorias e rotinas de logística corporativa.</p>
-              <a href="locacao-mobile.html" class="hub-tooltip__link" style="color: #22c55e;">Soluções Mobile →</a>
+              <a href="locacao-mobile.html" class="hub-tooltip__link" style="color: #65a30d;">Soluções Mobile →</a>
             </div>
           </div>
 
-          <!-- 6. TOTENS (Esquerda: 17.6%, 57.6%) -->
+          <!-- 6. TOTENS -->
           <div class="hub-node" style="left: 17.6%; top: 57.6%;" data-line="line-totem" data-tooltip-pos="right">
             <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="15" rx="1"/><line x1="12" y1="6" x2="12" y2="10"/><path d="M5 22h14"/><path d="M9 17v5"/><path d="M15 17v5"/></svg>
             <div class="hub-tooltip">
               <div class="hub-tooltip__watermark"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="15" rx="1"/></svg></div>
-              <span class="hub-tooltip__badge" style="color: #ef4444; background: rgba(239,68,68,0.15);">Autoatendimento</span>
+              <span class="hub-tooltip__badge" style="color: #dc2626; background: rgba(220,38,38,0.15);">Autoatendimento</span>
               <h4 class="hub-tooltip__title">Totens Interativos</h4>
               <p class="hub-tooltip__desc">Terminais inteligentes para controle de fluxo, impressão rápida de senhas, cadastros e check-in ágil.</p>
-              <a href="outsourcing-automacao.html" class="hub-tooltip__link" style="color: #ef4444;">Conhecer Totens →</a>
+              <a href="outsourcing-automacao.html" class="hub-tooltip__link" style="color: #dc2626;">Conhecer Totens →</a>
             </div>
           </div>
 
-          <!-- 7. SCANNERS (Topo-Esquerda: 24%, 29.6%) -->
+          <!-- 7. SCANNERS -->
           <div class="hub-node" style="left: 24%; top: 29.6%;" data-line="line-scanner" data-tooltip-pos="right">
             <svg viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M5 14V6a2 2 0 012-2h10a2 2 0 012 2v8"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             <div class="hub-tooltip">
@@ -704,49 +848,56 @@
   </div>
 </section>
 
-<!-- SERVIÇOS -->
-<section class="services" id="servicos">
+<!-- CARDS DE SERVIÇOS SOBREPOSTOS AO HERO (IGUAL AO SITE ORIGINAL) -->
+<section class="services-overlay" id="servicos">
   <div class="container">
-    <div class="section-header">
-      <span class="section-label">Nossos Serviços</span>
-      <h2 class="section-title">Soluções completas para sua empresa</h2>
-      <p class="section-subtitle">Otimizamos sua infraestrutura tecnológica com eficiência e economia</p>
-    </div>
     <div class="services__grid">
 
+      <!-- Card 1: Impressão -->
       <div class="service-card card-impressao">
-        <div class="service-card__icon">
-          <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <div>
+          <div class="service-card__icon">
+            <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </div>
+          <h3 class="service-card__title">Outsourcing de Impressão</h3>
+          <p class="service-card__text">Reduza custos e aumente a eficiência com nosso serviço de Outsourcing de Impressão. Simplifique sua infraestrutura enquanto cuidamos da gestão de impressão.</p>
         </div>
-        <h3 class="service-card__title">Outsourcing de Impressão</h3>
-        <p class="service-card__text">Reduza custos e aumente a eficiência com nosso serviço de Outsourcing de Impressão. Simplifique sua infraestrutura enquanto nós cuidamos da gestão.</p>
         <a href="outsourcing-impressao.html" class="service-card__btn">Saiba Mais</a>
       </div>
 
+      <!-- Card 2: Notebooks e Desktops -->
       <div class="service-card card-notebooks">
-        <div class="service-card__icon">
-          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 8h4"/><path d="M7 11h2"/></svg>
+        <div>
+          <div class="service-card__icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 8h4"/><path d="M7 11h2"/></svg>
+          </div>
+          <h3 class="service-card__title">Locação de Notebooks e Desktops</h3>
+          <p class="service-card__text">Oferecemos uma gama completa de computadores, tais como Notebooks, Desktops e também Monitores para que você possa escolher a melhor opção.</p>
         </div>
-        <h3 class="service-card__title">Locação de Notebooks e Desktops</h3>
-        <p class="service-card__text">Oferecemos uma gama completa de computadores, tais como Notebooks, Desktops e também Monitores para que você possa escolher a melhor opção.</p>
         <a href="locacao-notebooks.html" class="service-card__btn">Saiba Mais</a>
       </div>
 
+      <!-- Card 3: Mobiles -->
       <div class="service-card card-mobile">
-        <div class="service-card__icon">
-          <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        <div>
+          <div class="service-card__icon">
+            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          </div>
+          <h3 class="service-card__title">Locação de Mobiles</h3>
+          <p class="service-card__text">Aumente a produtividade da sua equipe com dispositivos modernos. Tablets e Smartphones de última geração e tenha acesso a tudo o que precisa para otimizar seus processos.</p>
         </div>
-        <h3 class="service-card__title">Locação de Mobiles</h3>
-        <p class="service-card__text">Aumente a produtividade da sua equipe com dispositivos modernos. Tablets e Smartphones de última geração para otimizar seus processos.</p>
         <a href="locacao-mobile.html" class="service-card__btn">Saiba Mais</a>
       </div>
 
+      <!-- Card 4: Automação -->
       <div class="service-card card-automacao">
-        <div class="service-card__icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+        <div>
+          <div class="service-card__icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+          </div>
+          <h3 class="service-card__title">Outsourcing de Automação</h3>
+          <p class="service-card__text">Soluções em automação comercial com impressoras, notebooks e desktops, leitores e dispositivos inteligentes para operações rápidas, integradas e sem falhas.</p>
         </div>
-        <h3 class="service-card__title">Outsourcing de Automação</h3>
-        <p class="service-card__text">Soluções em automação comercial com impressoras, notebooks e desktops, leitores e dispositivos inteligentes para operações rápidas e integradas.</p>
         <a href="outsourcing-automacao.html" class="service-card__btn">Saiba Mais</a>
       </div>
 
@@ -754,7 +905,7 @@
   </div>
 </section>
 
-<!-- STATS -->
+<!-- STATS COM FUNDO FULL WIDTH -->
 <section class="stats">
   <div class="stats__bg"></div>
   <div class="container">
@@ -806,7 +957,7 @@
         <div class="brand-item"><img src="img/marcas/samsung.png" alt="Samsung"></div>
         <div class="brand-item"><img src="img/marcas/zebra.png" alt="Zebra"></div>
         <div class="brand-item"><img src="img/marcas/avell.png" alt="Avell"></div>
-        <!-- Repetição para Loop Infinito -->
+        <!-- Duplicação para loop contínuo -->
         <div class="brand-item"><img src="img/marcas/hp.png" alt="HP"></div>
         <div class="brand-item"><img src="img/marcas/dell.png" alt="Dell"></div>
         <div class="brand-item"><img src="img/marcas/lenovo.png" alt="Lenovo"></div>
@@ -837,7 +988,7 @@
   </div>
 </section>
 
-<!-- FOOTER (carregado via fetch de footer.html) -->
+<!-- FOOTER -->
 <div id="footer-container"></div>
 
 <!-- WHATSAPP FLUTUANTE -->
@@ -923,7 +1074,7 @@
       document.getElementById('footer-container').innerHTML = data;
     })
     .catch(error => {
-      console.log('Footer não carregado via fetch. Verifique se está rodando em servidor.');
+      console.log('Footer carregado via fetch (requer servidor local/web).');
     });
 </script>
 
