@@ -1,251 +1,451 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="InfinityCorp - Outsourcing de Impressão, Locação de Notebooks e Automação. Mais de 30 anos de experiência.">
-    <title>InfinityCorp | Outsourcing de Impressão e Tecnologia</title>
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="css/reset.css">
-    <link rel="stylesheet" href="css/header.css">
-    <link rel="stylesheet" href="css/footer.css">
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/form.css">
-    <link rel="stylesheet" href="css/responsive.css">
+<head><script src="https://myhub.ia.br/canvas-vendor/tailwind.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InfinityCorp | Outsourcing de Impressão e Tecnologia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1e40af;
+    --primary-light: #3b82f6;
+    --primary-dark: #1e3a8a;
+    --accent: #ef4444;
+    --accent-hover: #dc2626;
+    --bg-light: #f8fafc;
+    --bg-white: #ffffff;
+    --text-dark: #1e293b;
+    --text-gray: #64748b;
+    --text-light: #94a3b8;
+    --border: #e2e8f0;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background: var(--bg-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4 { font-family: 'Montserrat', sans-serif; font-weight: 800; }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== HEADER ===== */
+  .header {
+    position: fixed; top: 0; left: 0; width: 100%;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+  .header__container {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px; max-width: 1200px; margin: 0 auto;
+  }
+  .header__logo img { height: 50px; width: auto; }
+  .nav__list { display: flex; align-items: center; gap: 4px; list-style: none; }
+  .nav__link {
+    display: block; padding: 10px 18px;
+    color: var(--text-dark); font-weight: 600; font-size: 0.95rem;
+    border-radius: 8px; transition: all 0.2s;
+  }
+  .nav__link:hover, .nav__link.active {
+    color: var(--primary); background: rgba(30,64,175,0.06);
+  }
+  .nav__item--dropdown { position: relative; }
+  .dropdown {
+    position: absolute; top: 110%; left: 0;
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 12px; box-shadow: var(--shadow-lg);
+    padding: 8px; min-width: 260px;
+    opacity: 0; visibility: hidden; transform: translateY(10px);
+    transition: all 0.3s ease;
+    z-index: 100;
+  }
+  .nav__item--dropdown:hover .dropdown, .nav__item--dropdown:focus-within .dropdown {
+    opacity: 1; visibility: visible; transform: translateY(0);
+  }
+  .dropdown a {
+    display: block; padding: 12px 16px;
+    color: var(--text-dark); font-weight: 500; font-size: 0.95rem;
+    border-radius: 8px; transition: all 0.2s;
+  }
+  .dropdown a:hover { background: rgba(30,64,175,0.06); color: var(--primary); }
+  .nav__chevron { font-size: 0.8rem; margin-left: 4px; }
+  .header__cta { display: flex; align-items: center; gap: 16px; }
+  .header__phone {
+    color: var(--text-dark); font-weight: 700; font-size: 0.95rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .header__btn {
+    padding: 12px 28px; background: var(--accent); color: #fff;
+    border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+    transition: all 0.3s;
+  }
+  .header__btn:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(239,68,68,0.35); }
+  .menu-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+  .menu-toggle span { width: 26px; height: 3px; background: var(--text-dark); border-radius: 2px; transition: 0.3s; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 0 80px;
+    overflow: hidden;
+  }
+  .hero__bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      linear-gradient(180deg, rgba(8,18,48,0.88) 0%, rgba(12,28,70,0.94) 55%, rgba(4,8,24,0.98) 100%),
+      url('img/hero/fundo-hero.jpg') center/cover;
+    filter: brightness(0.5) saturate(0.85);
+  }
+  .hero__bg::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.05) 0%, transparent 60%);
+  }
+  .hero__bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(4,8,24,0.7) 100%);
+  }
+  .hero__content { position: relative; z-index: 1; max-width: 680px; color: #fff; }
+  .hero__badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 22px; background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50px; font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 1px; margin-bottom: 28px;
+    backdrop-filter: blur(8px);
+  }
+  .hero__badge::before {
+    content: ''; width: 8px; height: 8px;
+    background: #fbbf24; border-radius: 50%;
+    animation: pulse-dot 2s infinite;
+  }
+  @keyframes pulse-dot {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+  .hero__title { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.1; margin-bottom: 24px; color: #fff; }
+  .hero__title span { color: #fbbf24; }
+  .hero__subtitle { font-size: 1.15rem; color: rgba(255,255,255,0.92); margin-bottom: 40px; line-height: 1.7; max-width: 560px; }
+  .hero__buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 32px; border-radius: 12px;
+    font-weight: 700; font-size: 1rem;
+    transition: all 0.3s; cursor: pointer; border: none;
+  }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 16px rgba(239,68,68,0.4); }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(239,68,68,0.5); }
+  .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border: 2px solid rgba(255,255,255,0.4); backdrop-filter: blur(8px); }
+  .btn-outline:hover { background: #fff; color: var(--primary-dark); border-color: #fff; transform: translateY(-3px); }
+
+  /* ===== SERVIÇOS ===== */
+  .services { padding: 100px 0; background: var(--bg-white); }
+  .section-header { text-align: center; margin-bottom: 64px; }
+  .section-label {
+    display: inline-block; padding: 6px 16px;
+    background: rgba(30,64,175,0.08); color: var(--primary);
+    border-radius: 50px; font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section-title { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--text-dark); margin-bottom: 16px; }
+  .section-subtitle { font-size: 1.1rem; color: var(--text-gray); max-width: 600px; margin: 0 auto; }
+  .services__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 28px; }
+  .service-card {
+    background: #fff; border-radius: var(--radius-lg);
+    padding: 40px 28px; text-align: center;
+    border: 1px solid var(--border);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 4px; background: var(--card-color, var(--primary));
+    transform: scaleX(0); transition: transform 0.4s;
+    transform-origin: left;
+  }
+  .service-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); border-color: transparent; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card__icon {
+    width: 88px; height: 88px; margin: 0 auto 24px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--icon-bg, #f1f5f9);
+    border: 3px solid var(--icon-border, #e2e8f0);
+    transition: all 0.4s;
+  }
+  .service-card:hover .service-card__icon { transform: scale(1.1) rotate(5deg); background: var(--icon-bg-hover, var(--card-color)); border-color: var(--icon-bg-hover, var(--card-color)); }
+  .service-card__icon svg { width: 40px; height: 40px; stroke: var(--icon-color, var(--card-color)); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: all 0.4s; }
+  .service-card:hover .service-card__icon svg { stroke: #fff; }
+  .service-card__title { font-size: 1.3rem; margin-bottom: 14px; color: var(--text-dark); }
+  .service-card__text { color: var(--text-gray); font-size: 0.95rem; line-height: 1.7; margin-bottom: 28px; }
+  .service-card__btn { display: inline-block; padding: 12px 28px; background: var(--card-color); color: #fff; border-radius: 10px; font-weight: 700; font-size: 0.95rem; transition: all 0.3s; }
+  .service-card__btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--card-shadow); filter: brightness(1.1); }
+
+  /* Cores por card */
+  .card-impressao { --card-color: #f97316; --card-shadow: rgba(249,115,22,0.4); --icon-bg: #fff7ed; --icon-border: #fed7aa; --icon-color: #f97316; --icon-bg-hover: #f97316; }
+  .card-notebooks { --card-color: #3b82f6; --card-shadow: rgba(59,130,246,0.4); --icon-bg: #eff6ff; --icon-border: #bfdbfe; --icon-color: #3b82f6; --icon-bg-hover: #3b82f6; }
+  .card-mobile { --card-color: #22c55e; --card-shadow: rgba(34,197,94,0.4); --icon-bg: #f0fdf4; --icon-border: #bbf7d0; --icon-color: #22c55e; --icon-bg-hover: #22c55e; }
+  .card-automacao { --card-color: #ef4444; --card-shadow: rgba(239,68,68,0.4); --icon-bg: #fef2f2; --icon-border: #fecaca; --icon-color: #ef4444; --icon-bg-hover: #ef4444; }
+
+  /* ===== STATS ===== */
+  .stats { position: relative; padding: 100px 0; color: #fff; overflow: hidden; }
+  .stats__bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      linear-gradient(135deg, rgba(30,64,175,0.92) 0%, rgba(15,23,42,0.88) 100%),
+      url('img/hero/fundo-stats.jpg') center/cover fixed;
+  }
+  .stats__bg::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(249,115,22,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(59,130,246,0.15) 0%, transparent 50%);
+  }
+  .stats__grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+  .stat-item { text-align: center; padding: 20px; }
+  .stat-item__number { font-family: 'Montserrat', sans-serif; font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 900; color: #fff; margin-bottom: 8px; line-height: 1; }
+  .stat-item__number .suffix { color: #fbbf24; }
+  .stat-item__label { font-size: 1rem; color: rgba(255,255,255,0.85); font-weight: 500; }
+
+  /* ===== CTA ===== */
+  .cta { padding: 100px 0; background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); color: #fff; text-align: center; position: relative; overflow: hidden; }
+  .cta::before { content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(249,115,22,0.2) 0%, transparent 70%); border-radius: 50%; }
+  .cta__content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .cta__title { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 16px; color: #fff; }
+  .cta__text { font-size: 1.15rem; color: rgba(255,255,255,0.9); margin-bottom: 36px; }
+  .cta__buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* ===== RESPONSIVO ===== */
+  @media (max-width: 992px) {
+    .menu-toggle { display: flex; }
+    .nav { position: fixed; top: 0; right: -100%; width: 80%; max-width: 360px; height: 100vh; background: #fff; padding: 80px 24px 24px; transition: right 0.3s; z-index: 1001; box-shadow: var(--shadow-lg); }
+    .nav.active { right: 0; }
+    .nav__list { flex-direction: column; align-items: flex-start; }
+    .nav__link { width: 100%; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .dropdown { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: none; padding: 0 0 0 16px; min-width: auto; }
+    .header__cta { display: none; }
+  }
+  @media (max-width: 768px) {
+    .hero { min-height: auto; padding: 140px 0 80px; }
+    .hero__buttons { flex-direction: column; }
+    .hero__buttons .btn { width: 100%; justify-content: center; }
+    .services, .stats, .cta { padding: 70px 0; }
+    .stats__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .stats__grid { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 
-    <!-- ===== HEADER ===== -->
-    <header class="header">
-        <div class="header__container">
-            <a href="index.html" class="header__logo">
-                <img src="img/logotipo.png" alt="InfinityCorp">
-            </a>
-            
-            <nav class="nav">
-                <ul class="nav__list">
-                    <li class="nav__item">
-                        <a href="index.html" class="nav__link">Home</a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="sobre.html" class="nav__link">Sobre Nós</a>
-                    </li>
-                    <li class="nav__item has-dropdown">
-                        <a href="#" class="nav__link">Serviços ▾</a>
-                        <ul class="nav__dropdown">
-                            <li><a href="outsourcing-impressao.html" class="nav__link">Outsourcing de Impressão</a></li>
-                            <li><a href="locacao-notebooks.html" class="nav__link">Locação de Notebooks e Desktops</a></li>
-                            <li><a href="locacao-mobile.html" class="nav__link">Locação de Mobile</a></li>
-                            <li><a href="outsourcing-automacao.html" class="nav__link">Outsourcing de Automação</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav__item">
-                        <a href="contato.html" class="nav__link">Contato</a>
-                    </li>
-                </ul>
-            </nav>
-            
-            <div class="header__cta">
-                <a href="tel:+5511930001426" class="header__phone">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-                    (11) 93000-1426
-                </a>
-                <a href="contato.html" class="header__btn">Fale Conosco</a>
-            </div>
-            
-            <div class="menu-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </header>
+<!-- HEADER -->
+<header class="header">
+  <div class="header__container">
+    <a href="index.html" class="header__logo">
+      <img src="img/logotipo.png" alt="InfinityCorp">
+    </a>
+    <nav class="nav" id="nav">
+      <ul class="nav__list">
+        <li><a href="index.html" class="nav__link active">Home</a></li>
+        <li><a href="sobre.html" class="nav__link">Sobre Nós</a></li>
+        <li class="nav__item--dropdown">
+          <a href="#" class="nav__link">Serviços <span class="nav__chevron">▾</span></a>
+          <div class="dropdown">
+            <a href="outsourcing-impressao.html">Outsourcing de Impressão</a>
+            <a href="locacao-notebooks.html">Locação de Notebooks</a>
+            <a href="locacao-mobile.html">Locação de Mobile</a>
+            <a href="outsourcing-automacao.html">Outsourcing de Automação</a>
+          </div>
+        </li>
+        <li><a href="contato.html" class="nav__link">Contato</a></li>
+      </ul>
+    </nav>
+    <div class="header__cta">
+      <a href="tel:+5511930001426" class="header__phone">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+        (11) 93000-1426
+      </a>
+      <a href="contato.html" class="header__btn">Fale Conosco</a>
+    </div>
+    <div class="menu-toggle" id="menuToggle">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
 
-    <!-- ===== MAIN ===== -->
-    <main>
-
-        <!-- HERO -->
-        <section class="hero">
-            <div class="hero__carousel">
-                <div class="hero__slide active" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80');"></div>
-                <div class="hero__slide" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1920&q=80');"></div>
-                <div class="hero__slide" style="background-image: url('https://images.unsplash.com/photo-1551434678-e076c223a692?w=1920&q=80');"></div>
-            </div>
-            
-            <div class="container">
-                <div class="hero__content">
-                    <span class="hero__badge">+30 ANOS DE EXPERIÊNCIA</span>
-                    <h1 class="hero__title">Soluções em <span>Outsourcing</span> de Impressão e Tecnologia</h1>
-                    <p class="hero__subtitle">Há mais de 30 anos transformando a infraestrutura de empresas em todo o Brasil com eficiência, economia e tecnologia de ponta.</p>
-                    <div class="hero__buttons">
-                        <a href="contato.html" class="btn btn-primary">Solicite um Orçamento</a>
-                        <a href="#servicos" class="btn btn-outline">Conheça Nossos Serviços</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="hero__scroll">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
-            </div>
-        </section>
-
-        <!-- SERVIÇOS -->
-        <section class="services section" id="servicos">
-            <div class="container">
-                <h2 class="section-title">Nossos Serviços</h2>
-                <p class="section-subtitle">Soluções completas para otimizar a infraestrutura tecnológica da sua empresa</p>
-                
-                <div class="services__grid">
-                    <!-- Impressão -->
-                    <div class="service-card">
-                        <div class="service-card__icon">
-                            <svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
-                        </div>
-                        <h3 class="service-card__title">Outsourcing de Impressão</h3>
-                        <p class="service-card__text">Gestão completa de impressão com redução de custos, manutenção preventiva e suprimentos inclusos.</p>
-                        <a href="outsourcing-impressao.html" class="service-card__link">Saiba mais →</a>
-                    </div>
-
-                    <!-- Notebooks -->
-                    <div class="service-card">
-                        <div class="service-card__icon">
-                            <svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
-                        </div>
-                        <h3 class="service-card__title">Locação de Notebooks</h3>
-                        <p class="service-card__text">Notebooks e desktops das melhores marcas com suporte técnico, troca ágil e flexibilidade contratual.</p>
-                        <a href="locacao-notebooks.html" class="service-card__link">Saiba mais →</a>
-                    </div>
-
-                    <!-- Mobile -->
-                    <div class="service-card">
-                        <div class="service-card__icon">
-                            <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
-                        </div>
-                        <h3 class="service-card__title">Locação de Mobile</h3>
-                        <p class="service-card__text">Smartphones e tablets corporativos com planos de dados, MDM e gestão completa de dispositivos.</p>
-                        <a href="locacao-mobile.html" class="service-card__link">Saiba mais →</a>
-                    </div>
-
-                    <!-- Automação -->
-                    <div class="service-card">
-                        <div class="service-card__icon">
-                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                        </div>
-                        <h3 class="service-card__title">Outsourcing de Automação</h3>
-                        <p class="service-card__text">Impressoras térmicas, leitores de código de barras, totens e soluções para automação comercial.</p>
-                        <a href="outsourcing-automacao.html" class="service-card__link">Saiba mais →</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- STATS -->
-        <section class="stats section">
-            <div class="container">
-                <div class="stats__grid">
-                    <div class="stat-item">
-                        <div class="stat-item__number">30+</div>
-                        <div class="stat-item__label">Anos de Experiência</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-item__number">500+</div>
-                        <div class="stat-item__label">Clientes Atendidos</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-item__number">10K+</div>
-                        <div class="stat-item__label">Equipamentos Gerenciados</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-item__number">98%</div>
-                        <div class="stat-item__label">Satisfação dos Clientes</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- MARCAS -->
-<section class="marcas">
-  <h2>Marcas que trabalhamos</h2>
-  <div class="marcas-grid">
-    <img src="img/marcas/hp.png" alt="HP">
-    <img src="img/marcas/dell.png" alt="Dell">
-    <img src="img/marcas/lenovo.png" alt="Lenovo">
-    <img src="img/marcas/canon.png" alt="Canon">
-    <img src="img/marcas/epson.png" alt="Epson">
-    <img src="img/marcas/kyocera.png" alt="Kyocera">
-    <img src="img/marcas/brother.png" alt="Brother">
-    <img src="img/marcas/xerox.png" alt="Xerox">
-    <img src="img/marcas/ricoh.png" alt="Ricoh">
-    <img src="img/marcas/samsung.png" alt="Samsung">
-    <img src="img/marcas/zebra.png" alt="Zebra">
-    <img src="img/marcas/avell.png" alt="Avell">
-    <img src="img/marcas/isd.png" alt="ISD">
+<!-- HERO (imagem escura/sombreada corporativa) -->
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="container">
+    <div class="hero__content">
+      <div class="hero__badge">+30 ANOS DE EXPERIÊNCIA</div>
+      <h1 class="hero__title">Soluções em <span>Outsourcing</span> de Impressão e Tecnologia</h1>
+      <p class="hero__subtitle">Há mais de 30 anos transformando a infraestrutura de empresas em todo o Brasil com eficiência, economia e tecnologia de ponta.</p>
+      <div class="hero__buttons">
+        <a href="contato.html" class="btn btn-primary">
+          Solicite um Orçamento
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#servicos" class="btn btn-outline">Conheça Nossos Serviços</a>
+      </div>
+    </div>
   </div>
 </section>
 
-        <!-- CTA FINAL -->
-        <section class="cta-section section">
-            <div class="container">
-                <div class="cta-section__content">
-                    <h2 class="cta-section__title">Pronto para otimizar sua infraestrutura?</h2>
-                    <p class="cta-section__text">Fale com nossos especialistas e descubra como podemos reduzir custos e aumentar a eficiência da sua empresa.</p>
-                    <div class="cta-section__buttons">
-                        <a href="contato.html" class="btn btn-primary">Solicitar Orçamento</a>
-                        <a href="https://wa.me/5511930001426" class="btn btn-outline" target="_blank">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right:8px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                            WhatsApp
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
+<!-- SERVIÇOS -->
+<section class="services" id="servicos">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Nossos Serviços</span>
+      <h2 class="section-title">Soluções completas para sua empresa</h2>
+      <p class="section-subtitle">Otimizamos sua infraestrutura tecnológica com eficiência e economia</p>
+    </div>
+    <div class="services__grid">
 
-    </main>
+      <div class="service-card card-impressao">
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </div>
+        <h3 class="service-card__title">Outsourcing de Impressão</h3>
+        <p class="service-card__text">Reduza custos e aumente a eficiência com nosso serviço de Outsourcing de Impressão. Simplifique sua infraestrutura enquanto nós cuidamos da gestão.</p>
+        <a href="outsourcing-impressao.html" class="service-card__btn">Saiba Mais</a>
+      </div>
 
-    <!-- ===== FOOTER ===== -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer__grid">
-                <div class="footer__col">
-                    <img src="img/logotipo.png" alt="InfinityCorp" style="height:45px; margin-bottom:16px;">
-                    <p class="footer__description">
-                        Mais de 30 anos fornecendo soluções em outsourcing de impressão e tecnologia para empresas de todo o Brasil.
-                    </p>
-                    <div class="footer__social">
-                        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0022 12z"/></svg></a>
-                        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38C1.34 2.69.93 3.36.62 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13.67.67 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.72 2.13-1.38.67-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.72-1.46-1.38-2.13C21.31 1.34 20.64.93 19.86.62 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg></a>
-                        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z"/></svg></a>
-                    </div>
-                </div>
-                
-                <div class="footer__col">
-                    <h4 class="footer__title">Serviços</h4>
-                    <ul class="footer__links">
-                        <li><a href="outsourcing-impressao.html">Outsourcing de Impressão</a></li>
-                        <li><a href="locacao-notebooks.html">Locação de Notebooks</a></li>
-                        <li><a href="locacao-mobile.html">Locação de Mobile</a></li>
-                        <li><a href="outsourcing-automacao.html">Outsourcing de Automação</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer__col">
-                    <h4 class="footer__title">Empresa</h4>
-                    <ul class="footer__links">
-                        <li><a href="sobre.html">Sobre Nós</a></li>
-                        <li><a href="contato.html">Contato</a></li>
-                        <li><a href="#">Política de Privacidade</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer__col">
-                    <h4 class="footer__title">Contato</h4>
-                    <ul class="footer__contact">
-                        <li>
-                            <svg viewBox="0
+      <div class="service-card card-notebooks">
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 8h4"/><path d="M7 11h2"/></svg>
+        </div>
+        <h3 class="service-card__title">Locação de Notebooks e Desktops</h3>
+        <p class="service-card__text">Oferecemos uma gama completa de computadores, tais como Notebooks, Desktops e também Monitores para que você possa escolher a melhor opção.</p>
+        <a href="locacao-notebooks.html" class="service-card__btn">Saiba Mais</a>
+      </div>
+
+      <div class="service-card card-mobile">
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        </div>
+        <h3 class="service-card__title">Locação de Mobiles</h3>
+        <p class="service-card__text">Aumente a produtividade da sua equipe com dispositivos modernos. Tablets e Smartphones de última geração para otimizar seus processos.</p>
+        <a href="locacao-mobile.html" class="service-card__btn">Saiba Mais</a>
+      </div>
+
+      <div class="service-card card-automacao">
+        <div class="service-card__icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+        </div>
+        <h3 class="service-card__title">Outsourcing de Automação</h3>
+        <p class="service-card__text">Soluções em automação comercial com impressoras, notebooks e desktops, leitores e dispositivos inteligentes para operações rápidas e integradas.</p>
+        <a href="outsourcing-automacao.html" class="service-card__btn">Saiba Mais</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats__bg"></div>
+  <div class="container">
+    <div class="stats__grid">
+      <div class="stat-item">
+        <div class="stat-item__number"><span class="counter" data-target="30">0</span><span class="suffix">+</span></div>
+        <div class="stat-item__label">Anos de Experiência</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__number"><span class="counter" data-target="500">0</span><span class="suffix">+</span></div>
+        <div class="stat-item__label">Clientes Atendidos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__number"><span class="counter" data-target="10000">0</span><span class="suffix">+</span></div>
+        <div class="stat-item__label">Equipamentos Gerenciados</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__number"><span class="counter" data-target="98">0</span><span class="suffix">%</span></div>
+        <div class="stat-item__label">Satisfação dos Clientes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta__content">
+    <h2 class="cta__title">Pronto para otimizar sua infraestrutura?</h2>
+    <p class="cta__text">Fale com nossos especialistas e descubra como podemos reduzir custos e aumentar a eficiência da sua empresa.</p>
+    <div class="cta__buttons">
+      <a href="contato.html" class="btn btn-primary">Solicitar Orçamento</a>
+      <a href="https://wa.me/5511930001426" class="btn btn-outline" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP FLUTUANTE -->
+<a href="https://wa.me/5511930001426" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" width="32" height="32" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<style>
+  .whatsapp-float {
+    position: fixed; bottom: 24px; right: 24px;
+    width: 60px; height: 60px; background: #25d366;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+    z-index: 999; transition: all 0.3s;
+    animation: pulse-wa 2s infinite;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); }
+  @keyframes pulse-wa {
+    0%,100% { box-shadow: 0 4px 16px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 24px rgba(37,211,102,0.7); }
+  }
+</style>
+
+<script>
+  // Menu mobile
+  const menuToggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('nav');
+  menuToggle.addEventListener('click', () => {
+    nav.classList.toggle('active');
+  });
+
+  // Contadores animados
+  const counters = document.querySelectorAll('.counter');
+  const animateCounter = (counter) => {
+    const target = +counter.getAttribute('data-target');
+    const duration = 2000;
+    const start = performance.now();
+    const update = (now) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      counter.textContent = Math.floor(eased * target).toLocaleString('pt-BR');
+      if (progress < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { animateCounter(entry.target); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => observer.observe(c));
+</script>
+
+</body>
+</html>
