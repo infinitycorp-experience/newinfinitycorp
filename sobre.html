@@ -1,78 +1,152 @@
-<!doctype html><html><head><meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <script src="https://myhub.ia.br/canvas-vendor/tailwind.js"></script>
-    <style>body{margin:0;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;}</style>
-    </head><body><footer class="footer">
-  <div class="container">
-    <div class="footer__grid">
-      <div>
-        <img src="img/logotipo.png" alt="InfinityCorp" class="footer__logo-img">
-        <p class="footer__description">Mais de 30 anos fornecendo soluções em outsourcing de impressão e tecnologia para empresas de todo o Brasil.</p>
-        <div class="footer__social">
-          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0022 12z"/></svg></a>
-          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38C1.34 2.69.93 3.36.62 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13.67.67 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.72 2.13-1.38.67-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.72-1.46-1.38-2.13C21.31 1.34 20.64.93 19.86.62 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg></a>
-          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z"/></svg></a>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre Nós | InfinityCorp - Excelência em Outsourcing de TI e Impressão</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Base do Projeto -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/whatsapp.css">
+  <link rel="stylesheet" href="css/sobre.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="main-header" id="header">
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        <img src="img/logotipo.png" alt="InfinityCorp Logo" height="42">
+      </a>
+      
+      <nav class="nav-menu">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Início</a></li>
+          <li><a href="sobre.html" class="nav-link active">Sobre Nós</a></li>
+          <li><a href="index.html#servicos" class="nav-link">Serviços</a></li>
+          <li><a href="contato.html" class="nav-link">Contato</a></li>
+        </ul>
+      </nav>
+
+      <a href="contato.html" class="btn-primary">Fale Conosco</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SOBRE ==================== -->
+    <section class="about-hero">
+      <div class="container">
+        <span class="badge">Nossa Trajetória</span>
+        <h1>Há mais de três décadas conectando tecnologia, eficiência e pessoas.</h1>
+        <p>Da fundação em infraestrutura de redes até a consolidação como referência nacional em Outsourcing de TI e Impressão.</p>
+      </div>
+    </section>
+
+    <!-- ==================== HISTÓRIA & CONTEXTO ==================== -->
+    <section class="about-story section-spacing">
+      <div class="container grid-story">
+        <div class="story-content">
+          <span class="section-tag">Quem Somos</span>
+          <h2>Inovação contínua moldada para a realidade do seu negócio</h2>
+          
+          <p>Nossa jornada começou há mais de 32 anos comercializando instalação de redes estruturadas e manutenção de servidores e conexões WAN. Logo cedo, nossos fundadores identificaram um desafio crítico enfrentado pelas empresas: o gargalo operacional na gestão e uso de impressoras.</p>
+          
+          <p>Foi assim que nasceu a <strong>Infinity</strong> focada em <strong>Outsourcing de Impressão</strong>. Ao longo dos anos, com adaptação ao mercado e investimento contínuo em novos talentos, estruturamos uma governança pragmática que nos posicionou entre os maiores players do segmento no Brasil.</p>
+
+          <p>Hoje, nossa excelência também abrange a <strong>Locação e Gestão de Hardwares de T.I.</strong> (Notebooks e Desktops corporativos). Um marco expressivo da nossa expansão foi a abertura da nossa filial em <strong>Fortaleza (CE)</strong>, aproximando ainda mais o atendimento estratégico de clientes em nível nacional.</p>
+        </div>
+
+        <div class="story-stats-card">
+          <div class="stat-item">
+            <span class="stat-number">+32</span>
+            <span class="stat-label">Anos de atuação no mercado corporativo</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">4h</span>
+            <span class="stat-label">Tempo médio de SLA garantido</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">SP & CE</span>
+            <span class="stat-label">Matriz em São Paulo e filial em Fortaleza</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Foco no sucesso e continuidade do cliente</span>
+          </div>
         </div>
       </div>
-      <div>
-        <h4 class="footer__title">Serviços</h4>
-        <ul class="footer__links">
-          <li><a href="outsourcing-impressao.html">Outsourcing de Impressão</a></li>
-          <li><a href="locacao-notebooks.html">Locação de Notebooks</a></li>
-          <li><a href="locacao-mobile.html">Locação de Mobile</a></li>
-          <li><a href="outsourcing-automacao.html">Outsourcing de Automação</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="footer__title">Empresa</h4>
-        <ul class="footer__links">
-          <li><a href="sobre.html">Sobre Nós</a></li>
-          <li><a href="contato.html">Contato</a></li>
-          <li><a href="#">Política de Privacidade</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="footer__title">Contato</h4>
-        <ul class="footer__contact">
-          <li>
-            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
-            <span>R. São Vicente, 230 - Bela Vista, São Paulo - SP</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-            <span>(11) 93000-1426</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-            <span>contato@infinitycorp.com.br</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <p>&copy; 2026 InfinityCorp. Todos os direitos reservados.</p>
-    </div>
-  </div>
-</footer>
+    </section>
 
-<style>
-  .footer { background: #0f172a; color: #fff; padding: 60px 0 0; }
-  .footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
-  .footer__logo-img { height: 50px; margin-bottom: 16px; }
-  .footer__description { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 20px; }
-  .footer__social { display: flex; gap: 12px; }
-  .footer__social a { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
-  .footer__social a:hover { background: var(--accent); transform: translateY(-3px); }
-  .footer__title { font-size: 1.1rem; margin-bottom: 20px; color: #fff; position: relative; padding-bottom: 12px; }
-  .footer__title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 40px; height: 3px; background: var(--accent); border-radius: 2px; }
-  .footer__links { list-style: none; }
-  .footer__links li { margin-bottom: 12px; }
-  .footer__links a { color: rgba(255,255,255,0.7); font-size: 0.9rem; transition: all 0.2s; }
-  .footer__links a:hover { color: #fbbf24; padding-left: 6px; }
-  .footer__contact { list-style: none; }
-  .footer__contact li { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; color: rgba(255,255,255,0.7); font-size: 0.9rem; }
-  .footer__contact svg { flex-shrink: 0; width: 18px; height: 18px; fill: var(--accent); margin-top: 3px; }
-  .footer__bottom { padding: 20px 0; text-align: center; color: rgba(255,255,255,0.5); font-size: 0.85rem; }
-  @media (max-width: 992px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 768px) { .footer__grid { grid-template-columns: 1fr; } }
-</style></body></html>
+    <!-- ==================== PILARES / VALORES ==================== -->
+    <section class="about-pillars section-spacing">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Nossos Pilares</span>
+          <h2>O padrão Infinity de entrega</h2>
+          <p>O que nos move e garante a parceria de longo prazo com nossos clientes.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Pilar 1 -->
+          <div class="pillar-card">
+            <div class="pillar-icon">🎯</div>
+            <h3>Comprometimento</h3>
+            <p>Desenvolvemos soluções singulares e sob medida. Não entregamos pacotes prontos; entendemos a realidade de cada operação.</p>
+          </div>
+
+          <!-- Pilar 2 -->
+          <div class="pillar-card">
+            <div class="pillar-icon">💡</div>
+            <h3>Entendimento</h3>
+            <p>Preparamos planos estratégicos e personalizados que garantem escalabilidade, redução de custos e previsibilidade orçamentária.</p>
+          </div>
+
+          <!-- Pilar 3 -->
+          <div class="pillar-card featured">
+            <div class="pillar-icon">⚡</div>
+            <h3>Visão Técnica & SLA</h3>
+            <p>Atendimento de alta performance com SLA garantido e <strong>tempo médio de resposta de até 4 horas</strong> para manter sua operação 100% ativa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA FINAL ==================== -->
+    <section class="about-cta section-spacing">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Pronto para otimizar a infraestrutura da sua empresa?</h2>
+          <p>Solicite um diagnóstico completo com os nossos especialistas e comprove a diferença de um parceiro estratégico.</p>
+          <div class="cta-actions">
+            <a href="contato.html" class="btn-primary">Falar com um Consultor</a>
+            <a href="https://wa.me/551140630424" target="_blank" class="btn-secondary">Conversar via WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer injetado via fetch ou estático -->
+  <footer id="footer-placeholder"></footer>
+
+  <!-- Scripts -->
+  <script src="js/menu.js"></script>
+  <script>
+    // Carrega o footer unificado
+    fetch('footer.html')
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById('footer-placeholder').innerHTML = html;
+      });
+  </script>
+</body>
+</html>
