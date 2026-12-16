@@ -109,7 +109,7 @@
     position: absolute; inset: 0; z-index: 0;
     background:
       linear-gradient(180deg, rgba(8,18,48,0.88) 0%, rgba(12,28,70,0.94) 55%, rgba(4,8,24,0.98) 100%),
-      url('img/hero/fundo-hero.jpg') center/cover;
+      url('img/hero/fundo-hero.png') center/cover;
     filter: brightness(0.5) saturate(0.85);
   }
   .hero__bg::before {
@@ -136,11 +136,11 @@
   }
   @keyframes pulse-dot {
     0%,100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(1.3); }
+    50% { opacity: 0.5; transform: scale(1.3); }  (2.2rem, 4vw, 3.2rem)
   }
-  .hero__title { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.1; margin-bottom: 24px; color: #fff; }
+  .hero__title { font-size: clamp(2.2rem, 3vw, 3.2rem); line-height: 1.1; margin-bottom: 24px; color: #fff; }
   .hero__title span { color: #fbbf24; }
-  .hero__subtitle { font-size: 1.15rem; color: rgba(255,255,255,0.92); margin-bottom: 40px; line-height: 1.7; max-width: 560px; }
+  .hero__subtitle { font-size: 1.15rem; color: rgba(255,255,255,0.92); margin-bottom: 40px; line-height: 1.7; max-width: 600px; }
   .hero__buttons { display: flex; gap: 16px; flex-wrap: wrap; }
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
@@ -206,7 +206,7 @@
     position: absolute; inset: 0; z-index: 0;
     background:
       linear-gradient(135deg, rgba(30,64,175,0.92) 0%, rgba(15,23,42,0.88) 100%),
-      url('img/hero/fundo-stats.jpg') center/cover fixed;
+      url('img/hero/fundo-stats.jpeg') center/cover fixed;
   }
   .stats__bg::after {
     content: ''; position: absolute; inset: 0;
@@ -214,9 +214,9 @@
       radial-gradient(circle at 20% 50%, rgba(249,115,22,0.15) 0%, transparent 50%),
       radial-gradient(circle at 80% 50%, rgba(59,130,246,0.15) 0%, transparent 50%);
   }
-  .stats__grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+  .stats__grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px; }
   .stat-item { text-align: center; padding: 20px; }
-  .stat-item__number { font-family: 'Montserrat', sans-serif; font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 900; color: #fff; margin-bottom: 8px; line-height: 1; }
+  .stat-item__number { font-family: 'Montserrat', sans-serif; font-size: clamp(3rem, 6vw, 2rem); font-weight: 900; color: #fff; margin-bottom: 8px; line-height: 1; }
   .stat-item__number .suffix { color: #fbbf24; }
   .stat-item__label { font-size: 1rem; color: rgba(255,255,255,0.85); font-weight: 500; }
 
@@ -397,8 +397,8 @@
   <div class="container">
     <div class="hero__content">
       <div class="hero__badge">+30 ANOS DE EXPERIÊNCIA</div>
-      <h1 class="hero__title">Soluções em <span>Outsourcing</span> de Impressão e Tecnologia</h1>
-      <p class="hero__subtitle">Há mais de 30 anos transformando a infraestrutura de empresas em todo o Brasil com eficiência, economia e tecnologia de ponta.</p>
+      <h1 class="hero__title">Soluções em <span>Outsourcing</span> & Locação de Hardwares de T.I.</h1>
+      <p class="hero__subtitle">Temos uma metodologia de trabalho única no mercado, com diferenciais significativos para facilitar a vida de gestores de TI. Vamos surpreendê-los em vários aspectos na operação, proporcionando mais controle e produtividade ao usuário</p>
       <div class="hero__buttons">
         <a href="contato.html" class="btn btn-primary">
           Solicite um Orçamento
@@ -470,16 +470,20 @@
         <div class="stat-item__label">Anos de Experiência</div>
       </div>
       <div class="stat-item">
-        <div class="stat-item__number"><span class="counter" data-target="500">0</span><span class="suffix">+</span></div>
-        <div class="stat-item__label">Clientes Atendidos</div>
+        <div class="stat-item__number"><span class="counter" data-target="27">0</span><span class="suffix">+</span></div>
+        <div class="stat-item__label">Estados Atendidos</div>
       </div>
       <div class="stat-item">
-        <div class="stat-item__number"><span class="counter" data-target="10000">0</span><span class="suffix">+</span></div>
-        <div class="stat-item__label">Equipamentos Gerenciados</div>
+        <div class="stat-item__number"><span class="counter" data-target="400">0</span><span class="suffix">+</span></div>
+        <div class="stat-item__label">Localidades</div>
       </div>
       <div class="stat-item">
-        <div class="stat-item__number"><span class="counter" data-target="98">0</span><span class="suffix">%</span></div>
-        <div class="stat-item__label">Satisfação dos Clientes</div>
+        <div class="stat-item__number"><span class="counter" data-target="1500">0</span><span class="suffix">+</span></div>
+        <div class="stat-item__label">Preventiva/Mês</div>
+      </div>
+            <div class="stat-item">
+        <div class="stat-item__number"><span class="counter" data-target="700">0</span><span>hs</span><span class="suffix">+</span></div>
+        <div class="stat-item__label">Atendimento Presencial</div>
       </div>
     </div>
   </div>
@@ -504,6 +508,7 @@
         <div class="brand-item"><img src="img/marcas/kyocera.png" alt="Kyocera"></div>
         <div class="brand-item"><img src="img/marcas/brother.png" alt="Brother"></div>
         <div class="brand-item"><img src="img/marcas/xerox.png" alt="Xerox"></div>
+        <div class="brand-item"><img src="img/marcas/isd.png" alt="ISD"></div>
         <div class="brand-item"><img src="img/marcas/ricoh.png" alt="Ricoh"></div>
         <div class="brand-item"><img src="img/marcas/samsung.png" alt="Samsung"></div>
         <div class="brand-item"><img src="img/marcas/zebra.png" alt="Zebra"></div>
@@ -517,6 +522,7 @@
         <div class="brand-item"><img src="img/marcas/kyocera.png" alt="Kyocera"></div>
         <div class="brand-item"><img src="img/marcas/brother.png" alt="Brother"></div>
         <div class="brand-item"><img src="img/marcas/xerox.png" alt="Xerox"></div>
+        <div class="brand-item"><img src="img/marcas/isd.png" alt="ISD"></div>
         <div class="brand-item"><img src="img/marcas/ricoh.png" alt="Ricoh"></div>
         <div class="brand-item"><img src="img/marcas/samsung.png" alt="Samsung"></div>
         <div class="brand-item"><img src="img/marcas/zebra.png" alt="Zebra"></div>
