@@ -1,57 +1,74 @@
-// ===== HEADER SCROLL EFFECT =====
-const header = document.querySelector('.header');
+// ===== CONTROLE DO MENU E MEGA MENU =====
+document.addEventListener('DOMContentLoaded', () => {
+  // Mobile Toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('nav');
 
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        header.classList.add('scrolled');
-    } else {
-        header.classList.remove('scrolled');
-    }
-});
-
-// ===== MENU MOBILE =====
-const menuToggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.nav');
-
-menuToggle.addEventListener('click', () => {
-    menuToggle.classList.toggle('active');
-    nav.classList.toggle('active');
-    document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
-});
-
-// ===== DROPDOWN MOBILE =====
-const dropdownItems = document.querySelectorAll('.nav__item.has-dropdown');
-
-dropdownItems.forEach(item => {
-    const link = item.querySelector('.nav__link');
-    
-    link.addEventListener('click', (e) => {
-        if (window.innerWidth <= 992) {
-            e.preventDefault();
-            item.classList.toggle('dropdown-open');
-        }
+  if (menuToggle && nav) {
+    menuToggle.addEventListener('click', () => {
+      nav.classList.toggle('active');
     });
-});
+  }
 
-// ===== FECHAR MENU AO CLICAR EM LINK =====
-const navLinks = document.querySelectorAll('.nav__link:not(.dropdown-toggle)');
+  // Mega Menu Interativo
+  const megaItems = document.querySelectorAll('.mega-menu__item');
+  const megaBg = document.getElementById('megaFeaturedBg');
+  const megaBadge = document.getElementById('megaFeaturedBadge');
+  const megaTitle = document.getElementById('megaFeaturedTitle');
+  const megaDesc = document.getElementById('megaFeaturedDesc');
 
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        if (window.innerWidth <= 992) {
-            menuToggle.classList.remove('active');
-            nav.classList.remove('active');
-            document.body.style.overflow = '';
-        }
+  const defaultFeatured = {
+    img: 'img/hero/fundo-hero.png',
+    badge: 'ATENDIMENTO ESPECIALIZADO',
+    title: 'Vamos conversar?',
+    desc: 'Um especialista da InfinityCorp mostra a solução que melhor se encaixa na sua operação.'
+  };
+
+  if (megaItems.length > 0 && megaBg) {
+    megaItems.forEach(item => {
+      item.addEventListener('mouseenter', () => {
+        const img = item.getAttribute('data-img');
+        const badge = item.getAttribute('data-badge');
+        const title = item.getAttribute('data-title');
+        const desc = item.getAttribute('data-desc');
+
+        megaBg.style.opacity = '0.35';
+        setTimeout(() => {
+          megaBg.style.backgroundImage = `url('${img}')`;
+          megaBg.style.opacity = '1';
+        }, 140);
+
+        if (megaBadge) megaBadge.textContent = badge;
+        if (megaTitle) megaTitle.textContent = title;
+        if (megaDesc) megaDesc.textContent = desc;
+      });
     });
-});
 
-// ===== LINK ATIVO =====
-const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const megaMenu = document.getElementById('megaMenu');
+    if (megaMenu) {
+      megaMenu.addEventListener('mouseleave', () => {
+        megaBg.style.opacity = '0.35';
+        setTimeout(() => {
+          megaBg.style.backgroundImage = `url('${defaultFeatured.img}')`;
+          megaBg.style.opacity = '1';
+        }, 140);
 
-navLinks.forEach(link => {
-    const href = link.getAttribute('href');
-    if (href === currentPage || (currentPage === '' && href === 'index.html')) {
-        link.classList.add('active');
+        if (megaBadge) megaBadge.textContent = defaultFeatured.badge;
+        if (megaTitle) megaTitle.textContent = defaultFeatured.title;
+        if (megaDesc) megaDesc.textContent = defaultFeatured.desc;
+      });
     }
+  }
+
+  // Pré-carregamento das imagens em cache para hover instantâneo
+  const menuImages = [
+    'img/menu/menu-impressao.webp',
+    'img/menu/menu-notebooks.webp',
+    'img/menu/menu-mobile.webp',
+    'img/menu/menu-automacao.webp'
+  ];
+  menuImages.forEach(src => {
+    const img = new Image();
+    img.src = src;
+  });
 });
