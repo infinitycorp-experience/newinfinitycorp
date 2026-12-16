@@ -195,7 +195,6 @@
   .service-card__btn { display: inline-block; padding: 12px 28px; background: var(--card-color); color: #fff; border-radius: 10px; font-weight: 700; font-size: 0.95rem; transition: all 0.3s; }
   .service-card__btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--card-shadow); filter: brightness(1.1); }
 
-  /* Cores por card */
   .card-impressao { --card-color: #f97316; --card-shadow: rgba(249,115,22,0.4); --icon-bg: #fff7ed; --icon-border: #fed7aa; --icon-color: #f97316; --icon-bg-hover: #f97316; }
   .card-notebooks { --card-color: #3b82f6; --card-shadow: rgba(59,130,246,0.4); --icon-bg: #eff6ff; --icon-border: #bfdbfe; --icon-color: #3b82f6; --icon-bg-hover: #3b82f6; }
   .card-mobile { --card-color: #22c55e; --card-shadow: rgba(34,197,94,0.4); --icon-bg: #f0fdf4; --icon-border: #bbf7d0; --icon-color: #22c55e; --icon-bg-hover: #22c55e; }
@@ -221,12 +220,71 @@
   .stat-item__number .suffix { color: #fbbf24; }
   .stat-item__label { font-size: 1rem; color: rgba(255,255,255,0.85); font-weight: 500; }
 
-  /* ===== MARCAS ===== */
-  .brands { padding: 80px 0; background: var(--bg-white); }
-  .brands__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 32px; align-items: center; justify-items: center; }
-  .brand-item { padding: 16px; filter: grayscale(100%) opacity(0.5); transition: all 0.3s; max-width: 120px; }
-  .brand-item:hover { filter: grayscale(0%) opacity(1); transform: scale(1.15); }
-  .brand-item img { max-height: 50px; width: auto; }
+  /* ===== MARCAS - CARROSSEL ===== */
+  .brands { padding: 80px 0; background: var(--bg-white); overflow: hidden; }
+  .brands__header { text-align: center; margin-bottom: 48px; }
+  .brands-carousel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 0;
+  }
+  .brands-carousel::before,
+  .brands-carousel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 150px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .brands-carousel::before {
+    left: 0;
+    background: linear-gradient(to right, #fff 0%, transparent 100%);
+  }
+  .brands-carousel::after {
+    right: 0;
+    background: linear-gradient(to left, #fff 0%, transparent 100%);
+  }
+  .brands-track {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    animation: scroll-brands 30s linear infinite;
+    width: max-content;
+  }
+  .brands-track:hover {
+    animation-play-state: paused;
+  }
+  @keyframes scroll-brands {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .brand-item {
+    flex-shrink: 0;
+    width: 140px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: grayscale(100%) opacity(0.5);
+    transition: all 0.4s ease;
+    transform: scale(1);
+  }
+  .brand-item.active {
+    filter: grayscale(0%) opacity(1);
+    transform: scale(1.25);
+  }
+  .brand-item:hover {
+    filter: grayscale(0%) opacity(1);
+    transform: scale(1.15);
+  }
+  .brand-item img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
 
   /* ===== CTA ===== */
   .cta { padding: 100px 0; background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); color: #fff; text-align: center; position: relative; overflow: hidden; }
@@ -237,23 +295,41 @@
   .cta__buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 
   /* ===== FOOTER ===== */
-  .footer { background: #0f172a; color: #fff; padding: 60px 0 0; }
-  .footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .footer { background: #f8fafc; color: #1e293b; padding: 60px 0 0; border-top: 1px solid #e2e8f0; }
+  .footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid #e2e8f0; }
   .footer__logo-img { height: 50px; margin-bottom: 16px; }
-  .footer__description { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 20px; }
+  .footer__description { color: #64748b; font-size: 0.9rem; margin-bottom: 20px; }
   .footer__social { display: flex; gap: 12px; }
-  .footer__social a { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
-  .footer__social a:hover { background: var(--accent); transform: translateY(-3px); }
-  .footer__title { font-size: 1.1rem; margin-bottom: 20px; color: #fff; position: relative; padding-bottom: 12px; }
-  .footer__title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 40px; height: 3px; background: var(--accent); border-radius: 2px; }
+  .footer__social a { width: 40px; height: 40px; border-radius: 50%; background: #1e40af; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+  .footer__social a:hover { background: #ef4444; transform: translateY(-3px); }
+  .footer__title { font-size: 1.1rem; margin-bottom: 20px; color: #1e293b; position: relative; padding-bottom: 12px; font-family: 'Montserrat', sans-serif; font-weight: 700; }
+  .footer__title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 40px; height: 3px; background: #ef4444; border-radius: 2px; }
   .footer__links { list-style: none; }
   .footer__links li { margin-bottom: 12px; }
-  .footer__links a { color: rgba(255,255,255,0.7); font-size: 0.9rem; transition: all 0.2s; }
-  .footer__links a:hover { color: #fbbf24; padding-left: 6px; }
+  .footer__links a { color: #64748b; font-size: 0.9rem; transition: all 0.2s; }
+  .footer__links a:hover { color: #1e40af; padding-left: 6px; }
   .footer__contact { list-style: none; }
-  .footer__contact li { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; color: rgba(255,255,255,0.7); font-size: 0.9rem; }
-  .footer__contact svg { flex-shrink: 0; width: 18px; height: 18px; fill: var(--accent); margin-top: 3px; }
-  .footer__bottom { padding: 20px 0; text-align: center; color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+  .footer__contact li { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; color: #64748b; font-size: 0.9rem; }
+  .footer__contact svg { flex-shrink: 0; width: 18px; height: 18px; fill: #ef4444; margin-top: 3px; }
+  .footer__bottom { padding: 20px 0; text-align: center; color: #94a3b8; font-size: 0.85rem; }
+  @media (max-width: 992px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 768px) { .footer__grid { grid-template-columns: 1fr; } }
+
+  /* ===== WHATSAPP ===== */
+  .whatsapp-float {
+    position: fixed; bottom: 24px; right: 24px;
+    width: 60px; height: 60px; background: #25d366;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+    z-index: 999; transition: all 0.3s;
+    animation: pulse-wa 2s infinite;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); }
+  .whatsapp-float svg { width: 32px; height: 32px; fill: #fff; }
+  @keyframes pulse-wa {
+    0%,100% { box-shadow: 0 4px 16px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 24px rgba(37,211,102,0.7); }
+  }
 
   /* ===== RESPONSIVO ===== */
   @media (max-width: 992px) {
@@ -264,20 +340,17 @@
     .nav__link { width: 100%; padding: 14px 0; border-bottom: 1px solid var(--border); }
     .dropdown { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: none; padding: 0 0 0 16px; min-width: auto; }
     .header__cta { display: none; }
-    .footer__grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 768px) {
     .hero { min-height: auto; padding: 140px 0 80px; }
     .hero__buttons { flex-direction: column; }
     .hero__buttons .btn { width: 100%; justify-content: center; }
-    .services, .stats, .cta { padding: 70px 0; }
+    .services, .stats, .brands, .cta { padding: 70px 0; }
     .stats__grid { grid-template-columns: 1fr 1fr; }
-    .footer__grid { grid-template-columns: 1fr; }
-    .brands__grid { grid-template-columns: repeat(4, 1fr); }
+    .brand-item { width: 100px; height: 60px; }
   }
   @media (max-width: 480px) {
     .stats__grid { grid-template-columns: 1fr; }
-    .brands__grid { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
 </head>
@@ -318,7 +391,7 @@
   </div>
 </header>
 
-<!-- HERO (imagem escura/sombreada corporativa) -->
+<!-- HERO -->
 <section class="hero">
   <div class="hero__bg"></div>
   <div class="container">
@@ -412,27 +485,43 @@
   </div>
 </section>
 
-<!-- MARCAS -->
+<!-- MARCAS - CARROSSEL -->
 <section class="brands" id="marcas">
   <div class="container">
-    <div class="section-header">
+    <div class="brands__header">
       <span class="section-label">Parceiros</span>
       <h2 class="section-title">Marcas que trabalhamos</h2>
       <p class="section-subtitle">Trabalhamos com as melhores marcas do mercado para garantir qualidade e durabilidade</p>
     </div>
-    <div class="brands__grid">
-      <div class="brand-item"><img src="img/marcas/hp.png" alt="HP"></div>
-      <div class="brand-item"><img src="img/marcas/dell.png" alt="Dell"></div>
-      <div class="brand-item"><img src="img/marcas/lenovo.png" alt="Lenovo"></div>
-      <div class="brand-item"><img src="img/marcas/canon.png" alt="Canon"></div>
-      <div class="brand-item"><img src="img/marcas/epson.png" alt="Epson"></div>
-      <div class="brand-item"><img src="img/marcas/kyocera.png" alt="Kyocera"></div>
-      <div class="brand-item"><img src="img/marcas/brother.png" alt="Brother"></div>
-      <div class="brand-item"><img src="img/marcas/xerox.png" alt="Xerox"></div>
-      <div class="brand-item"><img src="img/marcas/ricoh.png" alt="Ricoh"></div>
-      <div class="brand-item"><img src="img/marcas/samsung.png" alt="Samsung"></div>
-      <div class="brand-item"><img src="img/marcas/zebra.png" alt="Zebra"></div>
-      <div class="brand-item"><img src="img/marcas/avell.png" alt="Avell"></div>
+    <div class="brands-carousel">
+      <div class="brands-track" id="brandsTrack">
+        <!-- Logos duplicados para loop infinito -->
+        <div class="brand-item"><img src="img/marcas/hp.png" alt="HP"></div>
+        <div class="brand-item"><img src="img/marcas/dell.png" alt="Dell"></div>
+        <div class="brand-item"><img src="img/marcas/lenovo.png" alt="Lenovo"></div>
+        <div class="brand-item"><img src="img/marcas/canon.png" alt="Canon"></div>
+        <div class="brand-item"><img src="img/marcas/epson.png" alt="Epson"></div>
+        <div class="brand-item"><img src="img/marcas/kyocera.png" alt="Kyocera"></div>
+        <div class="brand-item"><img src="img/marcas/brother.png" alt="Brother"></div>
+        <div class="brand-item"><img src="img/marcas/xerox.png" alt="Xerox"></div>
+        <div class="brand-item"><img src="img/marcas/ricoh.png" alt="Ricoh"></div>
+        <div class="brand-item"><img src="img/marcas/samsung.png" alt="Samsung"></div>
+        <div class="brand-item"><img src="img/marcas/zebra.png" alt="Zebra"></div>
+        <div class="brand-item"><img src="img/marcas/avell.png" alt="Avell"></div>
+        <!-- Duplicata para loop -->
+        <div class="brand-item"><img src="img/marcas/hp.png" alt="HP"></div>
+        <div class="brand-item"><img src="img/marcas/dell.png" alt="Dell"></div>
+        <div class="brand-item"><img src="img/marcas/lenovo.png" alt="Lenovo"></div>
+        <div class="brand-item"><img src="img/marcas/canon.png" alt="Canon"></div>
+        <div class="brand-item"><img src="img/marcas/epson.png" alt="Epson"></div>
+        <div class="brand-item"><img src="img/marcas/kyocera.png" alt="Kyocera"></div>
+        <div class="brand-item"><img src="img/marcas/brother.png" alt="Brother"></div>
+        <div class="brand-item"><img src="img/marcas/xerox.png" alt="Xerox"></div>
+        <div class="brand-item"><img src="img/marcas/ricoh.png" alt="Ricoh"></div>
+        <div class="brand-item"><img src="img/marcas/samsung.png" alt="Samsung"></div>
+        <div class="brand-item"><img src="img/marcas/zebra.png" alt="Zebra"></div>
+        <div class="brand-item"><img src="img/marcas/avell.png" alt="Avell"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -449,82 +538,13 @@
   </div>
 </section>
 
-<!-- MARCAS PARCEIRAS -->
-
-<!-- FOOTER EMBUTIDO (não depende de footer.html) -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer__grid">
-      <div>
-        <img src="img/logotipo.png" alt="InfinityCorp" class="footer__logo-img">
-        <p class="footer__description">Mais de 30 anos fornecendo soluções em outsourcing de impressão e tecnologia para empresas de todo o Brasil.</p>
-        <div class="footer__social">
-          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0022 12z"/></svg></a>
-          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38C1.34 2.69.93 3.36.62 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13.67.67 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.72 2.13-1.38.67-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.72-1.46-1.38-2.13C21.31 1.34 20.64.93 19.86.62 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg></a>
-          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z"/></svg></a>
-        </div>
-      </div>
-      <div>
-        <h4 class="footer__title">Serviços</h4>
-        <ul class="footer__links">
-          <li><a href="outsourcing-impressao.html">Outsourcing de Impressão</a></li>
-          <li><a href="locacao-notebooks.html">Locação de Notebooks</a></li>
-          <li><a href="locacao-mobile.html">Locação de Mobile</a></li>
-          <li><a href="outsourcing-automacao.html">Outsourcing de Automação</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="footer__title">Empresa</h4>
-        <ul class="footer__links">
-          <li><a href="sobre.html">Sobre Nós</a></li>
-          <li><a href="contato.html">Contato</a></li>
-          <li><a href="#">Política de Privacidade</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="footer__title">Contato</h4>
-        <ul class="footer__contact">
-          <li>
-            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
-            <span>R. São Vicente, 230 - Bela Vista, São Paulo - SP</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-            <span>(11) 93000-1426</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-            <span>contato@infinitycorp.com.br</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <p>&copy; 2026 InfinityCorp. Todos os direitos reservados.</p>
-    </div>
-  </div>
-</footer>
+<!-- FOOTER (carregado via fetch de footer.html) -->
+<div id="footer-container"></div>
 
 <!-- WHATSAPP FLUTUANTE -->
 <a href="https://wa.me/5511930001426" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24" width="32" height="32" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
-
-<style>
-  .whatsapp-float {
-    position: fixed; bottom: 24px; right: 24px;
-    width: 60px; height: 60px; background: #25d366;
-    border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 4px 16px rgba(37,211,102,0.4);
-    z-index: 999; transition: all 0.3s;
-    animation: pulse-wa 2s infinite;
-  }
-  .whatsapp-float:hover { transform: scale(1.1); }
-  @keyframes pulse-wa {
-    0%,100% { box-shadow: 0 4px 16px rgba(37,211,102,0.4); }
-    50% { box-shadow: 0 4px 24px rgba(37,211,102,0.7); }
-  }
-</style>
 
 <script>
   // Menu mobile
@@ -556,6 +576,46 @@
     });
   }, { threshold: 0.5 });
   counters.forEach(c => observer.observe(c));
+
+  // Carrossel de marcas - destaque no centro
+  const track = document.getElementById('brandsTrack');
+  const brandItems = track.querySelectorAll('.brand-item');
+  const totalBrands = brandItems.length / 2; // metade é duplicata
+
+  function updateActiveBrand() {
+    const trackRect = track.getBoundingClientRect();
+    const center = window.innerWidth / 2;
+    
+    brandItems.forEach((item, index) => {
+      const itemRect = item.getBoundingClientRect();
+      const itemCenter = itemRect.left + itemRect.width / 2;
+      const distance = Math.abs(center - itemCenter);
+      
+      // Item mais próximo do centro fica ativo
+      if (distance < 100) {
+        item.classList.add('active');
+      } else {
+        item.classList.remove('active');
+      }
+    });
+  }
+
+  // Atualizar a cada frame
+  function animateBrands() {
+    updateActiveBrand();
+    requestAnimationFrame(animateBrands);
+  }
+  animateBrands();
+
+  // Carregar footer via fetch
+  fetch('footer.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('footer-container').innerHTML = data;
+    })
+    .catch(error => {
+      console.log('Footer não carregado via fetch. Verifique se está rodando em servidor.');
+    });
 </script>
 
 </body>
