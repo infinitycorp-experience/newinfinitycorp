@@ -16,7 +16,7 @@
     --accent-hover: #ea580c;
     --bg-dark: #080e1c;
     --bg-white: #ffffff;
-    --text-dark: #1e293b;
+    --text-dark: #0f172a;
     --text-gray: #64748b;
     --text-light: #94a3b8;
     --border: #e2e8f0;
@@ -27,7 +27,6 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; background-color: var(--bg-dark); }
   
-  /* O fundo do body em tom escuro garante que nenhuma lateral branca apareça */
   body {
     font-family: 'Inter', sans-serif;
     color: var(--text-dark);
@@ -64,37 +63,271 @@
     display: flex; align-items: center; justify-content: space-between;
     padding: 10px 24px; max-width: 1280px; margin: 0 auto;
   }
-  /* Logotipo aumentado */
   .header__logo img { height: 82px; width: auto; }
-  .nav__list { display: flex; align-items: center; gap: 4px; list-style: none; }
+  
+  .nav__list { display: flex; align-items: center; gap: 6px; list-style: none; }
   .nav__link {
-    display: block; padding: 10px 18px;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 18px;
     color: var(--text-dark); font-weight: 600; font-size: 0.95rem;
     border-radius: 8px; transition: all 0.2s;
   }
   .nav__link:hover, .nav__link.active {
     color: var(--primary); background: rgba(30,64,175,0.06);
   }
+  .nav__chevron {
+    font-size: 0.75rem;
+    transition: transform 0.3s ease;
+  }
+
+  /* ===== MEGA MENU ESTILO LOGCOMEX ===== */
   .nav__item--dropdown { position: relative; }
-  .dropdown {
-    position: absolute; top: 110%; left: 0;
-    background: #fff; border: 1px solid var(--border);
-    border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.12);
-    padding: 8px; min-width: 260px;
-    opacity: 0; visibility: hidden; transform: translateY(10px);
-    transition: all 0.3s ease;
-    z-index: 100;
+  
+  /* Seta do menu gira no hover */
+  .nav__item--dropdown:hover .nav__chevron {
+    transform: rotate(180deg);
   }
-  .nav__item--dropdown:hover .dropdown, .nav__item--dropdown:focus-within .dropdown {
-    opacity: 1; visibility: visible; transform: translateY(0);
+
+  .mega-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-40%) translateY(10px);
+    width: 880px;
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.16);
+    padding: 24px 28px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
+    z-index: 1100;
   }
-  .dropdown a {
-    display: block; padding: 12px 16px;
-    color: var(--text-dark); font-weight: 500; font-size: 0.95rem;
-    border-radius: 8px; transition: all 0.2s;
+
+  /* Área invisível para o mouse não perder o hover entre header e menu */
+  .mega-menu::before {
+    content: '';
+    position: absolute;
+    top: -16px;
+    left: 0;
+    right: 0;
+    height: 16px;
   }
-  .dropdown a:hover { background: rgba(30,64,175,0.06); color: var(--primary); }
-  .nav__chevron { font-size: 0.8rem; margin-left: 4px; }
+
+  .nav__item--dropdown:hover .mega-menu,
+  .nav__item--dropdown:focus-within .mega-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-40%) translateY(0);
+  }
+
+  /* Cabeçalho do Mega Menu */
+  .mega-menu__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .mega-menu__tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--primary);
+    background: rgba(30, 64, 175, 0.08);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .mega-menu__subtitle {
+    font-size: 0.88rem;
+    color: var(--text-gray);
+    font-weight: 500;
+  }
+
+  /* Grid: 4 Serviços à Esquerda + Card com Imagem à Direita */
+  .mega-menu__body {
+    display: grid;
+    grid-template-columns: 1.28fr 0.92fr;
+    gap: 22px;
+    align-items: stretch;
+  }
+
+  /* Grid 2x2 dos 4 Serviços */
+  .mega-menu__services {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .mega-menu__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    border: 1px solid transparent;
+    position: relative;
+  }
+
+  .mega-menu__item:hover {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    transform: translateY(-2px);
+  }
+
+  .mega-menu__item-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--svc-bg, #eff6ff);
+    color: var(--svc-color, var(--primary));
+    transition: all 0.25s ease;
+  }
+  .mega-menu__item:hover .mega-menu__item-icon {
+    background: var(--svc-color, var(--primary));
+    color: #ffffff;
+    transform: scale(1.05);
+  }
+  .mega-menu__item-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .mega-menu__item-info {
+    flex-grow: 1;
+  }
+  .mega-menu__item-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: color 0.2s;
+  }
+  .mega-menu__item:hover .mega-menu__item-title {
+    color: var(--svc-color, var(--primary));
+  }
+  .mega-menu__item-desc {
+    font-size: 0.78rem;
+    color: var(--text-gray);
+    line-height: 1.4;
+  }
+  .mega-menu__item-arrow {
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: all 0.25s ease;
+    font-size: 0.85rem;
+    color: var(--svc-color, var(--primary));
+  }
+  .mega-menu__item:hover .mega-menu__item-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Cores temáticas de cada item do menu */
+  .svc-print { --svc-color: #f97316; --svc-bg: #fff7ed; }
+  .svc-notes { --svc-color: #0284c7; --svc-bg: #f0f9ff; }
+  .svc-mobile { --svc-color: #65a30d; --svc-bg: #f7fee7; }
+  .svc-auto { --svc-color: #dc2626; --svc-bg: #fef2f2; }
+
+  /* Card Lateral com Imagem Animada (Estilo Logcomex) */
+  .mega-menu__featured {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 22px;
+    color: #ffffff;
+    min-height: 240px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .mega-menu__featured-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+    transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mega-menu__featured::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 14, 28, 0.2) 0%, rgba(8, 14, 28, 0.92) 80%);
+    z-index: 1;
+  }
+
+  .mega-menu__featured:hover .mega-menu__featured-bg {
+    transform: scale(1.05);
+  }
+
+  .mega-menu__featured-content {
+    position: relative;
+    z-index: 2;
+  }
+  .mega-menu__featured-badge {
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #fbbf24;
+    margin-bottom: 6px;
+    display: inline-block;
+  }
+  .mega-menu__featured-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  .mega-menu__featured-text {
+    font-size: 0.80rem;
+    color: #cbd5e1;
+    line-height: 1.45;
+    margin-bottom: 14px;
+  }
+  .mega-menu__featured-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+    font-size: 0.80rem;
+    font-weight: 700;
+    transition: all 0.25s ease;
+  }
+  .mega-menu__featured-btn:hover {
+    background: #ffffff;
+    color: var(--text-dark);
+    border-color: #ffffff;
+    transform: translateX(3px);
+  }
+
   .header__cta { display: flex; align-items: center; gap: 16px; }
   .header__phone {
     color: var(--text-dark); font-weight: 700; font-size: 0.95rem;
@@ -115,15 +348,15 @@
     width: 100vw;
     margin-left: calc(-50vw + 50%);
     margin-right: calc(-50vw + 50%);
-    min-height: 92vh;
+    min-height: 90vh;
     display: flex;
     align-items: center;
-    padding: 140px 0 160px;
+    /* Ajustado para 100px na base para o meio-termo ideal da sobreposição */
+    padding: 135px 0 100px;
     background: #080e1c;
     border-radius: 0;
   }
 
-  /* Fundo 100% opaco nas pontas: elimina qualquer chance de laterais brancas */
   .hero__bg {
     position: absolute;
     inset: 0;
@@ -165,7 +398,6 @@
     border-radius: 2px;
   }
 
-  /* Título diagramado em exatamente 2 linhas */
   .hero__title {
     font-size: clamp(1.85rem, 2.5vw, 2.45rem);
     line-height: 1.22;
@@ -250,7 +482,6 @@
     z-index: 1;
   }
 
-  /* Linhas com animação de fluxo contínuo do centro para cada ícone */
   .hub-line {
     stroke: rgba(255, 255, 255, 0.25);
     stroke-width: 2;
@@ -263,7 +494,6 @@
     to { stroke-dashoffset: -200; }
   }
 
-  /* Quando o nó está ativo: fluxo de luz acelerado */
   .hub-line.active {
     stroke-width: 3.5;
     stroke-dasharray: 10 6;
@@ -274,7 +504,6 @@
     to { stroke-dashoffset: -80; }
   }
 
-  /* Núcleo Central com Logotipo ampliado */
   .hub-center {
     position: absolute;
     z-index: 4;
@@ -312,7 +541,6 @@
     to { transform: rotate(360deg); }
   }
 
-  /* Nós Periféricos com Cores Individuais */
   .hub-nodes { position: absolute; inset: 0; z-index: 5; }
 
   .hub-node {
@@ -343,7 +571,6 @@
     transition: all 0.3s ease;
   }
 
-  /* Destaque individual na cor do respectivo card */
   .hub-node:hover, .hub-node.active {
     transform: translate(-50%, -50%) scale(1.22);
     border-color: var(--node-color, #38bdf8);
@@ -356,7 +583,6 @@
     filter: drop-shadow(0 0 5px var(--node-color, #38bdf8));
   }
 
-  /* Cards Flutuantes (Tooltips) - 100% Legíveis sem vazar o fundo */
   .hub-tooltip {
     position: absolute;
     width: 285px;
@@ -410,11 +636,12 @@
   .hub-node[data-tooltip-pos="bottom"]:hover .hub-tooltip { transform: translateX(-50%) translateY(0); }
   .hub-nodes.is-hovering .hub-node:not(:hover) { opacity: 0.45; transform: translate(-50%, -50%) scale(0.92); }
 
-  /* ===== SEÇÃO DE SERVIÇOS (SOBREPOSTA AO HERO) ===== */
+  /* ===== SEÇÃO DE SERVIÇOS (MEIO-TERMO PERFEITO DE SOBREPOSIÇÃO) ===== */
   .services-overlay {
     position: relative;
     z-index: 20;
-    margin-top: -110px;
+    /* Ajustado para o meio-termo ideal: nem exagerado nem raso */
+    margin-top: -75px;
     padding-bottom: 90px;
     background: #ffffff;
   }
@@ -431,8 +658,8 @@
     border-radius: var(--radius-lg);
     padding: 38px 24px 32px;
     text-align: center;
-    border: 1px solid rgba(226, 232, 240, 0.8);
-    box-shadow: var(--shadow-card);
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
     overflow: hidden;
@@ -454,7 +681,7 @@
 
   .service-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.18);
     border-color: transparent;
   }
   .service-card:hover::before { transform: scaleX(1); }
@@ -648,9 +875,10 @@
   /* ===== RESPONSIVIDADE ===== */
   @media (max-width: 1100px) {
     .services__grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .services-overlay { margin-top: -60px; }
-    .hero { padding-bottom: 110px; }
+    .services-overlay { margin-top: -55px; }
+    .hero { padding-bottom: 90px; }
     .stats__grid { grid-template-columns: repeat(3, 1fr); }
+    .mega-menu { width: 720px; }
   }
 
   @media (max-width: 900px) {
@@ -666,8 +894,8 @@
 
   @media (max-width: 640px) {
     .services__grid { grid-template-columns: 1fr; }
-    .services-overlay { margin-top: -40px; }
-    .hero { padding: 120px 0 80px; }
+    .services-overlay { margin-top: -35px; }
+    .hero { padding: 120px 0 70px; }
     .hero__hub { max-width: 330px; }
     .hub-node { width: 50px; height: 50px; }
     .hub-node svg { width: 22px; height: 22px; }
@@ -680,28 +908,130 @@
 </head>
 <body>
 
-<!-- HEADER -->
+<!-- HEADER COM MEGA MENU ESTILO LOGCOMEX -->
 <header class="header">
   <div class="header__container">
     <a href="index.html" class="header__logo">
       <img src="img/logotipop.png" alt="InfinityCorp">
     </a>
+    
     <nav class="nav" id="nav">
       <ul class="nav__list">
         <li><a href="index.html" class="nav__link active">Home</a></li>
         <li><a href="sobre.html" class="nav__link">Sobre Nós</a></li>
+        
+        <!-- DROPDOWN MEGA MENU COM IMAGENS E ANIMAÇÃO -->
         <li class="nav__item--dropdown">
-          <a href="#" class="nav__link">Serviços <span class="nav__chevron">▾</span></a>
-          <div class="dropdown">
-            <a href="outsourcing-impressao.html">Outsourcing de Impressão</a>
-            <a href="locacao-notebooks.html">Locação de Notebooks</a>
-            <a href="locacao-mobile.html">Locação de Mobile</a>
-            <a href="outsourcing-automacao.html">Outsourcing de Automação</a>
+          <a href="#servicos" class="nav__link">
+            Serviços <span class="nav__chevron">▾</span>
+          </a>
+          
+          <div class="mega-menu" id="megaMenu">
+            <!-- Topo do Mega Menu -->
+            <div class="mega-menu__header">
+              <span class="mega-menu__tag">NOSSAS SOLUÇÕES</span>
+              <span class="mega-menu__subtitle">Infraestrutura completa de hardwares e serviços gerenciados para sua empresa.</span>
+            </div>
+
+            <!-- Corpo: 4 Serviços + Card Visual -->
+            <div class="mega-menu__body">
+              
+              <!-- Grid dos 4 Serviços -->
+              <div class="mega-menu__services">
+                
+                <!-- 1. Outsourcing de Impressão -->
+                <a href="outsourcing-impressao.html" class="mega-menu__item svc-print" 
+                   data-img="img/menu/menu-impressao.jpg"
+                   data-badge="OUTSOURCING"
+                   data-title="Outsourcing de Impressão"
+                   data-desc="Parque moderno de impressoras e multifuncionais com bilhetagem e suprimentos automatizados.">
+                  <div class="mega-menu__item-icon">
+                    <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  </div>
+                  <div class="mega-menu__item-info">
+                    <div class="mega-menu__item-title">
+                      <span>Outsourcing Impressão</span>
+                      <span class="mega-menu__item-arrow">→</span>
+                    </div>
+                    <p class="mega-menu__item-desc">Gestão completa, suprimentos inclusos e bilhetagem precisa.</p>
+                  </div>
+                </a>
+
+                <!-- 2. Locação de Notebooks -->
+                <a href="locacao-notebooks.html" class="mega-menu__item svc-notes"
+                   data-img="img/menu/menu-notebooks.jpg"
+                   data-badge="EQUIPAMENTOS DE TI"
+                   data-title="Locação de Notebooks"
+                   data-desc="Laptops corporativos e desktops sob medida para alta produtividade da sua equipe.">
+                  <div class="mega-menu__item-icon">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 20h20"/><path d="M12 17v3"/></svg>
+                  </div>
+                  <div class="mega-menu__item-info">
+                    <div class="mega-menu__item-title">
+                      <span>Locação de Notebooks</span>
+                      <span class="mega-menu__item-arrow">→</span>
+                    </div>
+                    <p class="mega-menu__item-desc">Laptops e Desktops configurados para seu fluxo corporativo.</p>
+                  </div>
+                </a>
+
+                <!-- 3. Locação de Mobile -->
+                <a href="locacao-mobile.html" class="mega-menu__item svc-mobile"
+                   data-img="img/menu/menu-mobile.jpg"
+                   data-badge="OPERAÇÃO ÁGIL"
+                   data-title="Locação de Mobiles"
+                   data-desc="Tablets e smartphones preparados para equipes externas, vendas e logística.">
+                  <div class="mega-menu__item-icon">
+                    <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+                  </div>
+                  <div class="mega-menu__item-info">
+                    <div class="mega-menu__item-title">
+                      <span>Locação de Mobiles</span>
+                      <span class="mega-menu__item-arrow">→</span>
+                    </div>
+                    <p class="mega-menu__item-desc">Smartphones e tablets homologados para operações de campo.</p>
+                  </div>
+                </a>
+
+                <!-- 4. Outsourcing de Automação -->
+                <a href="outsourcing-automacao.html" class="mega-menu__item svc-auto"
+                   data-img="img/menu/menu-automacao.jpg"
+                   data-badge="AUTOMAÇÃO COMERCIAL"
+                   data-title="Outsourcing Automação"
+                   data-desc="Terminais inteligentes, leitores e totens para agilidade no atendimento e vendas.">
+                  <div class="mega-menu__item-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><circle cx="12" cy="12" r="4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/></svg>
+                  </div>
+                  <div class="mega-menu__item-info">
+                    <div class="mega-menu__item-title">
+                      <span>Outsourcing Automação</span>
+                      <span class="mega-menu__item-arrow">→</span>
+                    </div>
+                    <p class="mega-menu__item-desc">Totens e terminais para agilidade operacional e controle.</p>
+                  </div>
+                </a>
+
+              </div>
+
+              <!-- Card com Imagem e Animação à Direita (Inspirado no print Logcomex) -->
+              <div class="mega-menu__featured" id="megaFeatured">
+                <div class="mega-menu__featured-bg" id="megaFeaturedBg" style="background-image: url('img/hero/fundo-hero.png');"></div>
+                <div class="mega-menu__featured-content">
+                  <span class="mega-menu__featured-badge" id="megaFeaturedBadge">ATENDIMENTO ESPECIALIZADO</span>
+                  <h4 class="mega-menu__featured-title" id="megaFeaturedTitle">Vamos conversar?</h4>
+                  <p class="mega-menu__featured-text" id="megaFeaturedDesc">Um especialista da InfinityCorp mostra a solução que melhor se encaixa na sua operação.</p>
+                  <a href="contato.html" class="mega-menu__featured-btn">Falar com especialista →</a>
+                </div>
+              </div>
+
+            </div>
           </div>
         </li>
+        
         <li><a href="contato.html" class="nav__link">Contato</a></li>
       </ul>
     </nav>
+
     <div class="header__cta">
       <a href="tel:+5511930001426" class="header__phone">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
@@ -709,13 +1039,14 @@
       </a>
       <a href="contato.html" class="header__btn">Fale Conosco</a>
     </div>
+
     <div class="menu-toggle" id="menuToggle">
       <span></span><span></span><span></span>
     </div>
   </div>
 </header>
 
-<!-- HERO COM FUNDO FULL WIDTH SEM BORDAS BRANCAS -->
+<!-- HERO SECTION -->
 <section class="hero">
   <div class="hero__bg"></div>
   <div class="container">
@@ -746,7 +1077,6 @@
       <!-- Coluna Direita: HUB ECOSSISTEMA COM LINHAS DE ENERGIA -->
       <div class="hero__hub">
         
-        <!-- Linhas SVG (Centro: 250, 250) com pulso contínuo saindo do centro -->
         <svg class="hub-svg-lines" viewBox="0 0 500 500">
           <line id="line-sla" class="hub-line" x1="250" y1="250" x2="250" y2="85" />
           <line id="line-print" class="hub-line" x1="250" y1="250" x2="380" y2="148" />
@@ -757,12 +1087,10 @@
           <line id="line-scanner" class="hub-line" x1="250" y1="250" x2="120" y2="148" />
         </svg>
 
-        <!-- Núcleo Central com Logotipo Aumentado -->
         <div class="hub-center">
           <img src="img/logotipo.png" alt="InfinityCorp">
         </div>
 
-        <!-- Nós Periféricos com Cores Individuais e Textos Otimizados -->
         <div class="hub-nodes" id="hubNodes">
 
           <!-- 1. SLA (Ciano) -->
@@ -837,7 +1165,7 @@
             </div>
           </div>
 
-          <!-- 7. SCANNERS (Âmbar/Dourado) - Foco em Locação de Hardware -->
+          <!-- 7. SCANNERS (Âmbar/Dourado) -->
           <div class="hub-node" style="left: 24%; top: 29.6%; --node-color: #eab308;" data-line="line-scanner" data-color="#eab308" data-tooltip-pos="right">
             <svg viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M5 14V6a2 2 0 012-2h10a2 2 0 012 2v8"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             <div class="hub-tooltip">
@@ -856,7 +1184,7 @@
   </div>
 </section>
 
-<!-- SEÇÃO DE SERVIÇOS SOBREPOSTA AO HERO -->
+<!-- SEÇÃO DE SERVIÇOS (MEIO-TERMO DE SOBREPOSIÇÃO) -->
 <section class="services-overlay" id="servicos">
   <div class="container">
     <div class="services__grid">
@@ -1000,11 +1328,59 @@
 </a>
 
 <script>
-  // Menu mobile
+  // Menu mobile toggle
   const menuToggle = document.getElementById('menuToggle');
   const nav = document.getElementById('nav');
   menuToggle.addEventListener('click', () => {
     nav.classList.toggle('active');
+  });
+
+  // Interatividade do Mega Menu: Animação e Troca da Imagem/Texto ao passar o mouse
+  const megaItems = document.querySelectorAll('.mega-menu__item');
+  const megaBg = document.getElementById('megaFeaturedBg');
+  const megaBadge = document.getElementById('megaFeaturedBadge');
+  const megaTitle = document.getElementById('megaFeaturedTitle');
+  const megaDesc = document.getElementById('megaFeaturedDesc');
+
+  const defaultFeatured = {
+    img: 'img/hero/fundo-hero.png',
+    badge: 'ATENDIMENTO ESPECIALIZADO',
+    title: 'Vamos conversar?',
+    desc: 'Um especialista da InfinityCorp mostra a solução que melhor se encaixa na sua operação.'
+  };
+
+  megaItems.forEach(item => {
+    item.addEventListener('mouseenter', () => {
+      const img = item.getAttribute('data-img');
+      const badge = item.getAttribute('data-badge');
+      const title = item.getAttribute('data-title');
+      const desc = item.getAttribute('data-desc');
+
+      // Transição suave da imagem e dados
+      megaBg.style.opacity = '0.4';
+      setTimeout(() => {
+        megaBg.style.backgroundImage = `url('${img}')`;
+        megaBg.style.opacity = '1';
+      }, 150);
+
+      megaBadge.textContent = badge;
+      megaTitle.textContent = title;
+      megaDesc.textContent = desc;
+    });
+  });
+
+  // Quando o mouse sai do mega menu, restaura o card padrão
+  const megaMenu = document.getElementById('megaMenu');
+  megaMenu.addEventListener('mouseleave', () => {
+    megaBg.style.opacity = '0.4';
+    setTimeout(() => {
+      megaBg.style.backgroundImage = `url('${defaultFeatured.img}')`;
+      megaBg.style.opacity = '1';
+    }, 150);
+
+    megaBadge.textContent = defaultFeatured.badge;
+    megaTitle.textContent = defaultFeatured.title;
+    megaDesc.textContent = defaultFeatured.desc;
   });
 
   // Interatividade do Hub: Linhas e Cores Dinâmicas
