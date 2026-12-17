@@ -106,11 +106,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --------------------------------------------------------
-  // 4. VANTAGENS: TROCA DE FOTO NO HOVER
+  // 4. VANTAGENS: TROCA DE FOTO E SUBTEXTO NO HOVER
   // --------------------------------------------------------
   const advItems = document.querySelectorAll('.adv-item');
   const advFeaturedImg = document.getElementById('advFeaturedImg');
-  const advOverlayTag = document.getElementById('advOverlayTag');
+  const advOverlayTitle = document.getElementById('advOverlayTitle');
+  const advOverlayDesc = document.getElementById('advOverlayDesc');
 
   if (advItems.length > 0) {
     advItems.forEach(item => {
@@ -119,25 +120,24 @@ document.addEventListener('DOMContentLoaded', () => {
         item.classList.add('active');
 
         const imgSrc = item.getAttribute('data-img');
-        const title = item.querySelector('.adv-item__title')?.innerText || '';
+        const title = item.getAttribute('data-title');
+        const desc = item.getAttribute('data-desc');
 
         if (advFeaturedImg) {
           advFeaturedImg.style.opacity = '0.3';
           setTimeout(() => {
             advFeaturedImg.src = imgSrc;
             advFeaturedImg.style.opacity = '1';
-          }, 150);
+          }, 140);
         }
-        if (advOverlayTag && title) {
-          const span = advOverlayTag.querySelector('span');
-          if (span) span.innerText = title;
-        }
+        if (advOverlayTitle) advOverlayTitle.textContent = title;
+        if (advOverlayDesc) advOverlayDesc.textContent = desc;
       });
     });
   }
 
   // --------------------------------------------------------
-  // 5. ATENDIMENTO: PÍLULAS + DESENHO SVG ISOMÉTRICO
+  // 5. ATENDIMENTO: PÍLULAS NO HOVER + DIFERENCIAIS + SVG
   // --------------------------------------------------------
   const isoSvgBox = document.getElementById('isoSvgBox');
   const methContentBox = document.getElementById('methContentBox');
@@ -146,13 +146,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (isoSvgBox && methContentBox && methPills.length > 0) {
     const methodologyData = {
       1: {
-        badge: "ETAPA 01 - AUDITORIA TÉCNICA",
-        title: "Diagnóstico Completo do Parque",
-        desc: "Realizamos uma análise presencial detalhada de todos os computadores, servidores e multifuncionais da sua empresa, identificando gargalos, custos ocultos e pontos críticos de falha.",
+        badge: "SOLUÇÃO SINGULAR",
+        title: "Diagnóstico & Solução Sob Medida",
+        desc: "Tudo é feito de maneira personalizada de acordo com as necessidades operacionais e orçamentárias da sua empresa, identificando previamente gargalos e oportunidades de otimização.",
         features: [
-          "Mapeamento de inventário e obsolescência de hardwares",
-          "Análise de custos com consumíveis e quebras recorrentes",
-          "Identificação de vulnerabilidades de segurança e rede"
+          "Mapeamento integral do parque de equipamentos atual",
+          "Adequação precisa aos fluxos de trabalho de cada equipe",
+          "Eliminação de desperdícios e compras desnecessárias"
         ],
         svg: `<svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
           <polygon points="150,30 270,100 150,170 30,100" stroke="#dc2626" stroke-width="2.5" fill="rgba(220,38,38,0.05)" class="iso-draw-line" />
@@ -164,30 +164,13 @@ document.addEventListener('DOMContentLoaded', () => {
         </svg>`
       },
       2: {
-        badge: "ETAPA 02 - INTELIGÊNCIA OPERACIONAL",
-        title: "Análise de Volumetria & Gargalos",
-        desc: "Com dados reais de uso e fluxo das equipes, calculamos com precisão as necessidades de processamento, impressão e mobilidade, garantindo a eliminação total de ociosidade.",
+        badge: "EQUIPE & UX EXPERIÊNCIA",
+        title: "Capacitação & Treinamento de Usuários",
+        desc: "Profissionais técnicos capacitados para a implantação de sistemas e hardwares, oferecendo treinamento completo a todos os usuários sobre as funcionalidades dos equipamentos instalados.",
         features: [
-          "Estudo de bilhetagem e volume mensal de impressões",
-          "Dimensionamento de memória e processamento para cada setor",
-          "Previsão de crescimento sem necessidade de compras futuras"
-        ],
-        svg: `<svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="150,30 270,100 150,170 30,100" stroke="#dc2626" stroke-width="2" fill="rgba(220,38,38,0.03)" class="iso-draw-line" />
-          <polygon points="80,120 110,105 110,170 80,185" stroke="#dc2626" stroke-width="2" fill="rgba(220,38,38,0.2)" class="iso-draw-line"/>
-          <polygon points="135,90 165,75 165,170 135,185" stroke="#dc2626" stroke-width="2.5" fill="rgba(220,38,38,0.4)" class="iso-draw-line"/>
-          <polygon points="190,60 220,45 220,170 190,185" stroke="#dc2626" stroke-width="3" fill="#dc2626" class="iso-draw-line"/>
-          <line x1="95" y1="112" x2="205" y2="52" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 4" class="iso-draw-line"/>
-        </svg>`
-      },
-      3: {
-        badge: "ETAPA 03 - ROLLOUT E ATIVAÇÃO",
-        title: "Implantação & Setup Completo",
-        desc: "Nossa equipe técnica própria cuida de toda a logística, entrega, instalação física, cabeamento e configuração de softwares corporativos sem interromper a rotina de trabalho.",
-        features: [
-          "Rollout ágil e padronizado em todas as estações de trabalho",
-          "Configuração de bilhetagem e cotas departamentais",
-          "Treinamento prático para os usuários e suporte imediato"
+          "Treinamento prático direto para os colaboradores",
+          "Acompanhamento da curva de adoção operacional",
+          "Menos dúvidas diárias e aumento comprovado de produtividade"
         ],
         svg: `<svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
           <polygon points="150,40 260,105 150,170 40,105" stroke="#dc2626" stroke-width="2" fill="rgba(220,38,38,0.05)" class="iso-draw-line"/>
@@ -197,19 +180,58 @@ document.addEventListener('DOMContentLoaded', () => {
           <path d="M140 180 L148 188 L162 172" stroke="#22c55e" stroke-width="3" stroke-linecap="round" class="iso-draw-line"/>
         </svg>`
       },
-      4: {
-        badge: "ETAPA 04 - CONTINUIDADE OPERACIONAL",
-        title: "Gestão Proativa & SLA Rigoroso",
-        desc: "Mais de 1.500 manutenções preventivas mensais para garantir que sua operação nunca pare. Tempo de atendimento presencial em até 4 horas com substituição rápida de peças.",
+      3: {
+        badge: "TECNOLOGIA MONITORADA",
+        title: "Gestão Automatizada de Insumos & Relatórios",
+        desc: "Total facilidade ao gestor de TI: relatórios de consumo e gestão monitorada em tempo real. Monitoramos o estoque e realizamos a reposição automática de toners e suprimentos sem necessidade de abertura de chamados.",
         features: [
-          "SLA presencial de até 4 horas para chamados críticos",
-          "Envio automatizado de suprimentos e toners antes de acabar",
-          "Relatórios mensais de volumetria e redução comprovada de custos"
+          "Envio proativo de suprimentos antes de acabar",
+          "Relatórios analíticos de bilhetagem e custos por setor",
+          "Zero intervenções constantes da equipe interna de TI"
+        ],
+        svg: `<svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="150,30 270,100 150,170 30,100" stroke="#dc2626" stroke-width="2" fill="rgba(220,38,38,0.03)" class="iso-draw-line" />
+          <polygon points="80,120 110,105 110,170 80,185" stroke="#dc2626" stroke-width="2" fill="rgba(220,38,38,0.2)" class="iso-draw-line"/>
+          <polygon points="135,90 165,75 165,170 135,185" stroke="#dc2626" stroke-width="2.5" fill="rgba(220,38,38,0.4)" class="iso-draw-line"/>
+          <polygon points="190,60 220,45 220,170 190,185" stroke="#dc2626" stroke-width="3" fill="#dc2626" class="iso-draw-line"/>
+          <line x1="95" y1="112" x2="205" y2="52" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 4" class="iso-draw-line"/>
+        </svg>`
+      },
+      4: {
+        badge: "LOGÍSTICA ÁGIL",
+        title: "Malha Logística Terrestre & Aérea",
+        desc: "Parcerias consolidadas com transportadoras estratégicas via malha terrestre e aérea, garantindo entregas rápidas de suprimentos, peças e equipamentos em todo o território nacional.",
+        features: [
+          "Envio expresso para reposições emergenciais",
+          "Rastreamento em tempo real de equipamentos e insumos",
+          "Cobertura operacional ampla para filiais e matriz"
+        ],
+        svg: `<svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="210" x2="150" y2="280" stroke="rgba(220,38,38,0.2)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <line x1="150" y1="280" x2="270" y2="210" stroke="rgba(220,38,38,0.2)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <polygon points="50,110 170,40 170,140 50,210" stroke="#dc2626" stroke-width="2.5" fill="rgba(220,38,38,0.08)" class="iso-draw-line"/>
+          <polygon points="170,40 230,75 230,175 170,140" stroke="#dc2626" stroke-width="2" fill="rgba(15,23,42,0.1)" class="iso-draw-line"/>
+          <polygon points="170,140 210,165 210,210 170,185" stroke="#dc2626" stroke-width="2" fill="rgba(220,38,38,0.15)" class="iso-draw-line"/>
+          <polygon points="210,165 240,148 240,192 210,210" stroke="#dc2626" stroke-width="2" fill="rgba(220,38,38,0.25)" class="iso-draw-line"/>
+          <ellipse cx="85" cy="225" rx="14" ry="9" stroke="#dc2626" stroke-width="2" fill="#0f172a" class="iso-draw-line"/>
+          <ellipse cx="145" cy="190" rx="14" ry="9" stroke="#dc2626" stroke-width="2" fill="#0f172a" class="iso-draw-line"/>
+          <ellipse cx="215" cy="215" rx="14" ry="9" stroke="#dc2626" stroke-width="2" fill="#0f172a" class="iso-draw-line"/>
+        </svg>`
+      },
+      5: {
+        badge: "SLA GARANTIDO",
+        title: "Portal de Chamados & SLA de 4 Horas",
+        desc: "Portal exclusivo para abertura ágil de chamados atípicos. Tempo médio de atendimento presencial de até 4 horas e resolução final em até 24 horas, incluindo substituição do equipamento se necessário.",
+        features: [
+          "SLA presencial de até 4 horas para ocorrências críticas",
+          "Resolução ou troca de equipamento em até 24 horas",
+          "Portal web direto e desburocratizado para chamados"
         ],
         svg: `<svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
           <polygon points="150,30 270,100 150,170 30,100" stroke="#dc2626" stroke-width="2" fill="rgba(220,38,38,0.05)" class="iso-draw-line" />
           <path d="M150 70 L210 100 V160 C210 200 150 230 150 230 C150 230 90 200 90 160 V100 Z" stroke="#dc2626" stroke-width="3" fill="rgba(220,38,38,0.15)" class="iso-draw-line"/>
-          <path d="M130 140 L145 155 L175 125" stroke="#22c55e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="iso-draw-line"/>
+          <circle cx="150" cy="140" r="26" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="4 3" class="iso-draw-line"/>
+          <polyline points="150 126 150 140 160 146" stroke="#22c55e" stroke-width="3" stroke-linecap="round" class="iso-draw-line"/>
         </svg>`
       }
     };
@@ -229,19 +251,22 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           `).join('')}
         </div>
-        <a href="contato.html" class="meth-btn">Solicitar Diagnóstico Gratuito →</a>
+        <a href="contato.html" class="meth-btn">Solicitar Atendimento →</a>
       `;
     };
 
     renderMethodology(1);
 
     methPills.forEach(pill => {
-      pill.addEventListener('click', () => {
+      const activatePill = () => {
         methPills.forEach(p => p.classList.remove('active'));
         pill.classList.add('active');
         const step = pill.getAttribute('data-step');
         renderMethodology(step);
-      });
+      };
+
+      pill.addEventListener('mouseenter', activatePill);
+      pill.addEventListener('click', activatePill);
     });
   }
 
