@@ -710,3 +710,364 @@
     grid-template-columns: 1fr;
   }
 }
+/* ========================================================
+   SISTEMA DE PÍLULAS E CORES DAS 4 SEÇÕES DO LOGOTIPO
+   ======================================================== */
+.pill-badge {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 0.80rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+/* 1. AZUL/CIANO (Parceiros) */
+.pill--blue { background: rgba(2, 132, 199, 0.08); color: #0284c7; border: 1.5px solid rgba(2, 132, 199, 0.25); }
+.highlight--blue { color: #0284c7; }
+
+/* 2. LARANJA (Especialização) */
+.pill--orange { background: rgba(249, 115, 22, 0.08); color: #f97316; border: 1.5px solid rgba(249, 115, 22, 0.25); }
+.highlight--orange { color: #f97316; }
+.divider--orange span:nth-child(2) { background: #f97316; }
+
+/* 3. VERDE (Vantagens) */
+.pill--green { background: rgba(22, 163, 74, 0.15); color: #22c55e; border: 1.5px solid rgba(34, 197, 94, 0.35); }
+.highlight--green { color: #22c55e; }
+.divider--green span:nth-child(2) { background: #22c55e; }
+
+/* 4. VERMELHO (Atendimento) */
+.pill--red { background: rgba(220, 38, 38, 0.08); color: #dc2626; border: 1.5px solid rgba(220, 38, 38, 0.25); }
+.highlight--red { color: #dc2626; }
+.divider--red span:nth-child(2) { background: #dc2626; }
+
+/* Subtítulos em uma linha no desktop */
+@media (min-width: 992px) {
+  .brands .section-subtitle,
+  .home-segments .section-subtitle,
+  .home-advantages .section-subtitle,
+  .home-methodology .section-subtitle {
+    white-space: nowrap;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* ========================================================
+   SEÇÃO 3: VANTAGENS (FUNDO AZUL PROFUNDO + HOVER DE FOTO)
+   ======================================================== */
+.home-advantages {
+  padding: 95px 0 105px;
+  background: #0f1d3d;
+  color: #ffffff;
+  position: relative;
+}
+
+.text-white { color: #ffffff !important; }
+.text-slate { color: #94a3b8 !important; }
+
+.advantages__header {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.advantages__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.advantages__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.adv-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 22px 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.adv-item:hover,
+.adv-item.active {
+  background: rgba(30, 64, 175, 0.22);
+  border-color: #22c55e;
+  transform: translateX(8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.adv-item__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1.5px solid rgba(34, 197, 94, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #22c55e;
+  transition: all 0.3s ease;
+}
+
+.adv-item:hover .adv-item__icon,
+.adv-item.active .adv-item__icon {
+  background: #22c55e;
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.5);
+}
+
+.adv-item__icon svg {
+  width: 26px;
+  height: 26px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.adv-item__title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.adv-item__desc {
+  font-size: 0.90rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.advantages__media {
+  position: relative;
+  width: 100%;
+}
+
+.advantages__image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  background: #080e1c;
+}
+
+.advantages__image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease, transform 0.6s ease;
+}
+
+.advantages__overlay-tag {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  background: rgba(8, 14, 28, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.advantages__overlay-tag::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+/* ========================================================
+   SEÇÃO 4: ATENDIMENTO (PÍLULAS LOGCOMEX + SVG ISOMÉTRICO)
+   ======================================================== */
+.home-methodology {
+  padding: 95px 0 110px;
+  background: #ffffff;
+}
+
+.methodology__header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.methodology-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 50px;
+}
+
+.meth-pill {
+  padding: 12px 26px;
+  border-radius: 50px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.meth-pill:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+  transform: translateY(-2px);
+}
+
+.meth-pill.active {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.35);
+  transform: translateY(-2px);
+}
+
+.methodology__panel {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 50px;
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 48px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.05);
+}
+
+.methodology__graphic {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+}
+
+.iso-svg-box {
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1;
+}
+
+.iso-svg-box svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Efeito de Desenho Automático do SVG */
+.iso-draw-line {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: drawIso 1.2s ease forwards;
+}
+
+@keyframes drawIso {
+  to { stroke-dashoffset: 0; }
+}
+
+.methodology__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.meth-step-badge {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #dc2626;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.meth-step-title {
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  color: #0f172a;
+  font-weight: 800;
+  margin-bottom: 16px;
+  line-height: 1.25;
+}
+
+.meth-step-desc {
+  font-size: 1.02rem;
+  color: #64748b;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.meth-features {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.meth-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.meth-feature-item svg {
+  width: 20px;
+  height: 20px;
+  color: #dc2626;
+  flex-shrink: 0;
+}
+
+.meth-btn {
+  align-self: flex-start;
+  padding: 12px 28px;
+  background: #dc2626;
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.3);
+}
+
+.meth-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.45);
+}
+
+/* RESPONSIVIDADE DAS DUAS NOVAS SEÇÕES */
+@media (max-width: 992px) {
+  .advantages__grid,
+  .methodology__panel {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .methodology__panel {
+    padding: 30px 24px;
+  }
+}
+
