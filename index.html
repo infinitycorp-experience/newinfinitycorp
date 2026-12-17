@@ -481,61 +481,62 @@
       <div class="segments__divider divider--green">
         <span></span><span></span><span></span>
       </div>
-      <p class="section-subtitle text-slate">Passe o mouse sobre os diferenciais e descubra o impacto direto no seu negócio.</p>
+      <p class="section-subtitle text-slate">Passe o mouse sobre os diferenciais e veja o impacto prático em cada detalhe.</p>
     </div>
 
     <div class="advantages__grid">
-      <!-- Coluna da Esquerda: As 4 Vantagens Interativas -->
+      <!-- Coluna da Esquerda: Cards Mais Curtos (Apenas Ícone + Título) -->
       <div class="advantages__list">
         
-        <div class="adv-item active" data-img="img/vantagens/escritorio.jpg" data-alt="Custo Reduzido">
+        <div class="adv-item active" 
+             data-img="img/vantagens/escritorio.jpg" 
+             data-title="Custo Inicial Reduzido"
+             data-desc="Com a locação de equipamentos, você elimina altos investimentos em aquisições de ativos (CAPEX) e transforma despesas em OPEX 100% previsível.">
           <div class="adv-item__icon">
             <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
           </div>
-          <div class="adv-item__info">
-            <h3 class="adv-item__title">Custo Inicial Reduzido</h3>
-            <p class="adv-item__desc">Com a locação de equipamentos, você elimina altos investimentos em CAPEX e transforma despesas em OPEX previsível.</p>
-          </div>
+          <h3 class="adv-item__title">Custo Inicial Reduzido</h3>
         </div>
 
-        <div class="adv-item" data-img="img/vantagens/projetos.webp" data-alt="Projetos Personalizados">
+        <div class="adv-item" 
+             data-img="img/vantagens/projetos.webp" 
+             data-title="Projetos Personalizados"
+             data-desc="Dimensionamos equipamentos e soluções de acordo com as demandas operacionais de cada departamento, garantindo máxima performance sem ociosidade.">
           <div class="adv-item__icon">
             <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
           </div>
-          <div class="adv-item__info">
-            <h3 class="adv-item__title">Projetos Personalizados</h3>
-            <p class="adv-item__desc">Dimensionamos equipamentos e softwares sob medida para a sua rotina, garantindo máxima performance sem ociosidade.</p>
-          </div>
+          <h3 class="adv-item__title">Projetos Personalizados</h3>
         </div>
 
-        <div class="adv-item" data-img="img/vantagens/tecnologia.webp" data-alt="Últimas Tecnologias">
+        <div class="adv-item" 
+             data-img="img/vantagens/tecnologia.webp" 
+             data-title="Últimas Tecnologias"
+             data-desc="Acesso contínuo ao que há de mais moderno em hardware e impressão no mercado global, mantendo sua empresa atualizada e imune à obsolescência.">
           <div class="adv-item__icon">
             <svg viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 11-.57-8.38l5.67-5.67"/></svg>
           </div>
-          <div class="adv-item__info">
-            <h3 class="adv-item__title">Últimas Tecnologias</h3>
-            <p class="adv-item__desc">Acesso contínuo ao que há de mais recente no mercado, mantendo a equipe produtiva e livre de obsolescência tecnológica.</p>
-          </div>
+          <h3 class="adv-item__title">Últimas Tecnologias</h3>
         </div>
 
-        <div class="adv-item" data-img="img/vantagens/suporte.webp" data-alt="Suporte Técnico Especializado">
+        <div class="adv-item" 
+             data-img="img/vantagens/suporte.webp" 
+             data-title="Suporte Técnico & SLA Rígido"
+             data-desc="Garantia contratual de até 4 horas para atendimento presencial especializado e até 24 horas para solução final ou troca física de hardware.">
           <div class="adv-item__icon">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
-          <div class="adv-item__info">
-            <h3 class="adv-item__title">Suporte Técnico & SLA Rígido</h3>
-            <p class="adv-item__desc">SLA garantido com até 4 horas para atendimento presencial e até 24 horas para substituição ou resolução definitiva.</p>
-          </div>
+          <h3 class="adv-item__title">Suporte Técnico & SLA Rígido</h3>
         </div>
 
       </div>
 
-      <!-- Coluna da Direita: Imagem Dinâmica que Troca no Hover -->
+      <!-- Coluna da Direita: Imagem com Título + Subtexto na Legenda -->
       <div class="advantages__media">
         <div class="advantages__image-wrapper">
           <img id="advFeaturedImg" src="img/vantagens/escritorio.jpg" alt="Vantagens da Locação InfinityCorp" onerror="this.src='img/hero/fundo-hero.png'">
           <div class="advantages__overlay-tag" id="advOverlayTag">
-            <span>Custo Inicial Reduzido</span>
+            <div class="adv-overlay__header" id="advOverlayTitle">Custo Inicial Reduzido</div>
+            <p class="adv-overlay__desc" id="advOverlayDesc">Com a locação de equipamentos, você elimina altos investimentos em aquisições de ativos (CAPEX) e transforma despesas em OPEX 100% previsível.</p>
           </div>
         </div>
       </div>
@@ -544,42 +545,37 @@
 </section>
 
 <!-- ==========================================
-     4. ATENDIMENTO PERSONALIZADO (COR VERMELHA DO LOGO)
+     4. ATENDIMENTO ESPECIALIZADO / DIFERENCIAIS (COR VERMELHA DO LOGO)
      ========================================== -->
 <section class="home-methodology section-atendimento" id="atendimento">
   <div class="container">
     <div class="methodology__header">
       <span class="pill-badge pill--red">Atendimento Especializado</span>
-      <h2 class="section-title">Metodologia de Atendimento <span class="highlight--red">Personalizado</span></h2>
+      <h2 class="section-title">Diferenciais & Atendimento <span class="highlight--red">InfinityCorp</span></h2>
       <div class="segments__divider divider--red">
         <span></span><span></span><span></span>
       </div>
-      <p class="section-subtitle">Antes de qualquer contratação, executamos um diagnóstico técnico estruturado em etapas essenciais.</p>
+      <p class="section-subtitle">Passe o mouse sobre os pilares para explorar a estrutura que garante a continuidade da sua operação.</p>
     </div>
 
-    <!-- Pílulas Seletoras (Estilo Logcomex) -->
+    <!-- Pílulas Rápidas no Hover com os 5 Diferenciais Chave -->
     <div class="methodology-pills">
-      <button class="meth-pill active" data-step="1">Diagnóstico do Parque</button>
-      <button class="meth-pill" data-step="2">Análise de Volumetria</button>
-      <button class="meth-pill" data-step="3">Implantação & Setup</button>
-      <button class="meth-pill" data-step="4">Gestão & SLA</button>
+      <button class="meth-pill active" data-step="1">Solução & Diagnóstico</button>
+      <button class="meth-pill" data-step="2">Equipe & Treinamento</button>
+      <button class="meth-pill" data-step="3">Tecnologia & Insumos</button>
+      <button class="meth-pill" data-step="4">Logística Integrada</button>
+      <button class="meth-pill" data-step="5">SLA & Chamados</button>
     </div>
 
-    <!-- Painel Interativo: SVG Isométrico Animado à Esquerda + Conteúdo à Direita -->
+    <!-- Painel Interativo -->
     <div class="methodology__panel">
-      
-      <!-- Coluna Esquerda: SVG Isométrico Técnico com Desenho Animado -->
+      <!-- Coluna Esquerda: SVG Isométrico Animado -->
       <div class="methodology__graphic">
-        <div class="iso-svg-box" id="isoSvgBox">
-          <!-- O SVG é inserido e animado via JavaScript conforme a pílula clicada -->
-        </div>
+        <div class="iso-svg-box" id="isoSvgBox"></div>
       </div>
 
-      <!-- Coluna Direita: Informações Detalhadas da Etapa -->
-      <div class="methodology__content" id="methContentBox">
-        <!-- Renderizado dinamicamente pelo script -->
-      </div>
-
+      <!-- Coluna Direita: Informações Detalhadas -->
+      <div class="methodology__content" id="methContentBox"></div>
     </div>
   </div>
 </section>
