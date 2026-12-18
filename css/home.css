@@ -454,7 +454,7 @@
 .brand-item.active, 
 .brand-item:hover { 
   filter: grayscale(0%) opacity(1); 
-  transform: scale(1.55); /* Subiu de 1.32 para 1.55 (destaque imponente) */
+  transform: scale(1.80); /* Subiu de 1.32 para 1.55 depois 1.80 (destaque imponente) */
   opacity: 1;
   z-index: 5; /* Fica sempre na camada superior */
 }
