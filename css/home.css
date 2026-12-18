@@ -326,7 +326,7 @@
   inset: 0;
   background:
     linear-gradient(180deg, rgba(8, 14, 28, 0.94) 0%, rgba(15, 29, 61, 0.88) 50%, rgba(8, 14, 28, 0.94) 100%),
-    url('../img/hero/fundo-hero.png') center center / cover no-repeat;
+    url('../img/hero/fundo-hero.webp') center center / cover no-repeat;
   pointer-events: none;
   opacity: 0.7;
 }
