@@ -82,19 +82,38 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --------------------------------------------------------
-  // 3. CARROSSEL DE MARCAS
+  // 3. CARROSSEL DE MARCAS (LOOP INFINITO REAL + SPOTLIGHT ÚNICO)
   // --------------------------------------------------------
   const track = document.getElementById('brandsTrack');
   if (track) {
+    // 1. Duplica os logos automaticamente para o loop de 0% a -50% ser contínuo e o HP passar no centro
+    track.innerHTML += track.innerHTML;
+
     const brandItems = track.querySelectorAll('.brand-item');
+
     const updateActiveBrand = () => {
       const center = window.innerWidth / 2;
+      let closestItem = null;
+      let minDistance = Infinity;
+
+      // 2. Encontra o ÚNICO logo mais próximo do centro exato da tela
       brandItems.forEach((item) => {
         const itemRect = item.getBoundingClientRect();
         const itemCenter = itemRect.left + itemRect.width / 2;
         const distance = Math.abs(center - itemCenter);
-        if (distance < 100) item.classList.add('active');
-        else item.classList.remove('active');
+        if (distance < minDistance) {
+          minDistance = distance;
+          closestItem = item;
+        }
+      });
+
+      // 3. Destaca exclusivamente o logo central
+      brandItems.forEach((item) => {
+        if (item === closestItem && minDistance < 85) {
+          item.classList.add('active');
+        } else {
+          item.classList.remove('active');
+        }
       });
     };
 
