@@ -15,14 +15,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 24px;
+  padding: 8px 24px;   /* Reduzimos de 10px para 8px */
   max-width: 1280px;
   margin: 0 auto;
 }
 
 .header__logo img {
-  height: 82px;
+  height: 48px;        /* De 82px para 48px: proporção perfeita! */
   width: auto;
+  display: block;
 }
 
 .nav__list {
