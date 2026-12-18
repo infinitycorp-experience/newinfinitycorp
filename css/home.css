@@ -392,7 +392,7 @@
   position: relative; 
   width: 100%; 
   overflow: hidden; 
-  padding: 22px 0; /* Espaço para o logo crescer sem encostar nas bordas */
+  padding: 32px 0; /* Aumentamos de 22px para 32px */
 }
 
 /* Máscaras de degradê mais largas: escondem o excesso nas pontas e focam a visão no centro */
@@ -450,12 +450,13 @@
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* O DESTAQUE NO CENTRO (SPOTLIGHT) */
+/* O DESTAQUE NO CENTRO (SPOTLIGHT MAIOR) */
 .brand-item.active, 
 .brand-item:hover { 
   filter: grayscale(0%) opacity(1); 
-  transform: scale(1.32); /* Cresce com impacto no palco central */
+  transform: scale(1.55); /* Subiu de 1.32 para 1.55 (destaque imponente) */
   opacity: 1;
+  z-index: 5; /* Fica sempre na camada superior */
 }
 
 .brand-item img { 
@@ -469,7 +470,7 @@
 
 .brand-item.active img,
 .brand-item:hover img {
-  filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.12));
+  filter: drop-shadow(0 10px 20px rgba(15, 23, 42, 0.16)); /* Sombra mais envolvente */
 }
 
 /* Calibragem óptica fina de logos específicos */
