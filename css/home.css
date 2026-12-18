@@ -139,12 +139,19 @@
   background: radial-gradient(circle, #0c1222 0%, #030712 100%);
   border: 3px solid rgba(59, 130, 246, 0.65);
   box-shadow: 0 0 35px rgba(59, 130, 246, 0.45), inset 0 0 18px rgba(59, 130, 246, 0.35);
-  display: flex; align-items: center; justify-content: center; padding: 10px;
+  display: flex; align-items: center; justify-content: center; 
+  padding: 4px; /* Diminuído de 10px para 4px para liberar borda interna */
 }
+
 .hub-center img {
-  width: 92%; height: auto; max-height: 88px; object-fit: contain;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+  width: 92%; 
+  height: auto; 
+  max-height: 118px; /* Aumentado de 88px para 118px */
+  object-fit: contain;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.7));
+  transform: scale(1.12); /* Amplia o logo para preencher o centro perfeitamente */
 }
+
 .hub-center::before {
   content: ''; position: absolute; inset: -8px; border-radius: 50%;
   border: 2px dashed rgba(255, 255, 255, 0.25);
