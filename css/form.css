@@ -25,9 +25,10 @@
   align-items: center;
 }
 
+/* BALÃO DE MENSAGEM DO WHATSAPP (AGORA SOMENTE NO HOVER) */
 .whatsapp-speech-bubble {
   position: absolute;
-  bottom: 64px; /* Flutua logo acima do círculo */
+  bottom: 64px;
   background: #ffffff;
   color: #0f172a;
   padding: 8px 14px;
@@ -39,7 +40,33 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   border: 1px solid #e2e8f0;
   pointer-events: none;
-  animation: floatBubble 3s ease-in-out infinite;
+  
+  /* ESCONDIDO POR PADRÃO */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Triângulo do balão apontando para o WhatsApp */
+.whatsapp-speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #ffffff;
+}
+
+/* APARECE APENAS AO PASSAR O MOUSE NO WHATSAPP */
+.whatsapp-wrapper:hover .whatsapp-speech-bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
 /* Triângulo do balão apontando para o ícone */
