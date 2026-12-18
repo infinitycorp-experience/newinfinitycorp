@@ -352,3 +352,144 @@
   .nav { display: none; }
   .menu-toggle { display: flex; }
 }
+/* ========================================================
+   MICRO TOP-BAR CORPORATIVA (css/header.css)
+   ======================================================== */
+.topbar {
+  background-color: #0b1329;
+  color: #94a3b8;
+  font-size: 0.76rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 0;
+  letter-spacing: 0.2px;
+}
+
+.topbar__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar__badge {
+  background: rgba(249, 115, 22, 0.16);
+  color: #f97316;
+  font-weight: 800;
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.topbar__phone {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.topbar__phone svg {
+  color: #f97316;
+}
+
+.topbar__phone:hover {
+  color: #f97316;
+}
+
+.topbar__divider {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.topbar__schedule {
+  color: #94a3b8;
+}
+
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar__social-label {
+  color: #64748b;
+  font-size: 0.72rem;
+}
+
+.topbar__socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.topbar__social-link:hover {
+  background: #f97316;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* BOTÃO ÁREA DO CLIENTE */
+.header__portal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  background: #0f172a;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.header__portal-btn svg {
+  color: #38bdf8;
+  transition: transform 0.2s ease;
+}
+
+.header__portal-btn:hover {
+  background: #1e293b;
+  border-color: #38bdf8;
+  color: #38bdf8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.2);
+}
+
+.header__portal-btn:hover svg {
+  transform: scale(1.15);
+}
+
+/* No mobile esconde a agenda da topbar para não quebrar */
+@media (max-width: 768px) {
+  .topbar__schedule,
+  .topbar__divider,
+  .topbar__social-label {
+    display: none;
+  }
+}
