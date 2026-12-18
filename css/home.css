@@ -324,11 +324,17 @@
 .stats__bg {
   position: absolute;
   inset: 0;
-background:
-    linear-gradient(90deg, #070e1c 0%, rgba(9, 20, 44, 0.84) 15%, rgba(9, 20, 44, 0.76) 50%, rgba(9, 20, 44, 0.84) 85%, #060b16 100%),
+  background:
+    /* Centro bem translúcido (0.50 ~ 0.52) para a foto tech brilhar */
+    linear-gradient(
+      180deg, 
+      rgba(8, 14, 28, 0.82) 0%, 
+      rgba(15, 29, 61, 0.50) 50%, 
+      rgba(8, 14, 28, 0.82) 100%
+    ),
     url('../img/hero/fundo-hero.webp') center center / cover no-repeat;
   pointer-events: none;
-  opacity: 0.7;
+  opacity: 1; /* Mantemos em 1 para a foto não perder nitidez */
 }
 
 .stats__grid {
