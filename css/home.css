@@ -71,7 +71,7 @@
   z-index: 0;
   background:
     linear-gradient(90deg, #070e1c 0%, rgba(9, 20, 44, 0.84) 15%, rgba(9, 20, 44, 0.76) 50%, rgba(9, 20, 44, 0.84) 85%, #060b16 100%),
-    url('../img/hero/fundo-hero.png') center center / cover no-repeat;
+    url('../img/hero/fundo-hero.webp') center center / cover no-repeat;
 }
 
 .hero__grid {
