@@ -534,6 +534,16 @@
   transform: translateY(-2px) scale(1.1);
   box-shadow: 0 4px 12px rgba(220, 39, 67, 0.4);
 }
+.topbar__social-link.social--facebook {
+  background: #1877f2;
+  color: #ffffff;
+}
+
+.topbar__social-link.social--facebook:hover {
+  background: #0d65d9;
+  transform: translateY(-2px) scale(1.1);
+  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.4);
+}
 
 /* WRAPPER E PÍLULA ELEGANTE DA ÁREA DO CLIENTE */
 .portal-wrapper {
