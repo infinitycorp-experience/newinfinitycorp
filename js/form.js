@@ -10,16 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!modal) return;
 
-  // 1. ABRIR O MODAL: Botão flutuante OU qualquer link com data-open-modal="orcamento"
-  const openTriggers = document.querySelectorAll('[data-open-modal="orcamento"], .btn-open-orcamento');
-  
-  openTriggers.forEach(trigger => {
-    trigger.addEventListener('click', (e) => {
-      e.preventDefault();
-      openModal();
-    });
-  });
-
   function openModal() {
     modal.classList.add('is-open');
     document.body.style.overflow = 'hidden'; // Trava o scroll da página atrás
@@ -29,6 +19,15 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.classList.remove('is-open');
     document.body.style.overflow = ''; // Destrava o scroll
   }
+
+  // 1. ABRIR O MODAL (Escuta global: funciona para o botão flutuante, footer e qualquer página)
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-open-modal="orcamento"], .btn-open-orcamento');
+    if (trigger) {
+      e.preventDefault();
+      openModal();
+    }
+  });
 
   // 2. FECHAR O MODAL (Botão X, clique fora e tecla ESC)
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
