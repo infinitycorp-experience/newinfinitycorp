@@ -419,6 +419,18 @@
   height: auto;
   object-fit: contain; 
 }
+/* Ajustes ópticos individuais */
+.brand-item img[src*="isd"] {
+  max-height: 32px; /* Reduz um pouquinho o iS TECH por ser muito preto e pesado */
+}
+
+.brand-item img[src*="samsung"] {
+  transform: scale(1.18); /* Dá um leve ganho na Samsung por ser uma linha fina */
+}
+
+.brand-item img[src*="epson"] {
+  max-height: 34px; /* Mantém Epson harmônica */
+}
 
 /* ========================================================
    2. ESPECIALIZAÇÃO (COR LARANJA)
