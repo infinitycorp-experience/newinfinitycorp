@@ -393,11 +393,32 @@
 @keyframes scroll-brands { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
 .brand-item {
-  flex-shrink: 0; width: 130px; height: 70px; display: flex; align-items: center; justify-content: center;
-  filter: grayscale(100%) opacity(0.5); transition: all 0.4s ease; transform: scale(1);
+  flex-shrink: 0;
+  width: 140px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px; /* Margem interna para evitar encostar nas bordas */
+  filter: grayscale(100%) opacity(0.5);
+  transition: all 0.4s ease;
+  transform: scale(1);
 }
-.brand-item.active, .brand-item:hover { filter: grayscale(0%) opacity(1); transform: scale(1.12); }
-.brand-item img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+.brand-item.active, 
+.brand-item:hover { 
+  filter: grayscale(0%) opacity(1); 
+  transform: scale(1.12); 
+}
+
+/* O SEGREDO ESTÁ AQUI: Travar a altura máxima */
+.brand-item img { 
+  max-width: 115px; 
+  max-height: 36px; /* Limita a altura para logos altos (iS TECH) não dominarem a tela */
+  width: auto;
+  height: auto;
+  object-fit: contain; 
+}
 
 /* ========================================================
    2. ESPECIALIZAÇÃO (COR LARANJA)
