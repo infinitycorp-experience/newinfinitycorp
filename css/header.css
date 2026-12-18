@@ -493,3 +493,93 @@
     display: none;
   }
 }
+
+/* E-mail no TopBar */
+.topbar__email {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.topbar__email svg {
+  color: #f97316; /* Ícone Laranja */
+}
+
+.topbar__email:hover {
+  color: #f97316;
+}
+
+/* ÍCONES DAS REDES COM CORES OFICIAIS */
+.topbar__social-link.social--linkedin {
+  background: #0a66c2;
+  color: #ffffff;
+}
+
+.topbar__social-link.social--linkedin:hover {
+  background: #004182;
+  transform: translateY(-2px) scale(1.1);
+  box-shadow: 0 4px 12px rgba(10, 102, 194, 0.4);
+}
+
+.topbar__social-link.social--insta {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: #ffffff;
+}
+
+.topbar__social-link.social--insta:hover {
+  transform: translateY(-2px) scale(1.1);
+  box-shadow: 0 4px 12px rgba(220, 39, 67, 0.4);
+}
+
+/* WRAPPER E PÍLULA ELEGANTE DA ÁREA DO CLIENTE */
+.portal-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.portal-pill-tooltip {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1000;
+}
+
+/* Pequena seta apontando para cima */
+.portal-pill-tooltip::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  right: 24px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 5px solid #0f172a;
+}
+
+/* Aparece suavemente no Hover */
+.portal-wrapper:hover .portal-pill-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
