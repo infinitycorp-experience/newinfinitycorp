@@ -594,13 +594,21 @@
 .divider--red span:nth-child(2) { background: #dc2626; }
 
 /* ========================================================
-   3. VANTAGENS (COR VERDE) - COMPACTA E CORRIGIDA
+   3. VANTAGENS (COR VERDE) - FUNDO TECH PADRONIZADO
    ======================================================== */
 .home-advantages {
   padding: 55px 0 65px;
-  background: #0f1d3d;
-  color: #ffffff;
   position: relative;
+  color: #ffffff;
+  background:
+    /* Degradê idêntico ao da barra de stats: suave no meio para a foto aparecer */
+    linear-gradient(
+      180deg, 
+      rgba(8, 14, 28, 0.88) 0%, 
+      rgba(15, 29, 61, 0.55) 50%, 
+      rgba(8, 14, 28, 0.88) 100%
+    ),
+    url('../img/hero/fundo-hero.webp') center center / cover no-repeat;
 }
 
 .text-white { color: #ffffff !important; }
