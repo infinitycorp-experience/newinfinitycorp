@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outsourcing de Impressão Corporativo | InfinityCorp</title>
+<meta name="description" content="Gestão completa de parque de impressão, multifuncionais modernas, bilhetagem precisa e reposição automática de suprimentos.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- CSS Modular do Projeto -->
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/whatsapp.css">
+<link rel="stylesheet" href="css/form.css">
+<!-- CSS Específico da Página de Impressão -->
+<link rel="stylesheet" href="css/outsourcing-impressao.css">
+
+</head>
+<body>
+
+<!-- HEADER ENTERPRISE (IDÊNTICO À HOME) -->
+<header class="header">
+  <div class="topbar">
+    <div class="topbar__container">
+      <div class="topbar__left">
+        <a href="tel:+551140630424" class="topbar__phone">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+          <strong>(11) 4063-0424</strong>
+        </a>
+        <span class="topbar__divider">|</span>
+        <a href="mailto:contato@infinitycorp.com.br" class="topbar__email">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <span>contato@infinitycorp.com.br</span>
+        </a>
+        <span class="topbar__divider">|</span>
+        <span class="topbar__schedule">Atendimento em todo território nacional</span>
+      </div>
+
+      <div class="topbar__right">
+        <span class="topbar__social-label">Conecte-se:</span>
+        <div class="topbar__socials">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="topbar__social-link social--linkedin">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="topbar__social-link social--insta">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="topbar__social-link social--facebook">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7v-7h-2v-3h2V9.5A3.5 3.5 0 0 1 15.5 6H18v3h-2a1 1 0 0 0-1 1v1h3v3h-3v7h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg>
+          </a>          
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="header__container">
+    <a href="index.html" class="header__logo">
+      <img src="img/logotipop.png" alt="InfinityCorp">
+    </a>
+    
+    <nav class="nav" id="nav">
+      <ul class="nav__list">
+        <li><a href="index.html" class="nav__link">Home</a></li>
+        
+        <li class="nav__item--dropdown">
+          <a href="#servicos" class="nav__link active">
+            Serviços <span class="nav__chevron">▾</span>
+          </a>
+          
+          <div class="mega-menu" id="megaMenu">
+            <div class="mega-menu__header">
+              <span class="mega-menu__tag">NOSSAS SOLUÇÕES</span>
+              <span class="mega-menu__subtitle">Infraestrutura completa de hardwares e serviços gerenciados para sua empresa.</span>
+            </div>
+
+            <div class="mega-menu__body">
+              <div class="mega-menu__services">
+                <a href="outsourcing-impressao.html" class="mega-menu__item svc-print active">
+                  <div class="mega-menu__item-icon">
+                    <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  </div>
+                  <div class="mega-menu__item-info">
+                    <div class="mega-menu__item-title">
+                      <span>Outsourcing Impressão</span>
+                      <span class="mega-menu__item-arrow">→</span>
+                    </div>
+                    <p class="mega-menu__item-desc">Gestão completa, suprimentos inclusos e bilhetagem precisa.</p>
+                  </div>
+                </a>
+
+                <a href="locacao-notebooks.html" class="mega-menu__item svc-notes">
+                  <div class="mega-menu__item-icon">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 20h20"/><path d="M12 17v3"/></svg>
+                  </div>
+                  <div class="mega-menu__item-info">
+                    <div class="mega-menu__item-title">
+                      <span>Locação de Notebooks</span>
+                      <span class="mega-menu__item-arrow">→</span>
+                    </div>
+                    <p class="mega-menu__item-desc">Laptops e Desktops configurados para seu fluxo corporativo.</p>
+                  </div>
+                </a>
+
+                <a href="locacao-mobile.html" class="mega-menu__item svc-mobile">
+                  <div class="mega-menu__item-icon">
+                    <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+                  </div>
+                  <div class="mega-menu__item-info">
+                    <div class="mega-menu__item-title">
+                      <span>Locação de Mobiles</span>
+                      <span class="mega-menu__item-arrow">→</span>
+                    </div>
+                    <p class="mega-menu__item-desc">Smartphones e tablets homologados para operações de campo.</p>
+                  </div>
+                </a>
+
+                <a href="outsourcing-automacao.html" class="mega-menu__item svc-auto">
+                  <div class="mega-menu__item-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><circle cx="12" cy="12" r="4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/></svg>
+                  </div>
+                  <div class="mega-menu__item-info">
+                    <div class="mega-menu__item-title">
+                      <span>Outsourcing Automação</span>
+                      <span class="mega-menu__item-arrow">→</span>
+                    </div>
+                    <p class="mega-menu__item-desc">Totens e terminais para agilidade operacional e controle.</p>
+                  </div>
+                </a>
+              </div>
+
+              <div class="mega-menu__featured">
+                <div class="mega-menu__featured-bg" style="background-image: url('img/hero/servicos.webp');"></div>
+                <div class="mega-menu__featured-content">
+                  <span class="mega-menu__featured-badge">ATENDIMENTO ESPECIALIZADO</span>
+                  <h4 class="mega-menu__featured-title">Vamos conversar?</h4>
+                  <p class="mega-menu__featured-text">Um especialista da InfinityCorp mostra a solução que melhor se encaixa na sua operação.</p>
+                  <a href="javascript:void(0)" data-open-modal="orcamento" class="mega-menu__featured-btn">Falar com especialista →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        
+        <li><a href="sobre.html" class="nav__link">Sobre Nós</a></li>  
+        <li><a href="blog.html" class="nav__link">Blog</a></li>   
+      </ul>
+    </nav>
+
+    <div class="header__cta">
+      <div class="portal-wrapper">
+        <a href="https://infinitygo.infinityprint.com.br" target="_blank" rel="noopener noreferrer" class="header__portal-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Área do Cliente</span>
+        </a>
+        <span class="portal-pill-tooltip">Abertura de Chamados &amp; Suporte Técnico</span>
+      </div>
+    </div>
+
+    <div class="menu-toggle" id="menuToggle">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- HERO DA PÁGINA DE SERVIÇO -->
+<section class="page-hero">
+  <div class="page-hero__bg"></div>
+  <div class="container">
+    <div class="page-hero__content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="index.html#servicos">Serviços</a>
+        <span>/</span>
+        <span class="current">Outsourcing de Impressão</span>
+      </div>
+      <span class="pill-badge pill--orange">GESTÃO DE IMPRESSÃO B2B</span>
+      <h1 class="page-hero__title">
+        Outsourcing de Impressão <br>
+        <span>Inteligente &amp; Estratégico</span>
+      </h1>
+      <p class="page-hero__desc">
+        Modernize seu parque de impressoras, elimine investimentos em ativos fixos e tenha controle total de bilhetagem com reposição automatizada de insumos.
+      </p>
+      <div class="page-hero__actions">
+        <a href="javascript:void(0)" data-open-modal="orcamento" class="btn btn-primary">Solicitar Cotação Rápida</a>
+        <a href="https://wa.me/5511930001426" target="_blank" class="btn btn-outline-white">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     SEÇÃO 1: SOLUÇÃO INTELIGENTE (TEXTO DO PRINT 1)
+     ======================================================== -->
+<section class="section-intelligent">
+  <div class="container">
+    <div class="intelligent__grid">
+      
+      <!-- Coluna de Título em Destaque -->
+      <div class="intelligent__lead">
+        <div class="lead-accent-box">
+          <span class="lead-accent-bar"></span>
+          <h2 class="intelligent__title">
+            A solução inteligente para sua tecnologia empresarial
+          </h2>
+        </div>
+        <p class="intelligent__subtitle">
+          Conte com soluções de outsourcing de Impressão e garanta performance para o seu time e alta disponibilidade para o seu negócio.
+        </p>
+        <a href="javascript:void(0)" data-open-modal="orcamento" class="btn-text-link">
+          Analisar meu parque atual →
+        </a>
+      </div>
+
+      <!-- Cards de Apoio da Seção 1 -->
+      <div class="intelligent__cards">
+        <div class="card-feature">
+          <div class="card-feature__icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+          <h3 class="card-feature__title">Tenha eficiência empresarial e redução de custos</h3>
+          <p class="card-feature__text">
+            Oferecemos uma variedade de modelos de impressoras de última geração (Brother, Ricoh, Kyocera, Xerox, Epson, HP), projetadas para atender às demandas dinâmicas do mundo corporativo.
+          </p>
+        </div>
+
+        <div class="card-feature">
+          <div class="card-feature__icon">
+            <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3 class="card-feature__title">Solução prática e estratégica</h3>
+          <p class="card-feature__text">
+            Especialmente quando realizada com uma empresa especializada como a InfinityCorp. Este serviço não só proporciona acesso imediato a equipamentos de alta qualidade, mas também oferece diversas vantagens que vão além da simples aquisição de um equipamento.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     SEÇÃO 2: 4 BENEFÍCIOS ESSENCIAIS (TEXTO DO PRINT 2)
+     ======================================================== -->
+<section class="section-benefits">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="pill-badge pill--blue">VANTAGENS EXCLUSIVAS</span>
+      <h2 class="section-title">Benefícios do Outsourcing com a <span class="highlight--blue">INFINITYCORP</span></h2>
+      <div class="segments__divider divider--blue">
+        <span></span><span></span><span></span>
+      </div>
+      <p class="section-subtitle">Foque no seu negócio principal enquanto nossos especialistas cuidam de cada impressão.</p>
+    </div>
+
+    <div class="benefits__grid">
+      <!-- 1. Redução de Custos -->
+      <div class="benefit-card">
+        <div class="benefit-card__icon icon--orange">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <h3 class="benefit-card__title">Redução de Custos</h3>
+        <p class="benefit-card__text">
+          Mais controle financeiro e menos imprevistos, permitindo que sua empresa invista com segurança e planejamento.
+        </p>
+      </div>
+
+      <!-- 2. Gestão de Ativos -->
+      <div class="benefit-card">
+        <div class="benefit-card__icon icon--blue">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        </div>
+        <h3 class="benefit-card__title">Gestão de Ativos</h3>
+        <p class="benefit-card__text">
+          Assumimos o controle completo dos seus equipamentos, com monitoramento contínuo e gestão inteligente.
+        </p>
+      </div>
+
+      <!-- 3. Assistência Técnica -->
+      <div class="benefit-card">
+        <div class="benefit-card__icon icon--green">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3 class="benefit-card__title">Assistência Técnica</h3>
+        <p class="benefit-card__text">
+          Cobertura para imprevistos e reposição imediata de equipamentos, garantindo continuidade e segurança para sua empresa.
+        </p>
+      </div>
+
+      <!-- 4. Pronta Entrega -->
+      <div class="benefit-card">
+        <div class="benefit-card__icon icon--red">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <h3 class="benefit-card__title">Pronta Entrega</h3>
+        <p class="benefit-card__text">
+          Tenha máquinas prontas a partir da assinatura do contrato. Mais rapidez e agilidade nas suas operações empresariais.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     SEÇÃO 3: MARCAS LÍDERES HOMOLOGADAS (TEXTO DO PRINT 3)
+     ======================================================== -->
+<section class="section-brands-showcase">
+  <div class="container">
+    <div class="section-header-center">
+      <span class="pill-badge pill--orange">FABRICANTES HOMOLOGADOS</span>
+      <h2 class="section-title">Equipamentos dos <span class="highlight--orange">MAIORES FABRICANTES</span></h2>
+      <div class="segments__divider divider--orange">
+        <span></span><span></span><span></span>
+      </div>
+      <p class="section-subtitle">Tecnologia de ponta homologada para garantir robustez e alta tiragem.</p>
+    </div>
+
+    <div class="brands-grid">
+      <!-- 1. XEROX -->
+      <div class="brand-card">
+        <div class="brand-card__media">
+          <img src="img/marcas/xerox.png" alt="Xerox" onerror="this.src='img/hero/fundo-hero.webp'">
+        </div>
+        <div class="brand-card__body">
+          <h3 class="brand-card__title">XEROX</h3>
+          <p class="brand-card__desc">
+            Xerox e InfinityCorp: excelência em impressão corporativa com outsourcing estratégico, bilhetagem avançada e segurança documental.
+          </p>
+          <a href="javascript:void(0)" data-open-modal="orcamento" class="brand-card__link">Consultar Modelos Xerox →</a>
+        </div>
+      </div>
+
+      <!-- 2. KYOCERA -->
+      <div class="brand-card">
+        <div class="brand-card__media">
+          <img src="img/marcas/kyocera.png" alt="Kyocera" onerror="this.src='img/hero/fundo-hero.webp'">
+        </div>
+        <div class="brand-card__body">
+          <h3 class="brand-card__title">Kyocera</h3>
+          <p class="brand-card__desc">
+            Kyocera e InfinityCorp: eficiência em impressão corporativa com durabilidade extrema de componentes e menor custo por página.
+          </p>
+          <a href="javascript:void(0)" data-open-modal="orcamento" class="brand-card__link">Consultar Modelos Kyocera →</a>
+        </div>
+      </div>
+
+      <!-- 3. HP -->
+      <div class="brand-card">
+        <div class="brand-card__media">
+          <img src="img/marcas/hp.webp" alt="HP" onerror="this.src='img/hero/fundo-hero.webp'">
+        </div>
+        <div class="brand-card__body">
+          <h3 class="brand-card__title">HP</h3>
+          <p class="brand-card__desc">
+            HP e InfinityCorp: inovação tecnológica e outsourcing inteligente com gestão de segurança para frotas empresariais.
+          </p>
+          <a href="javascript:void(0)" data-open-modal="orcamento" class="brand-card__link">Consultar Modelos HP →</a>
+        </div>
+      </div>
+
+      <!-- 4. EPSON -->
+      <div class="brand-card">
+        <div class="brand-card__media">
+          <img src="img/marcas/epson.png" alt="Epson" onerror="this.src='img/hero/fundo-hero.webp'">
+        </div>
+        <div class="brand-card__body">
+          <h3 class="brand-card__title">Epson</h3>
+          <p class="brand-card__desc">
+            Epson e InfinityCorp: tecnologia Heat-Free com altíssima economia energética, velocidade de digitalização e baixo impacto ambiental.
+          </p>
+          <a href="javascript:void(0)" data-open-modal="orcamento" class="brand-card__link">Consultar Modelos Epson →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     SEÇÃO 4: BANNER CTA DE CONVERSÃO
+     ======================================================== -->
+<section class="service-cta">
+  <div class="container">
+    <div class="service-cta__box">
+      <div class="service-cta__content">
+        <span class="pill-badge pill--blue">PROPOSTA SOB MEDIDA</span>
+        <h2>Pronto para otimizar os custos de impressão da sua empresa?</h2>
+        <p>Receba um diagnóstico completo do seu parque atual sem compromisso.</p>
+      </div>
+      <div class="service-cta__action">
+        <a href="javascript:void(0)" data-open-modal="orcamento" class="btn btn-primary">Fazer Cotação Agora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER DINÂMICO (CARREGADO VIA JS) -->
+<div id="footer-container"></div>
+
+<!-- GRUPO FLUTUANTE (WHATSAPP + FALE COM A GENTE) -->
+<div class="floating-actions">
+  <div class="whatsapp-wrapper">
+    <div class="whatsapp-speech-bubble">
+      <span>Dúvidas sobre outsourcing? Chame aqui! 👋</span>
+    </div>
+    <a href="https://wa.me/5511930001426" class="whatsapp-float" target="_blank" aria-label="Fale conosco no WhatsApp">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+  </div>
+
+  <button type="button" class="float-quote-btn" data-open-modal="orcamento" aria-label="Solicitar Orçamento">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span>Fale com a Gente</span>
+  </button>
+</div>
+
+<!-- MODAL COMPLETO DE COTAÇÃO (LIGADO AO JS/FORM.JS) -->
+<div class="modal-overlay" id="quoteModal">
+  <div class="modal-container">
+    <button type="button" class="modal-close" id="closeQuoteModal" aria-label="Fechar">&times;</button>
+    
+    <div class="modal-header">
+      <span class="pill-badge">ATENDIMENTO B2B</span>
+      <h3 class="modal-title">Cotação - Outsourcing de Impressão</h3>
+      <p class="modal-subtitle">Preencha os dados e receba uma proposta personalizada.</p>
+    </div>
+
+    <form class="modal-form" id="quoteForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="modalNome">Seu Nome <span>*</span></label>
+          <input type="text" id="modalNome" name="nome" required placeholder="Nome e sobrenome">
+        </div>
+        <div class="form-group">
+          <label for="modalEmpresa">Nome da Empresa <span>*</span></label>
+          <input type="text" id="modalEmpresa" name="empresa" required placeholder="Razão social ou fantasia">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="modalCnpj">CNPJ <span>*</span></label>
+          <input type="text" id="modalCnpj" name="cnpj" required placeholder="00.000.000/0000-00">
+        </div>
+        <div class="form-group">
+          <label for="modalTelefone">Telefone / WhatsApp <span>*</span></label>
+          <input type="tel" id="modalTelefone" name="telefone" required placeholder="(11) 90000-0000">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="modalEmail">E-mail Corporativo <span>*</span></label>
+        <input type="email" id="modalEmail" name="email" required placeholder="contato@suaempresa.com.br">
+      </div>
+
+      <div class="form-group">
+        <label for="modalServico">Solução Desejada <span>*</span></label>
+        <select id="modalServico" name="servico" required>
+          <option value="Outsourcing de Impressão" selected>Outsourcing de Impressão</option>
+          <option value="Locação de Notebooks e Desktops">Locação de Notebooks & Desktops</option>
+          <option value="Locação de Mobiles">Locação de Tablets & Smartphones</option>
+          <option value="Outsourcing de Automação">Automação - Coletores & Totens</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="modalMensagem">Detalhes do Parque Atual (Opcional)</label>
+        <textarea id="modalMensagem" name="mensagem" placeholder="Ex: Quantidade aproximada de multifuncionais, volume mensal de páginas..."></textarea>
+      </div>
+
+      <div class="form-feedback" id="modalFeedback"></div>
+
+      <button type="submit" class="form-submit-btn">Enviar Solicitação →</button>
+    </form>
+  </div>
+</div>
+
+<!-- SCRIPTS MODULARES -->
+<script src="js/form.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/outsourcing-impressao.js"></script>
+
+</body>
+</html>
