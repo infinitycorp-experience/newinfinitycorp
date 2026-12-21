@@ -300,4 +300,77 @@ document.addEventListener('DOMContentLoaded', () => {
       .catch(() => {});
   }
 
+    /* ========================================================
+     CARROSSEL DE VÍDEOS ESTILO STORIES (SEÇÃO HISTÓRIA)
+     ======================================================== */
+  const storySlides = document.querySelectorAll('.story-slide');
+  const storyBarFills = document.querySelectorAll('.story-bar-fill');
+  const storyPrevBtn = document.getElementById('storyPrevBtn');
+  const storyNextBtn = document.getElementById('storyNextBtn');
+
+  if (storySlides.length > 0) {
+    let currentStory = 0;
+    const totalStories = storySlides.length;
+
+    function activateStory(index) {
+      // Pausa e reseta todos os vídeos
+      storySlides.forEach((slide, i) => {
+        const vid = slide.querySelector('video');
+        if (vid) {
+          vid.pause();
+          vid.currentTime = 0;
+        }
+        slide.classList.toggle('active', i === index);
+
+        // Atualiza as barras anteriores e posteriores
+        if (i < index) {
+          storyBarFills[i].style.width = '100%';
+        } else if (i > index) {
+          storyBarFills[i].style.width = '0%';
+        }
+      });
+
+      currentStory = index;
+      const activeVideo = storySlides[currentStory].querySelector('video');
+      
+      if (activeVideo) {
+        activeVideo.play().catch(() => {
+          // Caso autoplay bloqueie, mantém mudo
+          activeVideo.muted = true;
+          activeVideo.play();
+        });
+
+        // Sincroniza a barra de progresso com o tempo real do vídeo
+        activeVideo.ontimeupdate = () => {
+          if (activeVideo.duration) {
+            const pct = (activeVideo.currentTime / activeVideo.duration) * 100;
+            storyBarFills[currentStory].style.width = `${pct}%`;
+          }
+        };
+
+        // Ao terminar o vídeo, pula para o próximo story
+        activeVideo.onended = () => {
+          nextStory();
+        };
+      }
+    }
+
+    function nextStory() {
+      let nextIndex = (currentStory + 1) % totalStories;
+      activateStory(nextIndex);
+    }
+
+    function prevStory() {
+      let prevIndex = (currentStory - 1 + totalStories) % totalStories;
+      activateStory(prevIndex);
+    }
+
+    if (storyNextBtn) storyNextBtn.addEventListener('click', nextStory);
+    if (storyPrevBtn) storyPrevBtn.addEventListener('click', prevStory);
+
+    // Inicia o primeiro vídeo
+    activateStory(0);
+  }
+
+
 });
