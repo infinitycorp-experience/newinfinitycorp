@@ -16,13 +16,13 @@
 <link rel="stylesheet" href="css/header.css">
 <link rel="stylesheet" href="css/whatsapp.css">
 <link rel="stylesheet" href="css/form.css">
-<!-- CSS Específico da Página de Impressão -->
+<!-- CSS Específico da Página -->
 <link rel="stylesheet" href="css/outsourcing-impressao.css">
 
 </head>
 <body>
 
-<!-- HEADER ENTERPRISE (IDÊNTICO À HOME) -->
+<!-- HEADER ENTERPRISE -->
 <header class="header">
   <div class="topbar">
     <div class="topbar__container">
@@ -169,7 +169,7 @@
   </div>
 </header>
 
-<!-- HERO DA PÁGINA DE SERVIÇO -->
+<!-- HERO DA PÁGINA (AJUSTE DO BOTÃO ÚNICO LARANJA) -->
 <section class="page-hero">
   <div class="page-hero__bg"></div>
   <div class="container">
@@ -181,7 +181,10 @@
         <span>/</span>
         <span class="current">Outsourcing de Impressão</span>
       </div>
-      <span class="pill-badge pill--orange">GESTÃO DE IMPRESSÃO B2B</span>
+      
+      <!-- PÍLULA FORMATADA -->
+      <span class="pill-badge pill--hero">GESTÃO DE IMPRESSÃO B2B</span>
+      
       <h1 class="page-hero__title">
         Outsourcing de Impressão <br>
         <span>Inteligente &amp; Estratégico</span>
@@ -189,23 +192,27 @@
       <p class="page-hero__desc">
         Modernize seu parque de impressoras, elimine investimentos em ativos fixos e tenha controle total de bilhetagem com reposição automatizada de insumos.
       </p>
+      
+      <!-- APENAS O BOTÃO LARANJA SOLICITADO -->
       <div class="page-hero__actions">
-        <a href="javascript:void(0)" data-open-modal="orcamento" class="btn btn-primary">Solicitar Cotação Rápida</a>
-        <a href="https://wa.me/5511930001426" target="_blank" class="btn btn-outline-white">Falar no WhatsApp</a>
+        <a href="javascript:void(0)" data-open-modal="orcamento" class="btn btn-primary btn-hero-single">
+          Fale com nossos especialistas
+        </a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ========================================================
-     SEÇÃO 1: SOLUÇÃO INTELIGENTE (TEXTO DO PRINT 1)
+     SEÇÃO 1: A SOLUÇÃO INTELIGENTE (COM CARROSSEL DE 7 ITENS)
      ======================================================== -->
 <section class="section-intelligent">
   <div class="container">
     <div class="intelligent__grid">
       
-      <!-- Coluna de Título em Destaque -->
+      <!-- Coluna Fixa da Esquerda -->
       <div class="intelligent__lead">
+        <span class="pill-badge pill--orange">A SOLUÇÃO INTELIGENTE</span>
         <div class="lead-accent-box">
           <span class="lead-accent-bar"></span>
           <h2 class="intelligent__title">
@@ -218,28 +225,95 @@
         <a href="javascript:void(0)" data-open-modal="orcamento" class="btn-text-link">
           Analisar meu parque atual →
         </a>
+
+        <!-- Controles do Carrossel de Soluções -->
+        <div class="carousel-controls">
+          <button type="button" class="btn-carousel-nav" id="solPrevBtn" aria-label="Card anterior">←</button>
+          <button type="button" class="btn-carousel-nav" id="solNextBtn" aria-label="Próximo card">→</button>
+        </div>
       </div>
 
-      <!-- Cards de Apoio da Seção 1 -->
-      <div class="intelligent__cards">
-        <div class="card-feature">
-          <div class="card-feature__icon">
-            <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      <!-- Carrossel de Cards à Direita (7 Cards) -->
+      <div class="intelligent__carousel-wrapper">
+        <div class="intelligent__track" id="intelligentTrack">
+          
+          <!-- Card 1 -->
+          <div class="card-feature">
+            <div class="card-feature__icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+            </div>
+            <h3 class="card-feature__title">Tenha eficiência empresarial e redução de custos</h3>
+            <p class="card-feature__text">
+              Oferecemos uma variedade de modelos de impressoras de última geração (Brother, Ricoh, Kyocera, Xerox, Epson, HP), projetadas para atender às demandas dinâmicas do mundo corporativo.
+            </p>
           </div>
-          <h3 class="card-feature__title">Tenha eficiência empresarial e redução de custos</h3>
-          <p class="card-feature__text">
-            Oferecemos uma variedade de modelos de impressoras de última geração (Brother, Ricoh, Kyocera, Xerox, Epson, HP), projetadas para atender às demandas dinâmicas do mundo corporativo.
-          </p>
-        </div>
 
-        <div class="card-feature">
-          <div class="card-feature__icon">
-            <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <!-- Card 2 -->
+          <div class="card-feature">
+            <div class="card-feature__icon">
+              <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h3 class="card-feature__title">Solução prática e estratégica</h3>
+            <p class="card-feature__text">
+              Especialmente quando realizada com uma empresa especializada como a InfinityCorp. Proporciona acesso imediato a equipamentos de ponta com gestão contratual transparente.
+            </p>
           </div>
-          <h3 class="card-feature__title">Solução prática e estratégica</h3>
-          <p class="card-feature__text">
-            Especialmente quando realizada com uma empresa especializada como a InfinityCorp. Este serviço não só proporciona acesso imediato a equipamentos de alta qualidade, mas também oferece diversas vantagens que vão além da simples aquisição de um equipamento.
-          </p>
+
+          <!-- Card 3 (Novo) -->
+          <div class="card-feature">
+            <div class="card-feature__icon">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3 class="card-feature__title">Otimização de Processos</h3>
+            <p class="card-feature__text">
+              Fluxos de trabalho digitalizados e bilhetagem inteligente que eliminam gargalos, filas de impressão e desperdícios em todos os setores da empresa.
+            </p>
+          </div>
+
+          <!-- Card 4 (Novo) -->
+          <div class="card-feature">
+            <div class="card-feature__icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3 class="card-feature__title">Equipamentos Homologados</h3>
+            <p class="card-feature__text">
+              Parque tecnológico padronizado com as marcas mais confiáveis do mercado global, testadas sob rigorosos critérios corporativos de durabilidade.
+            </p>
+          </div>
+
+          <!-- Card 5 (Novo) -->
+          <div class="card-feature">
+            <div class="card-feature__icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3 class="card-feature__title">Operação Sem Falhas</h3>
+            <p class="card-feature__text">
+              Rotinas de manutenção preventiva periódicas e suporte técnico dedicado para assegurar que seus departamentos nunca fiquem parados por falta de impressão.
+            </p>
+          </div>
+
+          <!-- Card 6 (Novo) -->
+          <div class="card-feature">
+            <div class="card-feature__icon">
+              <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+            </div>
+            <h3 class="card-feature__title">Investimento Inteligente</h3>
+            <p class="card-feature__text">
+              Substituição de gastos imprevisíveis com compras e consertos (CAPEX) por uma locação mensal previsível e 100% dedutível como despesa operacional (OPEX).
+            </p>
+          </div>
+
+          <!-- Card 7 (Novo) -->
+          <div class="card-feature">
+            <div class="card-feature__icon">
+              <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3 class="card-feature__title">Mais Produtividade</h3>
+            <p class="card-feature__text">
+              Sua equipe de TI e seus colaboradores mantêm foco exclusivo no core business da empresa, enquanto a InfinityCorp assume insumos, peças e suporte.
+            </p>
+          </div>
+
         </div>
       </div>
 
@@ -248,7 +322,7 @@
 </section>
 
 <!-- ========================================================
-     SEÇÃO 2: 4 BENEFÍCIOS ESSENCIAIS (TEXTO DO PRINT 2)
+     SEÇÃO 2: VANTAGENS EXCLUSIVAS (CARROSSEL CONTÍNUO INFINITO)
      ======================================================== -->
 <section class="section-benefits">
   <div class="container">
@@ -260,8 +334,12 @@
       </div>
       <p class="section-subtitle">Foque no seu negócio principal enquanto nossos especialistas cuidam de cada impressão.</p>
     </div>
+  </div>
 
-    <div class="benefits__grid">
+  <!-- ESTEIRA CONTÍNUA INFINITA (MARQUEE SEM TRAVAMENTO) -->
+  <div class="benefits-marquee-wrapper">
+    <div class="benefits-marquee-track">
+      
       <!-- 1. Redução de Custos -->
       <div class="benefit-card">
         <div class="benefit-card__icon icon--orange">
@@ -280,7 +358,7 @@
         </div>
         <h3 class="benefit-card__title">Gestão de Ativos</h3>
         <p class="benefit-card__text">
-          Assumimos o controle completo dos seus equipamentos, com monitoramento contínuo e gestão inteligente.
+          Assumimos o controle completo dos seus equipamentos, com monitoramento contínuo e bilhetagem inteligente.
         </p>
       </div>
 
@@ -305,12 +383,57 @@
           Tenha máquinas prontas a partir da assinatura do contrato. Mais rapidez e agilidade nas suas operações empresariais.
         </p>
       </div>
+
+      <!-- 5. Controle de Estoque (Novo) -->
+      <div class="benefit-card">
+        <div class="benefit-card__icon icon--orange">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <h3 class="benefit-card__title">Controle de Estoque</h3>
+        <p class="benefit-card__text">
+          Reposição proativa de toners e suprimentos antes do término, sem que sua empresa precise ocupar espaço físico.
+        </p>
+      </div>
+
+      <!-- 6. Atendimento Ágil e Garantido (Novo) -->
+      <div class="benefit-card">
+        <div class="benefit-card__icon icon--blue">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11 12 14 22 4"/></svg>
+        </div>
+        <h3 class="benefit-card__title">Atendimento Ágil e Garantido</h3>
+        <p class="benefit-card__text">
+          SLA contratual rigoroso de até 4 horas com equipe técnica presencial especializada e chamados prioritários.
+        </p>
+      </div>
+
+      <!-- 7. Treinamento de Usuários (Novo) -->
+      <div class="benefit-card">
+        <div class="benefit-card__icon icon--green">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="benefit-card__title">Treinamento de Usuários</h3>
+        <p class="benefit-card__text">
+          Instrução prática para sua equipe extrair o máximo dos recursos de digitalização em nuvem e segurança documental.
+        </p>
+      </div>
+
+      <!-- 8. Sistema Único Preventivo (Novo) -->
+      <div class="benefit-card">
+        <div class="benefit-card__icon icon--red">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <h3 class="benefit-card__title">Sistema Único Preventivo</h3>
+        <p class="benefit-card__text">
+          Metodologia exclusiva de inspeções periódicas que antecipa desgastes e reduz paradas em mais de 85%.
+        </p>
+      </div>
+
     </div>
   </div>
 </section>
 
 <!-- ========================================================
-     SEÇÃO 3: MARCAS LÍDERES HOMOLOGADAS (TEXTO DO PRINT 3)
+     SEÇÃO 3: MARCAS LÍDERES
      ======================================================== -->
 <section class="section-brands-showcase">
   <div class="container">
@@ -324,7 +447,7 @@
     </div>
 
     <div class="brands-grid">
-      <!-- 1. XEROX -->
+      <!-- Xerox -->
       <div class="brand-card">
         <div class="brand-card__media">
           <img src="img/marcas/xerox.png" alt="Xerox" onerror="this.src='img/hero/fundo-hero.webp'">
@@ -338,7 +461,7 @@
         </div>
       </div>
 
-      <!-- 2. KYOCERA -->
+      <!-- Kyocera -->
       <div class="brand-card">
         <div class="brand-card__media">
           <img src="img/marcas/kyocera.png" alt="Kyocera" onerror="this.src='img/hero/fundo-hero.webp'">
@@ -352,7 +475,7 @@
         </div>
       </div>
 
-      <!-- 3. HP -->
+      <!-- HP -->
       <div class="brand-card">
         <div class="brand-card__media">
           <img src="img/marcas/hp.webp" alt="HP" onerror="this.src='img/hero/fundo-hero.webp'">
@@ -366,7 +489,7 @@
         </div>
       </div>
 
-      <!-- 4. EPSON -->
+      <!-- Epson -->
       <div class="brand-card">
         <div class="brand-card__media">
           <img src="img/marcas/epson.png" alt="Epson" onerror="this.src='img/hero/fundo-hero.webp'">
@@ -384,27 +507,29 @@
 </section>
 
 <!-- ========================================================
-     SEÇÃO 4: BANNER CTA DE CONVERSÃO
+     SEÇÃO 4: PROPOSTA SOB MEDIDA (AJUSTE DO BOTÃO E PÍLULA)
      ======================================================== -->
 <section class="service-cta">
   <div class="container">
     <div class="service-cta__box">
       <div class="service-cta__content">
-        <span class="pill-badge pill--blue">PROPOSTA SOB MEDIDA</span>
+        <span class="pill-badge pill--hero">PROPOSTA SOB MEDIDA</span>
         <h2>Pronto para otimizar os custos de impressão da sua empresa?</h2>
         <p>Receba um diagnóstico completo do seu parque atual sem compromisso.</p>
       </div>
       <div class="service-cta__action">
-        <a href="javascript:void(0)" data-open-modal="orcamento" class="btn btn-primary">Fazer Cotação Agora</a>
+        <a href="javascript:void(0)" data-open-modal="orcamento" class="btn btn-primary btn-cta-fixed">
+          Fazer Cotação Agora
+        </a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER DINÂMICO (CARREGADO VIA JS) -->
+<!-- FOOTER DINÂMICO -->
 <div id="footer-container"></div>
 
-<!-- GRUPO FLUTUANTE (WHATSAPP + FALE COM A GENTE) -->
+<!-- GRUPO FLUTUANTE -->
 <div class="floating-actions">
   <div class="whatsapp-wrapper">
     <div class="whatsapp-speech-bubble">
@@ -423,7 +548,7 @@
   </button>
 </div>
 
-<!-- MODAL COMPLETO DE COTAÇÃO (LIGADO AO JS/FORM.JS) -->
+<!-- MODAL COMPLETO DE COTAÇÃO -->
 <div class="modal-overlay" id="quoteModal">
   <div class="modal-container">
     <button type="button" class="modal-close" id="closeQuoteModal" aria-label="Fechar">&times;</button>
