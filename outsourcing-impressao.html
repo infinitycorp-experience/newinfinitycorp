@@ -79,7 +79,14 @@
 
             <div class="mega-menu__body">
               <div class="mega-menu__services">
-                <a href="outsourcing-impressao.html" class="mega-menu__item svc-print active">
+                
+                <!-- 1. Outsourcing Impressão -->
+                <a href="outsourcing-impressao.html" 
+                   class="mega-menu__item svc-print active"
+                   data-img="img/menu/menu-impressao.webp"
+                   data-badge="ALTA PRODUTIVIDADE"
+                   data-title="Outsourcing de Impressão"
+                   data-desc="Gestão completa de multifuncionais corporativas, suprimentos inclusos e bilhetagem inteligente.">
                   <div class="mega-menu__item-icon">
                     <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
                   </div>
@@ -92,7 +99,13 @@
                   </div>
                 </a>
 
-                <a href="locacao-notebooks.html" class="mega-menu__item svc-notes">
+                <!-- 2. Locação Notebooks -->
+                <a href="locacao-notebooks.html" 
+                   class="mega-menu__item svc-notes"
+                   data-img="img/menu/menu-notebooks.webp"
+                   data-badge="DESEMPENHO EMPRESARIAL"
+                   data-title="Locação de Notebooks"
+                   data-desc="Laptops e estações de trabalho de última geração preparados sob medida para a sua equipe.">
                   <div class="mega-menu__item-icon">
                     <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 20h20"/><path d="M12 17v3"/></svg>
                   </div>
@@ -105,7 +118,13 @@
                   </div>
                 </a>
 
-                <a href="locacao-mobile.html" class="mega-menu__item svc-mobile">
+                <!-- 3. Locação Mobiles -->
+                <a href="locacao-mobile.html" 
+                   class="mega-menu__item svc-mobile"
+                   data-img="img/menu/menu-mobile.webp"
+                   data-badge="OPERAÇÃO ÁGIL"
+                   data-title="Locação de Mobiles"
+                   data-desc="Tablets e smartphones preparados para equipes externas, vendas, logística e inventário.">
                   <div class="mega-menu__item-icon">
                     <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
                   </div>
@@ -118,7 +137,13 @@
                   </div>
                 </a>
 
-                <a href="outsourcing-automacao.html" class="mega-menu__item svc-auto">
+                <!-- 4. Outsourcing Automação -->
+                <a href="outsourcing-automacao.html" 
+                   class="mega-menu__item svc-auto"
+                   data-img="img/menu/menu-automacao.webp"
+                   data-badge="TECNOLOGIA OPERACIONAL"
+                   data-title="Outsourcing Automação"
+                   data-desc="Coletores de dados e totens de autoatendimento para aumentar a eficiência dos seus processos.">
                   <div class="mega-menu__item-icon">
                     <svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><circle cx="12" cy="12" r="4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/></svg>
                   </div>
@@ -130,17 +155,20 @@
                     <p class="mega-menu__item-desc">Totens e terminais para agilidade operacional e controle.</p>
                   </div>
                 </a>
+
               </div>
 
-              <div class="mega-menu__featured">
-                <div class="mega-menu__featured-bg" style="background-image: url('img/hero/servicos.webp');"></div>
+              <!-- CARD LATERAL COM TODOS OS IDS CONECTADOS AO MENU.JS -->
+              <div class="mega-menu__featured" id="megaFeatured">
+                <div class="mega-menu__featured-bg" id="megaFeaturedBg" style="background-image: url('img/hero/fundo-hero.png');"></div>
                 <div class="mega-menu__featured-content">
-                  <span class="mega-menu__featured-badge">ATENDIMENTO ESPECIALIZADO</span>
-                  <h4 class="mega-menu__featured-title">Vamos conversar?</h4>
-                  <p class="mega-menu__featured-text">Um especialista da InfinityCorp mostra a solução que melhor se encaixa na sua operação.</p>
+                  <span class="mega-menu__featured-badge" id="megaFeaturedBadge">ATENDIMENTO ESPECIALIZADO</span>
+                  <h4 class="mega-menu__featured-title" id="megaFeaturedTitle">Vamos conversar?</h4>
+                  <p class="mega-menu__featured-text" id="megaFeaturedDesc">Um especialista da InfinityCorp mostra a solução que melhor se encaixa na sua operação.</p>
                   <a href="javascript:void(0)" data-open-modal="orcamento" class="mega-menu__featured-btn">Falar com especialista →</a>
                 </div>
               </div>
+
             </div>
           </div>
         </li>
