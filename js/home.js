@@ -300,20 +300,29 @@ document.addEventListener('DOMContentLoaded', () => {
       .catch(() => {});
   }
 
-    /* ========================================================
-     CARROSSEL DE VÍDEOS ESTILO STORIES (SEÇÃO HISTÓRIA)
+  /* ========================================================
+     CARROSSEL DE VÍDEOS ESTILO STORIES (AUTO-AJUSTÁVEL)
      ======================================================== */
   const storySlides = document.querySelectorAll('.story-slide');
-  const storyBarFills = document.querySelectorAll('.story-bar-fill');
+  const progressBarsContainer = document.getElementById('storyProgressBars');
   const storyPrevBtn = document.getElementById('storyPrevBtn');
   const storyNextBtn = document.getElementById('storyNextBtn');
 
-  if (storySlides.length > 0) {
+  if (storySlides.length > 0 && progressBarsContainer) {
+    // GERA AS BARRINHAS AUTOMATICAMENTE DE ACORDO COM O NÚMERO DE VÍDEOS
+    progressBarsContainer.innerHTML = '';
+    storySlides.forEach(() => {
+      const bar = document.createElement('div');
+      bar.className = 'story-bar';
+      bar.innerHTML = '<div class="story-bar-fill"></div>';
+      progressBarsContainer.appendChild(bar);
+    });
+
+    const storyBarFills = progressBarsContainer.querySelectorAll('.story-bar-fill');
     let currentStory = 0;
     const totalStories = storySlides.length;
 
     function activateStory(index) {
-      // Pausa e reseta todos os vídeos
       storySlides.forEach((slide, i) => {
         const vid = slide.querySelector('video');
         if (vid) {
@@ -322,7 +331,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         slide.classList.toggle('active', i === index);
 
-        // Atualiza as barras anteriores e posteriores
         if (i < index) {
           storyBarFills[i].style.width = '100%';
         } else if (i > index) {
@@ -335,12 +343,10 @@ document.addEventListener('DOMContentLoaded', () => {
       
       if (activeVideo) {
         activeVideo.play().catch(() => {
-          // Caso autoplay bloqueie, mantém mudo
           activeVideo.muted = true;
           activeVideo.play();
         });
 
-        // Sincroniza a barra de progresso com o tempo real do vídeo
         activeVideo.ontimeupdate = () => {
           if (activeVideo.duration) {
             const pct = (activeVideo.currentTime / activeVideo.duration) * 100;
@@ -348,7 +354,6 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         };
 
-        // Ao terminar o vídeo, pula para o próximo story
         activeVideo.onended = () => {
           nextStory();
         };
@@ -368,7 +373,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (storyNextBtn) storyNextBtn.addEventListener('click', nextStory);
     if (storyPrevBtn) storyPrevBtn.addEventListener('click', prevStory);
 
-    // Inicia o primeiro vídeo
     activateStory(0);
   }
 
