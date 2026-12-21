@@ -1080,12 +1080,12 @@
   .meth-pill { width: 100%; text-align: center; }
 }
 /* ==========================================
-   CONHEÇA A INFINITYCORP (VÍDEO / HISTÓRIA)
+   CONHEÇA A INFINITYCORP (STORIES / VÍDEOS RETRATO)
    ========================================== */
 .about-story {
   position: relative;
-  padding: 85px 0;
-  background: radial-gradient(circle at 60% 40%, rgba(15, 23, 42, 0.88), #0b1120 85%),
+  padding: 80px 0;
+  background: radial-gradient(circle at 65% 40%, rgba(15, 23, 42, 0.88), #0b1120 85%),
               url('../img/hero/fundo-hero.webp') center/cover no-repeat;
   color: #fff;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -1095,7 +1095,7 @@
 
 .about-story__grid {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: 1.25fr 0.9fr;
   gap: 50px;
   align-items: center;
 }
@@ -1103,7 +1103,13 @@
 .about-story__content {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
+}
+
+/* 1. CORREÇÃO DA PÍLULA: NÃO ESTICA MAIS */
+.about-story__content .pill-badge {
+  align-self: flex-start;
+  width: fit-content;
 }
 
 .about-story__content h2 {
@@ -1122,56 +1128,168 @@
 
 .about-story__buttons {
   display: flex;
-  gap: 16px;
-  margin-top: 12px;
-  flex-wrap: wrap;
+  margin-top: 10px;
 }
 
-.btn-outline-white {
-  background: transparent;
-  color: #ffffff;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.25s ease;
-  display: inline-flex;
-  align-items: center;
+/* 2. MOLDURA DO VÍDEO VERTICAL (9:16) */
+.story-carousel-wrapper {
+  display: flex;
   justify-content: center;
+  align-items: center;
 }
 
-.btn-outline-white:hover {
-  border-color: #ffffff;
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
-.video-wrapper {
+.story-phone-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 16px;
+  max-width: 310px;
+  aspect-ratio: 9 / 16;
+  border-radius: 22px;
   overflow: hidden;
-  background: #000;
-  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  background: #020617;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85), 0 0 0 1.5px rgba(255, 255, 255, 0.15);
 }
 
-.video-wrapper video {
+/* 3. BARRAS DE PROGRESSO (STORIES) */
+.story-progress-bars {
+  position: absolute;
+  top: 14px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 6px;
+  z-index: 10;
+}
+
+.story-bar {
+  flex: 1;
+  height: 3.5px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  overflow: hidden;
+  backdrop-filter: blur(2px);
+}
+
+.story-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 4px;
+  transition: width 0.1s linear;
+}
+
+/* 4. CONTAINER DE SLIDES */
+.story-slides {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: block;
+}
+
+.story-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.story-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.story-slide video {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 16px;
+  display: block;
+}
+
+.story-slide-info {
+  position: absolute;
+  top: 28px;
+  left: 14px;
+  z-index: 5;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+/* 5. SETAS SEMITRANPARENTES */
+.story-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 12;
+  transition: all 0.25s ease;
+}
+
+.story-nav-btn:hover {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.story-nav-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.story-nav-btn.prev { left: 10px; }
+.story-nav-btn.next { right: 10px; }
+
+/* 6. LINK DE CONVITE NO RODAPÉ DO VÍDEO */
+.story-footer-link {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 10;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.story-footer-link:hover {
+  background: rgba(2, 132, 199, 0.85);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
 @media (max-width: 992px) {
   .about-story__grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 40px;
+  }
+  .story-phone-frame {
+    max-width: 280px;
   }
   .about-story__content h2 {
-    font-size: 1.75rem;
+    font-size: 1.8rem;
   }
 }
