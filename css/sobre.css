@@ -1,398 +1,517 @@
 /* ========================================================
-   PÁGINA SOBRE NÓS (css/sobre.css)
+   ESTILOS - PÁGINA SOBRE NÓS
+   InfinityCorp
    ======================================================== */
 
-/* --- HERO INTERNO (Igual ao padrão da Home) --- */
-.page-hero {
-  position: relative;
-  padding: 150px 0 120px;
-  background: var(--bg-dark);
-  color: #ffffff;
-  overflow: hidden;
-}
-
-.page-hero__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background:
-    linear-gradient(90deg, #070e1c 0%, rgba(9, 20, 44, 0.82) 15%, rgba(9, 20, 44, 0.70) 50%, rgba(9, 20, 44, 0.82) 85%, #060b16 100%),
-    url('../img/hero/fundo-hero.png') center center / cover no-repeat;
-}
-
-.page-hero__content {
-  position: relative;
-  z-index: 2;
-  max-width: 820px;
-}
-
-.page-hero__intro {
+/* 1. SISTEMA DE PÍLULAS PADRONIZADAS (PILL BADGES) */
+.pill-badge {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  color: #cbd5e1;
-  font-size: 0.95rem;
-  font-weight: 600;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.pill--hero {
+  background: rgba(255, 255, 255, 0.12);
+  color: #38bdf8;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(4px);
+}
+
+.pill--orange {
+  background: rgba(249, 115, 22, 0.12);
+  color: #f97316;
+  border: 1px solid rgba(249, 115, 22, 0.25);
+}
+
+.pill--green {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.highlight--green {
+  color: #10b981;
+}
+
+.divider--green span {
+  display: inline-block;
+  height: 4px;
+  border-radius: 2px;
+  background: #10b981;
+  margin: 0 3px;
+}
+.divider--green span:nth-child(1) { width: 8px; opacity: 0.4; }
+.divider--green span:nth-child(2) { width: 28px; }
+.divider--green span:nth-child(3) { width: 8px; opacity: 0.4; }
+
+/* 2. HERO DA PÁGINA */
+.page-hero {
+  position: relative;
+  padding: 125px 0 110px;
+  background: radial-gradient(circle at 75% 30%, rgba(2, 132, 199, 0.45), #0b1120 80%),
+              url('../img/hero/fundo-hero.png') center/cover no-repeat;
+  color: #ffffff;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #94a3b8;
   margin-bottom: 18px;
 }
 
-.page-hero__intro-bar {
-  width: 28px;
-  height: 3px;
-  background: var(--accent);
-  border-radius: 2px;
+.breadcrumb a {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.breadcrumb a:hover {
+  color: var(--blue-primary, #0284c7);
+}
+
+.breadcrumb .current {
+  color: var(--orange-primary, #f97316);
+  font-weight: 600;
+}
+
+.page-hero__content {
+  max-width: 820px;
 }
 
 .page-hero__title {
-  font-size: clamp(2.2rem, 3.8vw, 3.2rem);
-  line-height: 1.2;
-  font-weight: 800;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1.15;
+  margin: 18px 0 16px;
   color: #ffffff;
-  margin-bottom: 22px;
 }
 
 .page-hero__title span {
-  color: #fbbf24;
+  color: var(--orange-primary, #f97316);
 }
 
-.page-hero__subtitle {
-  font-size: 1.1rem;
+.page-hero__desc {
+  font-size: 1.15rem;
+  line-height: 1.7;
   color: #cbd5e1;
-  line-height: 1.75;
-  max-width: 740px;
 }
 
-/* --- 3 CARDS DE VALORES (SOBREPOSIÇÃO COM MARCA D'ÁGUA) --- */
+/* 3. CARDS DE VALORES SOBREPOSTOS */
 .hero-cards-overlay {
+  margin-top: -50px;
   position: relative;
-  z-index: 20;
-  margin-top: -65px;
+  z-index: 10;
   padding-bottom: 70px;
-  background: transparent;
 }
 
 .hero-cards__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 26px;
 }
 
 .hero-card {
   background: #ffffff;
-  border-radius: var(--radius-lg);
-  padding: 40px 32px;
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
-  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 20px;
+  padding: 36px 30px;
+  box-shadow: 0 16px 35px -8px rgba(15, 23, 42, 0.08);
+  border: 1.5px solid #f1f5f9;
   position: relative;
   overflow: hidden;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-/* Borda laranja sutil que anima no topo */
-.hero-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transition: transform 0.35s ease;
-  transform-origin: center;
-}
-
-/* Marca d'água no fundo do card */
-.hero-card__watermark {
-  position: absolute;
-  right: -15px;
-  bottom: -15px;
-  width: 120px;
-  height: 120px;
-  opacity: 0.04;
-  color: var(--primary);
-  pointer-events: none;
-  transition: all 0.4s ease;
-  transform: rotate(-10deg);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
 .hero-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 22px 48px rgba(30, 64, 175, 0.15);
-  border-color: rgba(30, 64, 175, 0.2);
+  transform: translateY(-8px);
+  box-shadow: 0 25px 45px -12px rgba(15, 23, 42, 0.15);
+  border-color: #cbd5e1;
 }
 
-.hero-card:hover::before {
-  transform: scaleX(1);
+.hero-card__watermark {
+  position: absolute;
+  right: -18px;
+  bottom: -22px;
+  width: 130px;
+  height: 130px;
+  opacity: 0.04;
+  color: #0f172a;
+  pointer-events: none;
 }
 
-.hero-card:hover .hero-card__watermark {
-  opacity: 0.10;
-  transform: scale(1.15) rotate(0deg);
-  color: var(--accent);
+.hero-card__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #fff7ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.hero-card__icon svg {
+  width: 26px;
+  height: 26px;
+  stroke: #f97316;
+  fill: none;
+  stroke-width: 2.2;
 }
 
 .hero-card__title {
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.35rem;
   font-weight: 800;
-  color: var(--text-dark);
+  color: #0f172a;
   margin-bottom: 12px;
-  position: relative;
-  z-index: 2;
 }
 
 .hero-card__text {
-  font-size: 0.96rem;
-  color: var(--text-gray);
-  line-height: 1.6;
-  position: relative;
-  z-index: 2;
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1.65;
 }
 
-/* --- QUEM SOMOS E VÍDEO INSTITUCIONAL --- */
+/* 4. SEÇÃO QUEM SOMOS E VÍDEO INSTITUCIONAL */
 .about-story {
-  padding: 80px 0 100px;
+  padding: 50px 0 95px;
   background: #ffffff;
 }
 
 .about-story__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 50px;
+  gap: 55px;
   align-items: center;
 }
 
-.about-story__badge {
-  display: inline-block;
-  color: var(--primary);
-  font-weight: 800;
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 12px;
+.lead-accent-box {
+  display: flex;
+  gap: 16px;
+  margin: 14px 0 16px;
+}
+
+.lead-accent-bar {
+  width: 5px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #f97316, #ef4444);
+  flex-shrink: 0;
 }
 
 .about-story__content h2 {
-  font-size: clamp(1.8rem, 3vw, 2.3rem);
-  color: var(--text-dark);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
   line-height: 1.25;
-  margin-bottom: 22px;
+  color: #0f172a;
 }
 
 .about-story__content p {
   color: #475569;
-  font-size: 1.02rem;
+  font-size: 1.05rem;
   line-height: 1.75;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
-/* Janela do Vídeo */
-.video-wrapper {
-  position: relative;
+.video-container {
+  width: 100%;
   border-radius: 20px;
   overflow: hidden;
-  background: #080e1c;
-  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  aspect-ratio: 16 / 9;
+  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.18);
+  border: 2px solid #e2e8f0;
+  background: #0f172a;
 }
 
-.video-wrapper video {
+.video-container video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ========================================================
+   5. SEÇÃO: NOSSAS HISTÓRIAS (INTERATIVA / DARK STYLE PRINT)
+   ======================================================== */
+.section-stories {
+  padding: 100px 0 110px;
+  background: radial-gradient(circle at 50% 20%, #0f172a, #060910 85%);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-stories::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 80% 50%, rgba(16, 185, 129, 0.12), transparent 60%);
+  pointer-events: none;
+}
+
+.section-stories .section-header-center {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 55px;
+  position: relative;
+  z-index: 2;
+}
+
+.section-stories .section-header-center .pill-badge {
+  margin: 0 auto 14px;
+}
+
+.section-stories .section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.section-stories .section-subtitle {
+  color: #94a3b8;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.stories__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Abas da Esquerda */
+.stories__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.story-tab {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+}
+
+.story-tab:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(16, 185, 129, 0.4);
+  transform: translateX(6px);
+}
+
+.story-tab.active {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: #10b981;
+  box-shadow: 0 10px 28px -8px rgba(16, 185, 129, 0.3);
+}
+
+.story-tab__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.story-tab__icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: #94a3b8;
+  stroke-width: 2;
+  fill: none;
+  transition: all 0.3s ease;
+}
+
+.story-tab.active .story-tab__icon {
+  background: #10b981;
+  border-color: #10b981;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+}
+
+.story-tab.active .story-tab__icon svg {
+  stroke: #ffffff;
+}
+
+.story-tab__label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  transition: color 0.3s ease;
+}
+
+.story-tab.active .story-tab__label {
+  color: #ffffff;
+}
+
+/* Painel de Vídeo da Direita */
+.stories__display {
+  position: relative;
+}
+
+.story-video-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6);
+  background: #000;
+  aspect-ratio: 16 / 10;
+}
+
+.story-video-card video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-/* --- SEGMENTOS ATENDIDOS --- */
-.segments {
-  padding: 90px 0 100px;
-  background: var(--bg-light);
-}
-
-.segments__header {
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto 55px;
-}
-
-.segments__header h2 {
-  font-size: clamp(2rem, 3.5vw, 2.5rem);
-  color: var(--text-dark);
-  margin-bottom: 12px;
-}
-
-/* Traço decorativo do título */
-.segments__divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin: 0 auto 16px;
-}
-
-.segments__divider span {
-  height: 4px;
-  border-radius: 2px;
-  background: var(--primary);
-}
-
-.segments__divider span:nth-child(1) { width: 8px; }
-.segments__divider span:nth-child(2) { width: 32px; background: var(--accent); }
-.segments__divider span:nth-child(3) { width: 8px; }
-
-.segments__header p {
-  color: var(--text-gray);
-  font-size: 1.05rem;
-}
-
-.segments__grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-}
-
-.segment-card {
-  background: #ffffff;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-card);
-  border: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.segment-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-}
-
-.segment-card__image-box {
-  position: relative;
-  width: 100%;
-  height: 180px;
-  overflow: hidden;
-}
-
-.segment-card__image-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.segment-card:hover .segment-card__image-box img {
-  transform: scale(1.08);
-}
-
-.segment-card__badge {
+/* Card Flutuante Inferior */
+.story-video-overlay {
   position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translate(-50%, 50%);
-  background: var(--accent);
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: 700;
-  padding: 6px 22px;
-  border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
-  z-index: 2;
-  white-space: nowrap;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  background: rgba(11, 17, 32, 0.88);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  backdrop-filter: blur(10px);
+  padding: 22px 24px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: opacity 0.3s ease;
 }
 
-.segment-card__body {
-  padding: 38px 22px 28px;
-  text-align: center;
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.segment-card__title {
+.story-video-title {
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.15rem;
   font-weight: 800;
-  color: var(--text-dark);
-  margin-bottom: 12px;
-  min-height: 48px;
+  color: #ffffff;
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
-.segment-card__desc {
-  font-size: 0.90rem;
-  color: var(--text-gray);
+.indicator-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+  display: inline-block;
+}
+
+.story-video-desc {
+  color: #cbd5e1;
+  font-size: 0.92rem;
   line-height: 1.6;
 }
 
-/* --- CTA FINAL --- */
-.cta {
-  padding: 95px 0;
-  background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
-  color: #fff;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+/* 6. CTA FINAL PADRONIZADO */
+.service-cta {
+  padding: 85px 0 95px;
+  background: #ffffff;
 }
 
-.cta__content {
-  position: relative;
-  z-index: 1;
-  max-width: 700px;
-  margin: 0 auto;
-}
-
-.cta__title {
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  margin-bottom: 16px;
-  color: #fff;
-}
-
-.cta__text {
-  font-size: 1.15rem;
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 36px;
-}
-
-.cta__buttons {
+.service-cta__box {
+  background: radial-gradient(circle at 80% 20%, rgba(2, 132, 199, 0.4), #0b1120 85%),
+              url('../img/hero/fundo-hero.png') center/cover no-repeat;
+  border-radius: 24px;
+  padding: 50px 55px;
+  color: #ffffff;
   display: flex;
-  gap: 16px;
-  justify-content: center;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 36px;
+  box-shadow: 0 25px 50px -15px rgba(2, 132, 199, 0.25);
 }
 
-/* --- RESPONSIVIDADE --- */
-@media (max-width: 1100px) {
-  .segments__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.service-cta__content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-@media (max-width: 900px) {
+.service-cta__content h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.service-cta__content p {
+  color: #94a3b8;
+  font-size: 1.05rem;
+}
+
+.btn-cta-fixed {
+  white-space: nowrap;
+  padding: 16px 36px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -4px rgba(249, 115, 22, 0.4);
+  flex-shrink: 0;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 1024px) {
   .hero-cards__grid {
     grid-template-columns: 1fr;
-    gap: 18px;
   }
   .about-story__grid {
     grid-template-columns: 1fr;
-    gap: 40px;
   }
-  .hero-cards-overlay {
-    margin-top: -35px;
+  .stories__grid {
+    grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 640px) {
-  .page-hero {
-    padding: 130px 0 80px;
+@media (max-width: 768px) {
+  .page-hero__title {
+    font-size: 2.3rem;
   }
-  .segments__grid {
-    grid-template-columns: 1fr;
+  .section-stories .section-title {
+    font-size: 1.9rem;
+  }
+  .service-cta__box {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 24px;
+  }
+  .service-cta__content {
+    align-items: center;
   }
 }
