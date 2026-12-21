@@ -629,12 +629,13 @@
 </section>
 
 <!-- ==========================================
-     5. CONHEÇA A INFINITYCORP (VÍDEO INSTITUCIONAL)
+     5. CONHEÇA A INFINITYCORP (STORIES / PRÉVIA RETRATO)
      ========================================== -->
 <section class="about-story" id="sobre-nos">
   <div class="container">
     <div class="about-story__grid">
       
+      <!-- LADO ESQUERDO: TEXTO + BOTÃO ÚNICO -->
       <div class="about-story__content">
         <span class="pill-badge pill--blue">Conheça a InfinityCorp</span>
         <h2>Iniciamos há 32 anos, com <span class="highlight--blue">OUTSOURCING DE IMPRESSÃO</span></h2>
@@ -642,24 +643,74 @@
           Ao longo desta jornada, com mais de três décadas de experiência, a Infinity se tornou expert no mercado de Outsourcing e locação de hardwares de TI, onde vem ganhando cada vez mais espaço e reconhecimento pelo Brasil.
         </p>
         <div class="about-story__buttons">
-          <a href="sobre.html" class="btn btn-primary">Nossa História</a>
-          <a href="javascript:void(0)" data-open-modal="orcamento" class="btn btn-outline-white">Fale com a Gente</a>
+          <a href="sobre.html" class="btn btn-primary">Sobre Nós</a>
         </div>
       </div>
 
-      <!-- JANELA DO VÍDEO -->
-      <div class="about-story__media">
-        <div class="video-wrapper">
-          <video controls preload="metadata" poster="img/hero/fundo-hero.png">
-            <source src="img/video/video-site-infinity.mp4" type="video/mp4">
-            Seu navegador não suporta o elemento de vídeo.
-          </video>
+      <!-- LADO DIREITO: CARROSSEL DE VÍDEOS EM FORMATO RETRATO (9:16) -->
+      <div class="story-carousel-wrapper">
+        <div class="story-phone-frame">
+          
+          <!-- BARRAS DE PROGRESSO ESTILO STORIES -->
+          <div class="story-progress-bars" id="storyProgressBars">
+            <div class="story-bar"><div class="story-bar-fill"></div></div>
+            <div class="story-bar"><div class="story-bar-fill"></div></div>
+            <div class="story-bar"><div class="story-bar-fill"></div></div>
+          </div>
+
+          <!-- SLIDES DE VÍDEO -->
+          <div class="story-slides" id="storySlidesContainer">
+            <!-- Vídeo 1 -->
+            <div class="story-slide active" data-index="0">
+              <video muted playsinline preload="metadata" poster="img/hero/fundo-hero.png">
+                <source src="img/video/video-site-infinity.mp4" type="video/mp4">
+              </video>
+              <div class="story-slide-info">
+                <span>01. Nossa Trajetória</span>
+              </div>
+            </div>
+
+            <!-- Vídeo 2 -->
+            <div class="story-slide" data-index="1">
+              <video muted playsinline preload="metadata" poster="img/hero/fundo-hero.png">
+                <source src="img/video/video-site-infinity.mp4" type="video/mp4">
+              </video>
+              <div class="story-slide-info">
+                <span>02. Estrutura &amp; Laboratório</span>
+              </div>
+            </div>
+
+            <!-- Vídeo 3 -->
+            <div class="story-slide" data-index="2">
+              <video muted playsinline preload="metadata" poster="img/hero/fundo-hero.png">
+                <source src="img/video/video-site-infinity.mp4" type="video/mp4">
+              </video>
+              <div class="story-slide-info">
+                <span>03. Atendimento Brasil</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- NAVEGAÇÃO: SETAS SEMITRANSPARENTES -->
+          <button type="button" class="story-nav-btn prev" id="storyPrevBtn" aria-label="Vídeo anterior">
+            <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="story-nav-btn next" id="storyNextBtn" aria-label="Próximo vídeo">
+            <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+
+          <!-- RÓTULO DE CONVITE NO RODAPÉ -->
+          <a href="sobre.html" class="story-footer-link">
+            <span>Ver história completa →</span>
+          </a>
+
         </div>
       </div>
 
     </div>
   </div>
 </section>
+
 
 <!-- FOOTER -->
 <div id="footer-container"></div>
