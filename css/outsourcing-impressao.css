@@ -201,10 +201,11 @@
   padding: 15px 5px;
 }
 
+/* TRACK ÚNICO COM TRANSIÇÃO MACIA */
 .intelligent__track {
   display: flex;
   gap: 22px;
-  transition: transform 0.4s ease-out;
+  transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
   will-change: transform;
 }
 
