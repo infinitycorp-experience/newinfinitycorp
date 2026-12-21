@@ -41,7 +41,7 @@
   position: relative;
   padding: 120px 0 85px;
   background: radial-gradient(circle at 75% 30%, rgba(2, 132, 199, 0.45), #0b1120 80%),
-              url('../img/hero/outsourcing-impressao-hero.webp') center/cover no-repeat;
+              url('../img/outsourcing/outsourcing-impressao-hero.webp') center/cover no-repeat;
   color: #ffffff;
   overflow: hidden;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -485,7 +485,7 @@
 
 .service-cta__box {
   background: radial-gradient(circle at 80% 20%, rgba(2, 132, 199, 0.4), #0b1120 85%),
-              url('../img/hero/outsourcing-impressao-cta.webp') center/cover no-repeat;
+              url('../img/outsourcing/outsourcing-impressao-cta.webp') center/cover no-repeat;
   border-radius: 24px;
   padding: 50px 55px;
   color: #ffffff;
