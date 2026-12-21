@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>InfinityCorp | Outsourcing de Impressão e Locação de Notebooks</title>
+<title>Outsourcing de Impressão Corporativo | InfinityCorp</title>
+<meta name="description" content="Gestão completa de parque de impressão, multifuncionais modernas, bilhetagem precisa e reposição automática de suprimentos.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -12,17 +14,16 @@
 <link rel="stylesheet" href="css/variables.css">
 <link rel="stylesheet" href="css/reset.css">
 <link rel="stylesheet" href="css/header.css">
-<link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/whatsapp.css">
 <link rel="stylesheet" href="css/form.css">
+<!-- CSS Específico da Página -->
+<link rel="stylesheet" href="css/outsourcing-impressao.css">
 
 </head>
 <body>
 
-<!-- HEADER ENTERPRISE (TOP-BAR + NAVEGAÇÃO) -->
+<!-- HEADER ENTERPRISE -->
 <header class="header">
-  
-  <!-- 1. MICRO TOP-BAR CORPORATIVA ATUALIZADA -->
   <div class="topbar">
     <div class="topbar__container">
       <div class="topbar__left">
@@ -31,8 +32,6 @@
           <strong>(11) 4063-0424</strong>
         </a>
         <span class="topbar__divider">|</span>
-        
-        <!-- E-MAIL CORPORATIVO -->
         <a href="mailto:contato@infinitycorp.com.br" class="topbar__email">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
           <span>contato@infinitycorp.com.br</span>
@@ -58,7 +57,6 @@
     </div>
   </div>
 
-  <!-- 2. BARRA DE NAVEGAÇÃO PRINCIPAL -->
   <div class="header__container">
     <a href="index.html" class="header__logo">
       <img src="img/logotipop.png" alt="InfinityCorp">
@@ -66,11 +64,10 @@
     
     <nav class="nav" id="nav">
       <ul class="nav__list">
-        <li><a href="index.html" class="nav__link active">Home</a></li>
+        <li><a href="index.html" class="nav__link">Home</a></li>
         
-        <!-- MEGA MENU DE SERVIÇOS -->
         <li class="nav__item--dropdown">
-          <a href="#servicos" class="nav__link">
+          <a href="#servicos" class="nav__link active">
             Serviços <span class="nav__chevron">▾</span>
           </a>
           
@@ -82,12 +79,7 @@
 
             <div class="mega-menu__body">
               <div class="mega-menu__services">
-                
-                <a href="outsourcing-impressao.html" class="mega-menu__item svc-print" 
-                   data-img="img/menu/menu-impressao.webp"
-                   data-badge="OUTSOURCING"
-                   data-title="Outsourcing de Impressão"
-                   data-desc="Parque moderno de impressoras e multifuncionais com bilhetagem e suprimentos automatizados.">
+                <a href="outsourcing-impressao.html" class="mega-menu__item svc-print active">
                   <div class="mega-menu__item-icon">
                     <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
                   </div>
@@ -100,11 +92,7 @@
                   </div>
                 </a>
 
-                <a href="locacao-notebooks.html" class="mega-menu__item svc-notes"
-                   data-img="img/menu/menu-notebooks.webp"
-                   data-badge="EQUIPAMENTOS DE TI"
-                   data-title="Locação de Notebooks"
-                   data-desc="Laptops corporativos e desktops sob medida para alta produtividade da sua equipe.">
+                <a href="locacao-notebooks.html" class="mega-menu__item svc-notes">
                   <div class="mega-menu__item-icon">
                     <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 20h20"/><path d="M12 17v3"/></svg>
                   </div>
@@ -117,11 +105,7 @@
                   </div>
                 </a>
 
-                <a href="locacao-mobile.html" class="mega-menu__item svc-mobile"
-                   data-img="img/menu/menu-mobile.webp"
-                   data-badge="OPERAÇÃO ÁGIL"
-                   data-title="Locação de Mobiles"
-                   data-desc="Tablets e smartphones preparados para equipes externas, vendas e logística.">
+                <a href="locacao-mobile.html" class="mega-menu__item svc-mobile">
                   <div class="mega-menu__item-icon">
                     <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
                   </div>
@@ -134,11 +118,7 @@
                   </div>
                 </a>
 
-                <a href="outsourcing-automacao.html" class="mega-menu__item svc-auto"
-                   data-img="img/menu/menu-automacao.webp"
-                   data-badge="AUTOMAÇÃO COMERCIAL"
-                   data-title="Outsourcing Automação"
-                   data-desc="Terminais inteligentes, leitores e totens para agilidade no atendimento e vendas.">
+                <a href="outsourcing-automacao.html" class="mega-menu__item svc-auto">
                   <div class="mega-menu__item-icon">
                     <svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><circle cx="12" cy="12" r="4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/></svg>
                   </div>
@@ -150,30 +130,26 @@
                     <p class="mega-menu__item-desc">Totens e terminais para agilidade operacional e controle.</p>
                   </div>
                 </a>
-
               </div>
 
-              <div class="mega-menu__featured" id="megaFeatured">
-                <div class="mega-menu__featured-bg" id="megaFeaturedBg" style="background-image: url('img/hero/servicos.webp');"></div>
+              <div class="mega-menu__featured">
+                <div class="mega-menu__featured-bg" style="background-image: url('img/hero/servicos.webp');"></div>
                 <div class="mega-menu__featured-content">
-                  <span class="mega-menu__featured-badge" id="megaFeaturedBadge">ATENDIMENTO ESPECIALIZADO</span>
-                  <h4 class="mega-menu__featured-title" id="megaFeaturedTitle">Vamos conversar?</h4>
-                  <p class="mega-menu__featured-text" id="megaFeaturedDesc">Um especialista da InfinityCorp mostra a solução que melhor se encaixa na sua operação.</p>
-                  <a href="#orcamento" data-open-modal="orcamento" class="mega-menu__featured-btn">Falar com especialista →</a>
+                  <span class="mega-menu__featured-badge">ATENDIMENTO ESPECIALIZADO</span>
+                  <h4 class="mega-menu__featured-title">Vamos conversar?</h4>
+                  <p class="mega-menu__featured-text">Um especialista da InfinityCorp mostra a solução que melhor se encaixa na sua operação.</p>
+                  <a href="javascript:void(0)" data-open-modal="orcamento" class="mega-menu__featured-btn">Falar com especialista →</a>
                 </div>
               </div>
-
             </div>
           </div>
         </li>
         
         <li><a href="sobre.html" class="nav__link">Sobre Nós</a></li>  
         <li><a href="blog.html" class="nav__link">Blog</a></li>   
-        
       </ul>
     </nav>
 
-    <!-- ÁREA DO CLIENTE -->
     <div class="header__cta">
       <div class="portal-wrapper">
         <a href="https://infinitygo.infinityprint.com.br" target="_blank" rel="noopener noreferrer" class="header__portal-btn">
@@ -193,126 +169,151 @@
   </div>
 </header>
 
-<!-- HERO SECTION -->
-<section class="hero">
-  <div class="hero__bg"></div>
+<!-- HERO DA PÁGINA (AJUSTE DO BOTÃO ÚNICO LARANJA) -->
+<section class="page-hero">
+  <div class="page-hero__bg"></div>
   <div class="container">
-    <div class="hero__grid">
+    <div class="page-hero__content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="index.html#servicos">Serviços</a>
+        <span>/</span>
+        <span class="current">Outsourcing de Impressão</span>
+      </div>
       
-      <div class="hero__content">
-        <div class="hero__intro">
-          <span class="hero__intro-bar"></span>
-          <span>A InfinityCorp é especialista em</span>
+      <!-- PÍLULA FORMATADA -->
+      <span class="pill-badge pill--hero">GESTÃO DE IMPRESSÃO B2B</span>
+      
+      <h1 class="page-hero__title">
+        Outsourcing de Impressão <br>
+        <span>Inteligente &amp; Estratégico</span>
+      </h1>
+      <p class="page-hero__desc">
+        Modernize seu parque de impressoras, elimine investimentos em ativos fixos e tenha controle total de bilhetagem com reposição automatizada de insumos.
+      </p>
+      
+      <!-- APENAS O BOTÃO LARANJA SOLICITADO -->
+      <div class="page-hero__actions">
+        <a href="javascript:void(0)" data-open-modal="orcamento" class="btn btn-primary btn-hero-single">
+          Fale com nossos especialistas
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     SEÇÃO 1: A SOLUÇÃO INTELIGENTE (COM CARROSSEL DE 7 ITENS)
+     ======================================================== -->
+<section class="section-intelligent">
+  <div class="container">
+    <div class="intelligent__grid">
+      
+      <!-- Coluna Fixa da Esquerda -->
+      <div class="intelligent__lead">
+        <span class="pill-badge pill--orange">A SOLUÇÃO INTELIGENTE</span>
+        <div class="lead-accent-box">
+          <span class="lead-accent-bar"></span>
+          <h2 class="intelligent__title">
+            A solução inteligente para sua tecnologia empresarial
+          </h2>
         </div>
-        
-        <h1 class="hero__title">
-          Soluções em <span>Outsourcing</span> &amp;<br>
-          Locação de Hardwares de T.I.
-        </h1>
-        
-        <p class="hero__subtitle">
-          Temos uma metodologia de trabalho única no mercado, com diferenciais significativos para facilitar a vida de gestores de TI. Proporcionamos mais controle, previsibilidade e produtividade à sua operação.
+        <p class="intelligent__subtitle">
+          Conte com soluções de outsourcing de Impressão e garanta performance para o seu time e alta disponibilidade para o seu negócio.
         </p>
-        
-        <div class="hero__buttons">
-          <a href="contato.html" class="btn btn-primary">Fale com a Gente</a>
-          <a href="#servicos" class="btn btn-outline">Saber Mais</a>
+        <a href="javascript:void(0)" data-open-modal="orcamento" class="btn-text-link">
+          Analisar meu parque atual →
+        </a>
+
+        <!-- Controles do Carrossel de Soluções -->
+        <div class="carousel-controls">
+          <button type="button" class="btn-carousel-nav" id="solPrevBtn" aria-label="Card anterior">←</button>
+          <button type="button" class="btn-carousel-nav" id="solNextBtn" aria-label="Próximo card">→</button>
         </div>
       </div>
 
-      <!-- HUB INTERATIVO -->
-      <div class="hero__hub">
-        <svg class="hub-svg-lines" viewBox="0 0 500 500">
-          <line id="line-sla" class="hub-line" x1="250" y1="250" x2="250" y2="85" />
-          <line id="line-print" class="hub-line" x1="250" y1="250" x2="380" y2="148" />
-          <line id="line-note" class="hub-line" x1="250" y1="250" x2="412" y2="288" />
-          <line id="line-desk" class="hub-line" x1="250" y1="250" x2="322" y2="400" />
-          <line id="line-mobile" class="hub-line" x1="250" y1="250" x2="178" y2="400" />
-          <line id="line-totem" class="hub-line" x1="250" y1="250" x2="88" y2="288" />
-          <line id="line-scanner" class="hub-line" x1="250" y1="250" x2="120" y2="148" />
-        </svg>
-
-        <div class="hub-center">
-          <img src="img/logotipo.png" alt="InfinityCorp">
-        </div>
-
-        <div class="hub-nodes" id="hubNodes">
-          <!-- 1. SLA -->
-          <div class="hub-node" style="left: 50%; top: 17%; --node-color: #38bdf8;" data-line="line-sla" data-color="#38bdf8" data-tooltip-pos="bottom">
-            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            <div class="hub-tooltip">
-              <span class="hub-tooltip__badge" style="color: #38bdf8;">Gestão & Agilidade</span>
-              <h4 class="hub-tooltip__title">SLA & Suporte Técnico</h4>
-              <p class="hub-tooltip__desc">Atendimento presencial ágil e manutenção preventiva para sua operação nunca parar.</p>
-              <a href="contato.html" class="hub-tooltip__link" style="color: #38bdf8;">Falar com especialista →</a>
+      <!-- Carrossel de Cards à Direita (7 Cards) -->
+      <div class="intelligent__carousel-wrapper">
+        <div class="intelligent__track" id="intelligentTrack">
+          
+          <!-- Card 1 -->
+          <div class="card-feature">
+            <div class="card-feature__icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
             </div>
+            <h3 class="card-feature__title">Tenha eficiência empresarial e redução de custos</h3>
+            <p class="card-feature__text">
+              Oferecemos uma variedade de modelos de impressoras de última geração (Brother, Ricoh, Kyocera, Xerox, Epson, HP), projetadas para atender às demandas dinâmicas do mundo corporativo.
+            </p>
           </div>
 
-          <!-- 2. IMPRESSORA -->
-          <div class="hub-node" style="left: 76%; top: 29.6%; --node-color: #f97316;" data-line="line-print" data-color="#f97316" data-tooltip-pos="left">
-            <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <div class="hub-tooltip">
-              <span class="hub-tooltip__badge" style="color: #f97316;">Outsourcing</span>
-              <h4 class="hub-tooltip__title">Outsourcing de Impressão</h4>
-              <p class="hub-tooltip__desc">Multifuncionais modernas com suprimentos automáticos e bilhetagem precisa.</p>
-              <a href="outsourcing-impressao.html" class="hub-tooltip__link" style="color: #f97316;">Ver Soluções →</a>
+          <!-- Card 2 -->
+          <div class="card-feature">
+            <div class="card-feature__icon">
+              <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
             </div>
+            <h3 class="card-feature__title">Solução prática e estratégica</h3>
+            <p class="card-feature__text">
+              Especialmente quando realizada com uma empresa especializada como a InfinityCorp. Proporciona acesso imediato a equipamentos de ponta com gestão contratual transparente.
+            </p>
           </div>
 
-          <!-- 3. NOTEBOOK -->
-          <div class="hub-node" style="left: 82.4%; top: 57.6%; --node-color: #3b82f6;" data-line="line-note" data-color="#3b82f6" data-tooltip-pos="left">
-            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 20h20"/><path d="M12 17v3"/></svg>
-            <div class="hub-tooltip">
-              <span class="hub-tooltip__badge" style="color: #3b82f6;">Mobilidade</span>
-              <h4 class="hub-tooltip__title">Locação de Notebooks</h4>
-              <p class="hub-tooltip__desc">Laptops corporativos configurados sob medida e prontos para uso da sua equipe.</p>
-              <a href="locacao-notebooks.html" class="hub-tooltip__link" style="color: #3b82f6;">Conhecer Locação →</a>
+          <!-- Card 3 (Novo) -->
+          <div class="card-feature">
+            <div class="card-feature__icon">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
             </div>
+            <h3 class="card-feature__title">Otimização de Processos</h3>
+            <p class="card-feature__text">
+              Fluxos de trabalho digitalizados e bilhetagem inteligente que eliminam gargalos, filas de impressão e desperdícios em todos os setores da empresa.
+            </p>
           </div>
 
-          <!-- 4. DESKTOP / MONITORES -->
-          <div class="hub-node" style="left: 64.4%; top: 80%; --node-color: #6366f1;" data-line="line-desk" data-color="#6366f1" data-tooltip-pos="left">
-            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            <div class="hub-tooltip">
-              <span class="hub-tooltip__badge" style="color: #818cf8;">Performance</span>
-              <h4 class="hub-tooltip__title">Desktops & Monitores</h4>
-              <p class="hub-tooltip__desc">Workstations e computadores de alta performance para setores fixos e técnicos.</p>
-              <a href="locacao-notebooks.html" class="hub-tooltip__link" style="color: #818cf8;">Ver Equipamentos →</a>
+          <!-- Card 4 (Novo) -->
+          <div class="card-feature">
+            <div class="card-feature__icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
             </div>
+            <h3 class="card-feature__title">Equipamentos Homologados</h3>
+            <p class="card-feature__text">
+              Parque tecnológico padronizado com as marcas mais confiáveis do mercado global, testadas sob rigorosos critérios corporativos de durabilidade.
+            </p>
           </div>
 
-          <!-- 5. SMARTPHONE / TABLET -->
-          <div class="hub-node" style="left: 35.6%; top: 80%; --node-color: #22c55e;" data-line="line-mobile" data-color="#22c55e" data-tooltip-pos="right">
-            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
-            <div class="hub-tooltip">
-              <span class="hub-tooltip__badge" style="color: #22c55e;">Operação Mobile</span>
-              <h4 class="hub-tooltip__title">Smartphones & Tablets</h4>
-              <p class="hub-tooltip__desc">Dispositivos homologados para equipes externas, vendas e logística.</p>
-              <a href="locacao-mobile.html" class="hub-tooltip__link" style="color: #22c55e;">Soluções Mobile →</a>
+          <!-- Card 5 (Novo) -->
+          <div class="card-feature">
+            <div class="card-feature__icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
             </div>
+            <h3 class="card-feature__title">Operação Sem Falhas</h3>
+            <p class="card-feature__text">
+              Rotinas de manutenção preventiva periódicas e suporte técnico dedicado para assegurar que seus departamentos nunca fiquem parados por falta de impressão.
+            </p>
           </div>
 
-          <!-- 6. TOTENS -->
-          <div class="hub-node" style="left: 17.6%; top: 57.6%; --node-color: #ef4444;" data-line="line-totem" data-color="#ef4444" data-tooltip-pos="right">
-            <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="15" rx="1"/><line x1="12" y1="6" x2="12" y2="10"/><path d="M5 22h14"/><path d="M9 17v5"/><path d="M15 17v5"/></svg>
-            <div class="hub-tooltip">
-              <span class="hub-tooltip__badge" style="color: #ef4444;">Autoatendimento</span>
-              <h4 class="hub-tooltip__title">Totens Interativos</h4>
-              <p class="hub-tooltip__desc">Terminais inteligentes para controle de acesso, senhas e autoatendimento.</p>
-              <a href="outsourcing-automacao.html" class="hub-tooltip__link" style="color: #ef4444;">Conhecer Totens →</a>
+          <!-- Card 6 (Novo) -->
+          <div class="card-feature">
+            <div class="card-feature__icon">
+              <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
             </div>
+            <h3 class="card-feature__title">Investimento Inteligente</h3>
+            <p class="card-feature__text">
+              Substituição de gastos imprevisíveis com compras e consertos (CAPEX) por uma locação mensal previsível e 100% dedutível como despesa operacional (OPEX).
+            </p>
           </div>
 
-          <!-- 7. SCANNERS -->
-          <div class="hub-node" style="left: 24%; top: 29.6%; --node-color: #eab308;" data-line="line-scanner" data-color="#eab308" data-tooltip-pos="right">
-            <svg viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M5 14V6a2 2 0 012-2h10a2 2 0 012 2v8"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            <div class="hub-tooltip">
-              <span class="hub-tooltip__badge" style="color: #eab308;">Hardware</span>
-              <h4 class="hub-tooltip__title">Locação de Scanners</h4>
-              <p class="hub-tooltip__desc">Equipamentos velozes para digitalização de grandes volumes de documentos.</p>
-              <a href="outsourcing-impressao.html" class="hub-tooltip__link" style="color: #eab308;">Ver Scanners →</a>
+          <!-- Card 7 (Novo) -->
+          <div class="card-feature">
+            <div class="card-feature__icon">
+              <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             </div>
+            <h3 class="card-feature__title">Mais Produtividade</h3>
+            <p class="card-feature__text">
+              Sua equipe de TI e seus colaboradores mantêm foco exclusivo no core business da empresa, enquanto a InfinityCorp assume insumos, peças e suporte.
+            </p>
           </div>
+
         </div>
       </div>
 
@@ -320,408 +321,220 @@
   </div>
 </section>
 
-<!-- SEÇÃO DE SERVIÇOS -->
-<section class="services-overlay" id="servicos">
+<!-- ========================================================
+     SEÇÃO 2: VANTAGENS EXCLUSIVAS (CARROSSEL CONTÍNUO INFINITO)
+     ======================================================== -->
+<section class="section-benefits">
   <div class="container">
-    <div class="services__grid">
-      <div class="service-card card-impressao">
-        <div>
-          <div class="service-card__icon">
-            <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-          </div>
-          <h3 class="service-card__title">Outsourcing de Impressão</h3>
-          <p class="service-card__text">Reduza custos e aumente a eficiência com nosso serviço de Outsourcing de Impressão. Simplifique sua infraestrutura enquanto cuidamos da gestão de impressão.</p>
+    <div class="section-header-center">
+      <span class="pill-badge pill--blue">VANTAGENS EXCLUSIVAS</span>
+      <h2 class="section-title">Benefícios do Outsourcing com a <span class="highlight--blue">INFINITYCORP</span></h2>
+      <div class="segments__divider divider--blue">
+        <span></span><span></span><span></span>
+      </div>
+      <p class="section-subtitle">Foque no seu negócio principal enquanto nossos especialistas cuidam de cada impressão.</p>
+    </div>
+  </div>
+
+  <!-- ESTEIRA CONTÍNUA INFINITA (MARQUEE SEM TRAVAMENTO) -->
+  <div class="benefits-marquee-wrapper">
+    <div class="benefits-marquee-track">
+      
+      <!-- 1. Redução de Custos -->
+      <div class="benefit-card">
+        <div class="benefit-card__icon icon--orange">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
         </div>
-        <a href="outsourcing-impressao.html" class="service-card__btn">Saiba Mais</a>
+        <h3 class="benefit-card__title">Redução de Custos</h3>
+        <p class="benefit-card__text">
+          Mais controle financeiro e menos imprevistos, permitindo que sua empresa invista com segurança e planejamento.
+        </p>
       </div>
 
-      <div class="service-card card-notebooks">
-        <div>
-          <div class="service-card__icon">
-            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 8h4"/><path d="M7 11h2"/></svg>
-          </div>
-          <h3 class="service-card__title">Locação de Notebooks e Desktops</h3>
-          <p class="service-card__text">Oferecemos uma gama completa de computadores, tais como Notebooks, Desktops e também Monitores para que você possa escolher a melhor opção.</p>
+      <!-- 2. Gestão de Ativos -->
+      <div class="benefit-card">
+        <div class="benefit-card__icon icon--blue">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
         </div>
-        <a href="locacao-notebooks.html" class="service-card__btn">Saiba Mais</a>
+        <h3 class="benefit-card__title">Gestão de Ativos</h3>
+        <p class="benefit-card__text">
+          Assumimos o controle completo dos seus equipamentos, com monitoramento contínuo e bilhetagem inteligente.
+        </p>
       </div>
 
-      <div class="service-card card-mobile">
-        <div>
-          <div class="service-card__icon">
-            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
-          </div>
-          <h3 class="service-card__title">Locação de Mobiles</h3>
-          <p class="service-card__text">Aumente a produtividade da sua equipe com dispositivos modernos. Tablets e Smartphones de última geração e tenha acesso a tudo o que precisa para otimizar seus processos.</p>
+      <!-- 3. Assistência Técnica -->
+      <div class="benefit-card">
+        <div class="benefit-card__icon icon--green">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
-        <a href="locacao-mobile.html" class="service-card__btn">Saiba Mais</a>
+        <h3 class="benefit-card__title">Assistência Técnica</h3>
+        <p class="benefit-card__text">
+          Cobertura para imprevistos e reposição imediata de equipamentos, garantindo continuidade e segurança para sua empresa.
+        </p>
       </div>
 
-      <div class="service-card card-automacao">
-        <div>
-          <div class="service-card__icon">
-            <svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><circle cx="12" cy="12" r="4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
-          </div>
-          <h3 class="service-card__title">Outsourcing de Automação</h3>
-          <p class="service-card__text">Soluções em automação comercial com impressoras, notebooks e desktops, leitores e dispositivos inteligentes para operações rápidas, integradas e sem falhas.</p>
+      <!-- 4. Pronta Entrega -->
+      <div class="benefit-card">
+        <div class="benefit-card__icon icon--red">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
         </div>
-        <a href="outsourcing-automacao.html" class="service-card__btn">Saiba Mais</a>
+        <h3 class="benefit-card__title">Pronta Entrega</h3>
+        <p class="benefit-card__text">
+          Tenha máquinas prontas a partir da assinatura do contrato. Mais rapidez e agilidade nas suas operações empresariais.
+        </p>
       </div>
+
+      <!-- 5. Controle de Estoque (Novo) -->
+      <div class="benefit-card">
+        <div class="benefit-card__icon icon--orange">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <h3 class="benefit-card__title">Controle de Estoque</h3>
+        <p class="benefit-card__text">
+          Reposição proativa de toners e suprimentos antes do término, sem que sua empresa precise ocupar espaço físico.
+        </p>
+      </div>
+
+      <!-- 6. Atendimento Ágil e Garantido (Novo) -->
+      <div class="benefit-card">
+        <div class="benefit-card__icon icon--blue">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11 12 14 22 4"/></svg>
+        </div>
+        <h3 class="benefit-card__title">Atendimento Ágil e Garantido</h3>
+        <p class="benefit-card__text">
+          SLA contratual rigoroso de até 4 horas com equipe técnica presencial especializada e chamados prioritários.
+        </p>
+      </div>
+
+      <!-- 7. Treinamento de Usuários (Novo) -->
+      <div class="benefit-card">
+        <div class="benefit-card__icon icon--green">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="benefit-card__title">Treinamento de Usuários</h3>
+        <p class="benefit-card__text">
+          Instrução prática para sua equipe extrair o máximo dos recursos de digitalização em nuvem e segurança documental.
+        </p>
+      </div>
+
+      <!-- 8. Sistema Único Preventivo (Novo) -->
+      <div class="benefit-card">
+        <div class="benefit-card__icon icon--red">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <h3 class="benefit-card__title">Sistema Único Preventivo</h3>
+        <p class="benefit-card__text">
+          Metodologia exclusiva de inspeções periódicas que antecipa desgastes e reduz paradas em mais de 85%.
+        </p>
+      </div>
+
     </div>
   </div>
 </section>
 
-<!-- STATS -->
-<section class="stats">
-  <div class="stats__bg"></div>
+<!-- ========================================================
+     SEÇÃO 3: MARCAS LÍDERES
+     ======================================================== -->
+<section class="section-brands-showcase">
   <div class="container">
-    <div class="stats__grid">
-      <div class="stat-item">
-        <div class="stat-item__number"><span class="counter" data-target="32">0</span><span class="suffix">+</span></div>
-        <div class="stat-item__label">Anos de Experiência</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-item__number"><span class="counter" data-target="26">0</span></div>
-        <div class="stat-item__label">Estados Atendidos</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-item__number"><span class="counter" data-target="400">0</span><span class="suffix">+</span></div>
-        <div class="stat-item__label">Localidades</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-item__number"><span class="counter" data-target="1500">0</span><span class="suffix">+</span></div>
-        <div class="stat-item__label">Preventiva/Mês</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-item__number"><span class="counter" data-target="700">0</span><span>hs</span><span class="suffix">+</span></div>
-        <div class="stat-item__label">Atendimento Presencial</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==========================================
-     1. PARCEIROS (COR AZUL / CIANO DO LOGO)
-     ========================================== -->
-<section class="brands section-parceiros" id="marcas">
-  <div class="container">
-    <div class="brands__header">
-      <span class="pill-badge pill--blue">Parceiros</span>
-      <h2 class="section-title">Trabalhamos somente com <span class="highlight--blue">MARCAS LÍDERES</span></h2>
-      <p class="section-subtitle">Parcerias consolidadas com os maiores e melhores fabricantes mundiais para assegurar a máxima qualidade de cada produto.</p>
-    </div>
-    <div class="brands-carousel">
-      <div class="brands-track" id="brandsTrack">
-        <div class="brand-item"><img src="img/marcas/hp.webp" alt="HP"></div>
-        <div class="brand-item"><img src="img/marcas/lenovo.png" alt="Lenovo"></div>
-        <div class="brand-item"><img src="img/marcas/epson.png" alt="Epson"></div>
-        <div class="brand-item"><img src="img/marcas/kyocera.png" alt="Kyocera"></div>
-        <div class="brand-item"><img src="img/marcas/brother.webp" alt="Brother"></div>
-        <div class="brand-item"><img src="img/marcas/xerox.png" alt="Xerox"></div>
-        <div class="brand-item"><img src="img/marcas/isd.png" alt="ISD"></div>
-        <div class="brand-item"><img src="img/marcas/dell.webp" alt="Dell"></div>
-        <div class="brand-item"><img src="img/marcas/ricoh.png" alt="Ricoh"></div>
-        <div class="brand-item"><img src="img/marcas/samsung.png" alt="Samsung"></div>
-        <div class="brand-item"><img src="img/marcas/zebra.webp" alt="Zebra"></div>
-        <div class="brand-item"><img src="img/marcas/canon.png" alt="Canon"></div>
-        <div class="brand-item"><img src="img/marcas/avell.webp" alt="Avell"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==========================================
-     2. ESPECIALIZAÇÃO (COR LARANJA DO LOGO)
-     ========================================== -->
-<section class="home-segments section-especializacao" id="segmentos">
-  <div class="container">
-    <div class="segments__header">
-      <span class="pill-badge pill--orange">Especialização</span>
-      <h2 class="section-title">Segmentos <span class="highlight--orange">ATENDIDOS</span></h2>
+    <div class="section-header-center">
+      <span class="pill-badge pill--orange">FABRICANTES HOMOLOGADOS</span>
+      <h2 class="section-title">Equipamentos dos <span class="highlight--orange">MAIORES FABRICANTES</span></h2>
       <div class="segments__divider divider--orange">
         <span></span><span></span><span></span>
       </div>
-      <p class="section-subtitle">Soluções sob medida para as particularidades e demandas operacionais de cada setor.</p>
+      <p class="section-subtitle">Tecnologia de ponta homologada para garantir robustez e alta tiragem.</p>
     </div>
 
-    <div class="segments__grid-home">
-      <!-- 1. Indústria -->
-      <div class="seg-card" style="--accent-seg: #f97316;">
-        <div class="seg-card__media">
-          <img src="img/segmentos/seg-industria.webp" alt="Indústria" onerror="this.src='img/hero/fundo-hero.webp'">
+    <div class="brands-grid">
+      <!-- Xerox -->
+      <div class="brand-card">
+        <div class="brand-card__media">
+          <img src="img/outsourcing/f-xerox.webp" alt="Xerox" onerror="this.src='img/hero/fundo-hero.webp'">
         </div>
-        <h3 class="seg-card__name">Indústria</h3>
-        <div class="seg-card__popover">
-          <span class="seg-popover__badge">CHÃO DE FÁBRICA & GESTÃO</span>
-          <h4 class="seg-popover__title">Operação Ininterrupta</h4>
-          <p class="seg-popover__desc">Outsourcing pesado de impressão e coletores com reposição ágil e manutenção programada.</p>
-          <a href="contato.html" class="seg-popover__link">Consultar solução →</a>
-        </div>
-      </div>
-
-      <!-- 2. Varejo -->
-      <div class="seg-card" style="--accent-seg: #0284c7;">
-        <div class="seg-card__media">
-          <img src="img/segmentos/seg-varejo.webp" alt="Varejo" onerror="this.src='img/hero/fundo-hero.webp'">
-        </div>
-        <h3 class="seg-card__name">Varejo</h3>
-        <div class="seg-card__popover">
-          <span class="seg-popover__badge">PDV & FRENTE DE LOJA</span>
-          <h4 class="seg-popover__title">Agilidade no Checkout</h4>
-          <p class="seg-popover__desc">Estações de PDV completas, computadores e impressoras térmicas para alta rotatividade.</p>
-          <a href="contato.html" class="seg-popover__link">Consultar solução →</a>
+        <div class="brand-card__body">
+          <h3 class="brand-card__title">XEROX</h3>
+          <p class="brand-card__desc">
+            Xerox e InfinityCorp: excelência em impressão corporativa com outsourcing estratégico, bilhetagem avançada e segurança documental.
+          </p>
+          <a href="javascript:void(0)" data-open-modal="orcamento" class="brand-card__link">Consultar Modelos Xerox →</a>
         </div>
       </div>
 
-      <!-- 3. Logística -->
-      <div class="seg-card" style="--accent-seg: #f59e0b;">
-        <div class="seg-card__media">
-          <img src="img/segmentos/seg-logistica.webp" alt="Logística" onerror="this.src='img/hero/fundo-hero.webp'">
+      <!-- Canon -->
+      <div class="brand-card">
+        <div class="brand-card__media">
+          <img src="img/outsourcing/f-canon.webp" alt="Canon" onerror="this.src='img/hero/fundo-hero.webp'">
         </div>
-        <h3 class="seg-card__name">Logística</h3>
-        <div class="seg-card__popover">
-          <span class="seg-popover__badge">CENTROS DE DISTRIBUIÇÃO</span>
-          <h4 class="seg-popover__title">Precisão & Rastreabilidade</h4>
-          <p class="seg-popover__desc">Impressoras térmicas de etiquetas, leitores industriais e dispositivos móveis robustos.</p>
-          <a href="contato.html" class="seg-popover__link">Consultar solução →</a>
-        </div>
-      </div>
-
-      <!-- 4. Corporativo -->
-      <div class="seg-card" style="--accent-seg: #3b82f6;">
-        <div class="seg-card__media">
-          <img src="img/segmentos/seg-corporativo.webp" alt="Corporativo" onerror="this.src='img/hero/fundo-hero.webp'">
-        </div>
-        <h3 class="seg-card__name">Corporativo</h3>
-        <div class="seg-card__popover">
-          <span class="seg-popover__badge">ESCRITÓRIOS & SEDES</span>
-          <h4 class="seg-popover__title">Produtividade & Segurança</h4>
-          <p class="seg-popover__desc">Laptops corporativos, desktops e multifuncionais integradas com SLA presencial veloz.</p>
-          <a href="contato.html" class="seg-popover__link">Consultar solução →</a>
+        <div class="brand-card__body">
+          <h3 class="brand-card__title">Canon</h3>
+          <p class="brand-card__desc">
+            Canon e InfinityCorp: eficiência em impressão corporativa com durabilidade extrema de componentes e menor custo por página.
+          </p>
+          <a href="javascript:void(0)" data-open-modal="orcamento" class="brand-card__link">Consultar Modelos Canon →</a>
         </div>
       </div>
 
-      <!-- 5. Educacional -->
-      <div class="seg-card" style="--accent-seg: #10b981;">
-        <div class="seg-card__media">
-          <img src="img/segmentos/seg-educacional.webp" alt="Educacional" onerror="this.src='img/hero/fundo-hero.webp'">
+      <!-- HP -->
+      <div class="brand-card">
+        <div class="brand-card__media">
+          <img src="img/outsourcing/f-hp.webp" alt="HP" onerror="this.src='img/hero/fundo-hero.webp'">
         </div>
-        <h3 class="seg-card__name">Educacional</h3>
-        <div class="seg-card__popover">
-          <span class="seg-popover__badge">COLÉGIOS & UNIVERSIDADES</span>
-          <h4 class="seg-popover__title">Laboratórios & Secretaria</h4>
-          <p class="seg-popover__desc">Alta tiragem para avaliações, notebooks para labs e total controle de cotas por depto.</p>
-          <a href="contato.html" class="seg-popover__link">Consultar solução →</a>
+        <div class="brand-card__body">
+          <h3 class="brand-card__title">HP</h3>
+          <p class="brand-card__desc">
+            HP e InfinityCorp: inovação tecnológica e outsourcing inteligente com gestão de segurança para frotas empresariais.
+          </p>
+          <a href="javascript:void(0)" data-open-modal="orcamento" class="brand-card__link">Consultar Modelos HP →</a>
+        </div>
+      </div>
+
+      <!-- Epson -->
+      <div class="brand-card">
+        <div class="brand-card__media">
+          <img src="img/outsourcing/f-epson.webp" alt="Epson" onerror="this.src='img/hero/fundo-hero.webp'">
+        </div>
+        <div class="brand-card__body">
+          <h3 class="brand-card__title">Epson</h3>
+          <p class="brand-card__desc">
+            Epson e InfinityCorp: tecnologia Heat-Free com altíssima economia energética, velocidade de digitalização e baixo impacto ambiental.
+          </p>
+          <a href="javascript:void(0)" data-open-modal="orcamento" class="brand-card__link">Consultar Modelos Epson →</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ==========================================
-     3. VANTAGENS (COR VERDE DO LOGO)
-     ========================================== -->
-<section class="home-advantages section-vantagens" id="vantagens">
+<!-- ========================================================
+     SEÇÃO 4: PROPOSTA SOB MEDIDA (AJUSTE DO BOTÃO E PÍLULA)
+     ======================================================== -->
+<section class="service-cta">
   <div class="container">
-    <div class="advantages__header">
-      <span class="pill-badge pill--green">Vantagens</span>
-      <h2 class="section-title text-white">Vantagens da Locação de <span class="highlight--green">EQUIPAMENTOS</span></h2>
-      <div class="segments__divider divider--green">
-        <span></span><span></span><span></span>
+    <div class="service-cta__box">
+      <div class="service-cta__content">
+        <span class="pill-badge pill--hero">PROPOSTA SOB MEDIDA</span>
+        <h2>Pronto para otimizar os custos de impressão da sua empresa?</h2>
+        <p>Receba um diagnóstico completo do seu parque atual sem compromisso.</p>
       </div>
-      <p class="section-subtitle text-slate">Veja nossos diferenciais e veja o impacto prático em cada detalhe.</p>
-    </div>
-
-    <div class="advantages__grid">
-      <!-- Coluna da Esquerda: Cards Mais Compactos -->
-      <div class="advantages__list">
-        
-        <div class="adv-item active" 
-             data-img="img/vantagens/escritorio.webp" 
-             data-title="Custo Inicial Reduzido"
-             data-desc="Com a locação de equipamentos, você elimina altos investimentos em aquisições de ativos (CAPEX) e transforma despesas em OPEX 100% previsível.">
-          <div class="adv-item__icon">
-            <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-          </div>
-          <h3 class="adv-item__title">Custo Inicial Reduzido</h3>
-        </div>
-
-        <div class="adv-item" 
-             data-img="img/vantagens/projetos.webp" 
-             data-title="Projetos Personalizados"
-             data-desc="Dimensionamos equipamentos e soluções de acordo com as demandas operacionais de cada departamento, garantindo máxima performance sem ociosidade.">
-          <div class="adv-item__icon">
-            <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
-          </div>
-          <h3 class="adv-item__title">Projetos Personalizados</h3>
-        </div>
-
-        <div class="adv-item" 
-             data-img="img/vantagens/tecnologia.webp" 
-             data-title="Últimas Tecnologias"
-             data-desc="Acesso contínuo ao que há de mais moderno em hardware e impressão no mercado global, mantendo sua empresa atualizada e imune à obsolescência.">
-          <div class="adv-item__icon">
-            <svg viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 11-.57-8.38l5.67-5.67"/></svg>
-          </div>
-          <h3 class="adv-item__title">Últimas Tecnologias</h3>
-        </div>
-
-        <div class="adv-item" 
-             data-img="img/vantagens/suporte.webp" 
-             data-title="Suporte Técnico & SLA Rígido"
-             data-desc="Garantia contratual de até 4 horas para atendimento presencial especializado e até 24 horas para solução final ou troca física de hardware.">
-          <div class="adv-item__icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <h3 class="adv-item__title">Suporte Técnico & SLA Rígido</h3>
-        </div>
-
-      </div>
-
-      <!-- Coluna da Direita: Imagem com Título + Subtexto -->
-      <div class="advantages__media">
-        <div class="advantages__image-wrapper">
-          <img id="advFeaturedImg" src="img/vantagens/escritorio.webp" alt="Vantagens da Locação InfinityCorp" onerror="this.src='img/hero/fundo-hero.webp'">
-          <div class="advantages__overlay-tag" id="advOverlayTag">
-            <h4 class="adv-overlay__header" id="advOverlayTitle">Custo Inicial Reduzido</h4>
-            <p class="adv-overlay__desc" id="advOverlayDesc">Com a locação de equipamentos, você elimina altos investimentos em aquisições de ativos (CAPEX) e transforma despesas em OPEX 100% previsível.</p>
-          </div>
-        </div>
+      <div class="service-cta__action">
+        <a href="javascript:void(0)" data-open-modal="orcamento" class="btn btn-primary btn-cta-fixed">
+          Fazer Cotação Agora
+        </a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ==========================================
-     4. ATENDIMENTO ESPECIALIZADO (COR VERMELHA DO LOGO)
-     ========================================== -->
-<section class="home-methodology section-atendimento" id="atendimento">
-  <div class="container">
-    <div class="methodology__header">
-      <span class="pill-badge pill--red">Atendimento Especializado</span>
-      <h2 class="section-title">Diferenciais & Atendimento <span class="highlight--red">INFINITYCORP</span></h2>
-      <div class="segments__divider divider--red">
-        <span></span><span></span><span></span>
-      </div>
-      <p class="section-subtitle">Analise nossos pilares para explorar a estrutura que garante a continuidade da sua operação.</p>
-    </div>
-
-    <!-- Pílulas Rápidas no Hover com os 5 Diferenciais -->
-    <div class="methodology-pills">
-      <button type="button" class="meth-pill active" data-step="1">Solução & Diagnóstico</button>
-      <button type="button" class="meth-pill" data-step="2">Equipe & Treinamento</button>
-      <button type="button" class="meth-pill" data-step="3">Tecnologia & Insumos</button>
-      <button type="button" class="meth-pill" data-step="4">Logística Integrada</button>
-      <button type="button" class="meth-pill" data-step="5">SLA & Chamados</button>
-    </div>
-
-    <!-- Painel Interativo Compacto -->
-    <div class="methodology__panel">
-      <!-- Coluna Esquerda: SVG Isométrico Animado -->
-      <div class="methodology__graphic">
-        <div class="iso-svg-box" id="isoSvgBox"></div>
-      </div>
-
-      <!-- Coluna Direita: Informações Detalhadas -->
-      <div class="methodology__content" id="methContentBox"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ==========================================
-     5. CONHEÇA A INFINITYCORP (STORIES / PRÉVIA RETRATO)
-     ========================================== -->
-<section class="about-story" id="sobre-nos">
-  <div class="container">
-    <div class="about-story__grid">
-      
-      <!-- LADO ESQUERDO: TEXTO + BOTÃO ÚNICO -->
-      <div class="about-story__content">
-        <span class="pill-badge pill--blue">Conheça a InfinityCorp</span>
-        <h2>Iniciamos há 32 anos, com <span class="highlight--blue">OUTSOURCING DE IMPRESSÃO</span></h2>
-        <p class="about-story__text">
-          Ao longo desta jornada, com mais de três décadas de experiência, a Infinity se tornou expert no mercado de Outsourcing e locação de hardwares de TI, onde vem ganhando cada vez mais espaço e reconhecimento pelo Brasil.
-        </p>
-        <div class="about-story__buttons">
-          <a href="sobre.html" class="btn btn-primary">Sobre Nós</a>
-        </div>
-      </div>
-
-      <!-- LADO DIREITO: CARROSSEL DE VÍDEOS EM FORMATO RETRATO (9:16) -->
-      <div class="story-carousel-wrapper">
-        <div class="story-phone-frame">
-          
-          <!-- BARRAS DE PROGRESSO ESTILO STORIES -->
-          <div class="story-progress-bars" id="storyProgressBars">
-            <div class="story-bar"><div class="story-bar-fill"></div></div>
-            <div class="story-bar"><div class="story-bar-fill"></div></div>
-            <div class="story-bar"><div class="story-bar-fill"></div></div>
-          </div>
-
-          <!-- SLIDES DE VÍDEO -->
-          <div class="story-slides" id="storySlidesContainer">
-            <!-- Vídeo 1 -->
-            <div class="story-slide active" data-index="0">
-              <video muted playsinline preload="metadata" poster="img/hero/fundo-hero.png">
-                <source src="img/video/video-site-infinity.mp4" type="video/mp4">
-              </video>
-              <div class="story-slide-info">
-                <span>01. Nossa Trajetória</span>
-              </div>
-            </div>
-
-            <!-- Vídeo 2 -->
-            <div class="story-slide" data-index="1">
-              <video muted playsinline preload="metadata" poster="img/hero/fundo-hero.png">
-                <source src="img/video/video-site-infinity.mp4" type="video/mp4">
-              </video>
-              <div class="story-slide-info">
-                <span>02. Estrutura &amp; Laboratório</span>
-              </div>
-            </div>
-
-            <!-- Vídeo 3 -->
-            <div class="story-slide" data-index="2">
-              <video muted playsinline preload="metadata" poster="img/hero/fundo-hero.png">
-                <source src="img/video/video-site-infinity.mp4" type="video/mp4">
-              </video>
-              <div class="story-slide-info">
-                <span>03. Atendimento Brasil</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- NAVEGAÇÃO: SETAS SEMITRANSPARENTES -->
-          <button type="button" class="story-nav-btn prev" id="storyPrevBtn" aria-label="Vídeo anterior">
-            <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
-          <button type="button" class="story-nav-btn next" id="storyNextBtn" aria-label="Próximo vídeo">
-            <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
-
-          <!-- RÓTULO DE CONVITE NO RODAPÉ -->
-          <a href="sobre.html" class="story-footer-link">
-            <span>Ver história completa →</span>
-          </a>
-
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- FOOTER -->
+<!-- FOOTER DINÂMICO -->
 <div id="footer-container"></div>
 
-<!-- GRUPO FLUTUANTE (WHATSAPP COM BALÃO DE MENSAGEM + PEDIR ORÇAMENTO) -->
+<!-- GRUPO FLUTUANTE -->
 <div class="floating-actions">
   <div class="whatsapp-wrapper">
     <div class="whatsapp-speech-bubble">
-      <span>Fale com a gente pelo WhatsApp! 👋</span>
+      <span>Dúvidas sobre outsourcing? Chame aqui! 👋</span>
     </div>
-    
     <a href="https://wa.me/5511930001426" class="whatsapp-float" target="_blank" aria-label="Fale conosco no WhatsApp">
       <svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
     </a>
@@ -735,15 +548,15 @@
   </button>
 </div>
 
-<!-- MODAL COMPLETO DE SOLICITAÇÃO -->
+<!-- MODAL COMPLETO DE COTAÇÃO -->
 <div class="modal-overlay" id="quoteModal">
   <div class="modal-container">
     <button type="button" class="modal-close" id="closeQuoteModal" aria-label="Fechar">&times;</button>
     
     <div class="modal-header">
       <span class="pill-badge">ATENDIMENTO B2B</span>
-      <h3 class="modal-title">Solicite uma Cotação</h3>
-      <p class="modal-subtitle">Preencha os dados e receba uma proposta sob medida.</p>
+      <h3 class="modal-title">Cotação - Outsourcing de Impressão</h3>
+      <p class="modal-subtitle">Preencha os dados e receba uma proposta personalizada.</p>
     </div>
 
     <form class="modal-form" id="quoteForm">
@@ -777,8 +590,7 @@
       <div class="form-group">
         <label for="modalServico">Solução Desejada <span>*</span></label>
         <select id="modalServico" name="servico" required>
-          <option value="" disabled selected>Selecione um serviço...</option>
-          <option value="Outsourcing de Impressão">Outsourcing de Impressão</option>
+          <option value="Outsourcing de Impressão" selected>Outsourcing de Impressão</option>
           <option value="Locação de Notebooks e Desktops">Locação de Notebooks & Desktops</option>
           <option value="Locação de Mobiles">Locação de Tablets & Smartphones</option>
           <option value="Outsourcing de Automação">Automação - Coletores & Totens</option>
@@ -786,8 +598,8 @@
       </div>
 
       <div class="form-group">
-        <label for="modalMensagem">Descrição básica da necessidade <span>*</span></label>
-        <textarea id="modalMensagem" name="mensagem" required placeholder="Ex: Preciso de 15 notebooks e 2 multifuncionais..."></textarea>
+        <label for="modalMensagem">Detalhes do Parque Atual (Opcional)</label>
+        <textarea id="modalMensagem" name="mensagem" placeholder="Ex: Quantidade aproximada de multifuncionais, volume mensal de páginas..."></textarea>
       </div>
 
       <div class="form-feedback" id="modalFeedback"></div>
@@ -797,10 +609,10 @@
   </div>
 </div>
 
-<!-- SCRIPT DO FORMULÁRIO -->
+<!-- SCRIPTS MODULARES -->
 <script src="js/form.js"></script>
 <script src="js/menu.js"></script>
-<script src="js/home.js"></script>
+<script src="js/outsourcing-impressao.js"></script>
 
 </body>
 </html>
