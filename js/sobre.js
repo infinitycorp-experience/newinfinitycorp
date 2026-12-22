@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
       {
         title: "Comemoração de 30 Anos",
         desc: "Três décadas de resiliência, expansão nacional e confiança de centenas de clientes corporativos que crescem junto conosco.",
-        video: "img/video/propagandaic.mp4"
+        video: "img/video/30anos.mp4"
       }
     ],
     'eventos': [
