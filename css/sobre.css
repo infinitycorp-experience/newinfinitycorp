@@ -261,7 +261,9 @@
   }
 }
 
-/* 4. SEÇÃO QUEM SOMOS E VÍDEO INSTITUCIONAL */
+/* ========================================================
+   4. SEÇÃO QUEM SOMOS E VÍDEO INSTITUCIONAL (PRE-FIXADO 16:9)
+   ======================================================== */
 .about-story {
   padding: 50px 0 95px;
   background: #ffffff;
@@ -302,8 +304,10 @@
   margin-bottom: 16px;
 }
 
+/* Trava a proporção do vídeo antes mesmo de dar play */
 .video-container {
   width: 100%;
+  aspect-ratio: 16 / 9;
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.18);
@@ -318,8 +322,41 @@
   object-fit: cover;
 }
 
+/* Parágrafo esticado de ponta a ponta (print 3) */
+.about-story__bottom-callout {
+  margin-top: 36px;
+  padding: 24px 30px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #f97316;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.callout-bullet {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f97316;
+  flex-shrink: 0;
+}
+
+.about-story__bottom-callout p {
+  color: #334155;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.about-story__bottom-callout strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
 /* ========================================================
-   5. SEÇÃO: NOSSAS HISTÓRIAS (INTERATIVA / DARK STYLE)
+   5. SEÇÃO: NOSSAS HISTÓRIAS (COM SANFONA LATERAL)
    ======================================================== */
 .section-stories {
   padding: 100px 0 110px;
@@ -375,42 +412,50 @@
   z-index: 2;
 }
 
-/* Abas da Esquerda */
+/* Coluna da Esquerda: Categorias */
 .stories__tabs {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
-.story-tab {
+.story-category {
   display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 20px 24px;
+  flex-direction: column;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.story-category:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.story-category.active {
+  background: rgba(16, 185, 129, 0.06);
+  border-color: #10b981;
+  box-shadow: 0 10px 25px -8px rgba(16, 185, 129, 0.25);
+}
+
+/* Botão Principal da Categoria */
+.story-tab {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  background: transparent;
+  border: none;
   cursor: pointer;
   text-align: left;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   width: 100%;
 }
 
-.story-tab:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(16, 185, 129, 0.4);
-  transform: translateX(6px);
-}
-
-.story-tab.active {
-  background: rgba(16, 185, 129, 0.08);
-  border-color: #10b981;
-  box-shadow: 0 10px 28px -8px rgba(16, 185, 129, 0.3);
-}
-
 .story-tab__icon {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -422,37 +467,103 @@
 }
 
 .story-tab__icon svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   stroke: #94a3b8;
   stroke-width: 2;
   fill: none;
   transition: all 0.3s ease;
 }
 
-.story-tab.active .story-tab__icon {
+.story-category.active .story-tab__icon {
   background: #10b981;
   border-color: #10b981;
   box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
 }
 
-.story-tab.active .story-tab__icon svg {
+.story-category.active .story-tab__icon svg {
   stroke: #ffffff;
 }
 
 .story-tab__label {
   font-family: 'Montserrat', sans-serif;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: #e2e8f0;
+  flex-grow: 1;
   transition: color 0.3s ease;
 }
 
-.story-tab.active .story-tab__label {
+.story-category.active .story-tab__label {
   color: #ffffff;
 }
 
-/* Painel de Vídeo e Conteúdo da Direita */
+.story-tab__arrow {
+  color: #64748b;
+  font-size: 0.85rem;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.story-category.active .story-tab__arrow {
+  transform: rotate(180deg);
+  color: #10b981;
+}
+
+/* Submenu Sanfona dos Vídeos */
+.story-subnav {
+  display: none;
+  flex-direction: column;
+  padding: 0 16px 14px 58px;
+  gap: 6px;
+}
+
+.story-category.active .story-subnav {
+  display: flex;
+}
+
+.story-subitem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #94a3b8;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.story-subitem:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.story-subitem.active {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.3);
+  font-weight: 600;
+}
+
+.subitem-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #64748b;
+  transition: all 0.2s ease;
+}
+
+.story-subitem.active .subitem-dot {
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+/* Coluna da Direita: Player e Detalhes */
 .stories__display {
   position: relative;
   width: 100%;
@@ -465,7 +576,6 @@
   width: 100%;
 }
 
-/* Caixa do Vídeo Limpa (sem sobreposição) */
 .story-video-card {
   position: relative;
   width: 100%;
@@ -485,39 +595,7 @@
   transition: opacity 0.25s ease;
 }
 
-/* Pílulas de Seleção da Playlist */
-.story-playlist-nav {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.story-pill {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #cbd5e1;
-  padding: 8px 18px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.story-pill:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  border-color: rgba(16, 185, 129, 0.4);
-}
-
-.story-pill.active {
-  background: rgba(16, 185, 129, 0.15);
-  border-color: #10b981;
-  color: #10b981;
-  box-shadow: 0 4px 15px -2px rgba(16, 185, 129, 0.25);
-}
-
-/* Bloco Informativo Formatado Abaixo do Player */
+/* Bloco Informativo Logo Abaixo do Player */
 .story-info-box {
   background: rgba(11, 17, 32, 0.88);
   border: 1px solid rgba(16, 185, 129, 0.25);
