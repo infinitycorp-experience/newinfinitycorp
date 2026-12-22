@@ -647,9 +647,9 @@
         </div>
       </div>
 
-      <!-- LADO DIREITO: CARROSSEL DE VÍDEOS EM FORMATO RETRATO (9:16) -->
+      <!-- LADO DIREITO: CARROSSEL DE VÍDEOS EM FORMATO PAISAGEM (16:9) -->
       <div class="story-carousel-wrapper">
-        <div class="story-phone-frame">
+        <div class="story-phone-frame" id="storyFrame">
           
           <!-- BARRAS DE PROGRESSO ESTILO STORIES -->
           <div class="story-progress-bars" id="storyProgressBars">
@@ -662,8 +662,8 @@
           <div class="story-slides" id="storySlidesContainer">
             <!-- Vídeo 1 -->
             <div class="story-slide active" data-index="0">
-              <video muted playsinline preload="metadata" poster="img/hero/fundo-hero.png">
-                <source src="img/video/videoceo-tv.mp4" type="video/mp4">
+              <video muted playsinline preload="metadata">
+                <source src="img/video/videoceo-tv.mp4#t=0.001" type="video/mp4">
               </video>
               <div class="story-slide-info">
                 <span>01. Nossa Trajetória</span>
@@ -672,8 +672,8 @@
 
             <!-- Vídeo 2 -->
             <div class="story-slide" data-index="1">
-              <video muted playsinline preload="metadata" poster="img/hero/fundo-hero.png">
-                <source src="img/video/videolab-tv.mp4" type="video/mp4">
+              <video muted playsinline preload="metadata">
+                <source src="img/video/videolab-tv.mp4#t=0.001" type="video/mp4">
               </video>
               <div class="story-slide-info">
                 <span>02. Estrutura &amp; Laboratório</span>
@@ -682,8 +682,8 @@
 
             <!-- Vídeo 3 -->
             <div class="story-slide" data-index="2">
-              <video muted playsinline preload="metadata" poster="img/hero/fundo-hero.png">
-                <source src="img/video/atendimento-tv.mp4" type="video/mp4">
+              <video muted playsinline preload="metadata">
+                <source src="img/video/atendimento-tv.mp4#t=0.001" type="video/mp4">
               </video>
               <div class="story-slide-info">
                 <span>03. Atendimento Brasil</span>
@@ -691,7 +691,7 @@
             </div>
           </div>
 
-          <!-- NAVEGAÇÃO: SETAS SEMITRANSPARENTES -->
+          <!-- NAVEGAÇÃO: SETAS LATERAIS -->
           <button type="button" class="story-nav-btn prev" id="storyPrevBtn" aria-label="Vídeo anterior">
             <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
@@ -699,7 +699,7 @@
             <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
           </button>
 
-          <!-- RÓTULO DE CONVITE NO RODAPÉ -->
+          <!-- LINK CONVITE NO RODAPÉ -->
           <a href="sobre.html" class="story-footer-link">
             <span>Ver história completa →</span>
           </a>
