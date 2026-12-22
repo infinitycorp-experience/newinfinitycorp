@@ -319,26 +319,32 @@
         <p>
           Compreendendo de perto a necessidade das empresas por equipamentos modernos sem imobilização de ativos, expandimos nossas operações para o <strong>Outsourcing de Impressão</strong>, <strong>Locação de Notebooks</strong>, <strong>Mobiles</strong> e <strong>Automação Comercial</strong>.
         </p>
-        <p>
-          Hoje gerenciamos milhares de ativos em todo o Brasil, assegurando mais de 1.500 manutenções preventivas mensais e um ecossistema com suporte técnico humanizado.
-        </p>
       </div>
 
       <div class="about-story__video">
         <div class="video-container">
-          <video controls preload="metadata" poster="img/hero/fundo-hero.png">
-            <source src="img/video/video-tv.mp4" type="video/mp4">
+          <video controls preload="auto" poster="img/hero/fundo-hero.png">
+            <source src="img/video/video-site-infinity.mp4" type="video/mp4">
             Seu navegador não suporta o formato de vídeo.
           </video>
         </div>
       </div>
 
     </div>
+
+    <!-- Parágrafo esticado de ponta a ponta (conforme seu print) -->
+    <div class="about-story__bottom-callout">
+      <div class="callout-bullet"></div>
+      <p>
+        Hoje gerenciamos milhares de ativos em todo o Brasil, assegurando mais de <strong>1.500 manutenções preventivas mensais</strong> e um ecossistema com suporte técnico humanizado.
+      </p>
+    </div>
+
   </div>
 </section>
 
 <!-- ========================================================
-     NOVA SEÇÃO: NOSSAS HISTÓRIAS (AJUSTADA COM PLAYLIST E TEXTO ABAIXO)
+     SEÇÃO: NOSSAS HISTÓRIAS (MENU COM SUB-ITENS AUTOMÁTICOS)
      ======================================================== -->
 <section class="section-stories">
   <div class="container">
@@ -354,60 +360,63 @@
 
     <div class="stories__grid">
       
-      <!-- Coluna da Esquerda: 4 Abas Laterais -->
-      <div class="stories__tabs">
+      <!-- Coluna da Esquerda: Abas com Submenus Sanfona -->
+      <div class="stories__tabs" id="storiesAccordion">
         
-        <!-- Opção 1: 30 Anos (Ativo por padrão) -->
-        <button type="button" class="story-tab active" data-category="30-anos"
-                data-video="img/video/video-tv.mp4"
-                data-title="Comemoração de 30 Anos"
-                data-desc="Três décadas de resiliência, expansão nacional e confiança de centenas de clientes corporativos que crescem junto conosco.">
-          <div class="story-tab__icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
-          </div>
-          <span class="story-tab__label">30 Anos</span>
-        </button>
+        <!-- Categoria 1: 30 Anos -->
+        <div class="story-category active" data-category="30-anos">
+          <button type="button" class="story-tab">
+            <div class="story-tab__icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            </div>
+            <span class="story-tab__label">30 Anos</span>
+            <span class="story-tab__arrow">▾</span>
+          </button>
+          <div class="story-subnav"></div>
+        </div>
 
-        <!-- Opção 2: Eventos -->
-        <button type="button" class="story-tab" data-category="eventos"
-                data-video="img/video/video-eventos.mp4"
-                data-title="Eventos &amp; Convenções de Tecnologia"
-                data-desc="Presença ativa nas maiores feiras empresariais e fóruns de tecnologia, trazendo tendências globais para a rotina dos nossos parceiros.">
-          <div class="story-tab__icon">
-            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <span class="story-tab__label">Eventos</span>
-        </button>
+        <!-- Categoria 2: Eventos -->
+        <div class="story-category" data-category="eventos">
+          <button type="button" class="story-tab">
+            <div class="story-tab__icon">
+              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <span class="story-tab__label">Eventos</span>
+            <span class="story-tab__arrow">▾</span>
+          </button>
+          <div class="story-subnav"></div>
+        </div>
 
-        <!-- Opção 3: Festas -->
-        <button type="button" class="story-tab" data-category="festas"
-                data-video="img/video/video-festas.mp4"
-                data-title="Festas &amp; Confraternizações"
-                data-desc="Valorizamos as pessoas que fazem a InfinityCorp acontecer. Nossas celebrações e momentos de integração fortalecem o time e a cultura da empresa.">
-          <div class="story-tab__icon">
-            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <span class="story-tab__label">Festas</span>
-        </button>
+        <!-- Categoria 3: Festas -->
+        <div class="story-category" data-category="festas">
+          <button type="button" class="story-tab">
+            <div class="story-tab__icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <span class="story-tab__label">Festas</span>
+            <span class="story-tab__arrow">▾</span>
+          </button>
+          <div class="story-subnav"></div>
+        </div>
 
-        <!-- Opção 4: Redes Sociais -->
-        <button type="button" class="story-tab" data-category="redes-sociais"
-                data-video="img/video/apresentacao.mp4"
-                data-title="Redes Sociais &amp; Bastidores"
-                data-desc="Acompanhe de perto nosso dia a dia operacional, entregas de lotes de equipamentos e dicas práticas de gestão de tecnologia.">
-          <div class="story-tab__icon">
-            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          </div>
-          <span class="story-tab__label">Redes Sociais</span>
-        </button>
+        <!-- Categoria 4: Redes Sociais -->
+        <div class="story-category" data-category="redes-sociais">
+          <button type="button" class="story-tab">
+            <div class="story-tab__icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <span class="story-tab__label">Redes Sociais</span>
+            <span class="story-tab__arrow">▾</span>
+          </button>
+          <div class="story-subnav"></div>
+        </div>
 
       </div>
 
-      <!-- Coluna da Direita: Vídeo Limpo + Playlist + Texto Posicionado Abaixo -->
+      <!-- Coluna da Direita: Player Limpo + Detalhes Abaixo -->
       <div class="stories__display">
         <div class="story-display-wrapper">
           
-          <!-- Player de Vídeo 100% Livre de Sobreposição -->
           <div class="story-video-card">
             <video id="storyVideo" autoplay muted loop playsinline poster="img/hero/fundo-hero.png">
               <source src="img/video/apresentacao.mp4" type="video/mp4">
@@ -415,10 +424,6 @@
             </video>
           </div>
 
-          <!-- Navegação de Múltiplos Vídeos (Injetada dinamicamente pelo JS quando houver mais de 1) -->
-          <div id="storyPlaylistNav" class="story-playlist-nav"></div>
-
-          <!-- Card Descritivo Formatado Logo Abaixo do Player -->
           <div class="story-info-box" id="storyOverlay">
             <h4 class="story-video-title" id="storyTitle">
               <span class="indicator-dot"></span> Comemoração de 30 Anos
