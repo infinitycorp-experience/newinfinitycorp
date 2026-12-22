@@ -25,14 +25,14 @@ document.addEventListener('DOMContentLoaded', () => {
     ],
     'eventos': [
       {
-        title: "Convenção Anual & Parcerias",
-        desc: "Apresentação de inovações estratégicas e alinhamento com os maiores fabricantes de tecnologia corporativa.",
-        video: "img/video/video-eventos.mp4"
+        title: "Dell Forum 2026",
+        desc: "Apresentação de inovações estratégicas e alinhamento de uma dss maiores fabricantes de tecnologia corporativa.",
+        video: "img/video/dellforum2026.mp4"
       },
       {
-        title: "Workshops & Treinamento Técnico",
-        desc: "Capacitação contínua da equipe para implantações ágeis, rotinas preventivas e suporte humanizado.",
-        video: "img/video/video-eventos-2.mp4"
+        title: "Caneca de Ouro 2026",
+        desc: "Presença marcante no principal encontro de compras.",
+        video: "img/video/canecadeouro2026.mp4"
       },
       {
         title: "Feiras e Congressos do Setor",
@@ -49,9 +49,9 @@ document.addEventListener('DOMContentLoaded', () => {
     ],
     'redes-sociais': [
       {
-        title: "Redes Sociais & Bastidores",
-        desc: "Acompanhe de perto nosso dia a dia operacional, entregas de lotes de equipamentos e dicas práticas de gestão de tecnologia.",
-        video: "img/video/video-redes-sociais.mp4"
+        title: "Redes Sociais & Posts",
+        desc: "Acompanhe de perto nossas postagens, dicas práticas gerais sobre tecnologia e tendência.",
+        video: "img/video/prop-redes.mp4"
       }
     ]
   };
