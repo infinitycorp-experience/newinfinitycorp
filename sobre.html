@@ -220,12 +220,12 @@
     <div class="hero-cards__grid">
       
       <!-- Card 1: Comprometimento -->
-        <div class="hero-card">
-          <svg class="hero-card__watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="12" cy="12" r="10"/>
-            <circle cx="12" cy="12" r="6"/>
-            <circle cx="12" cy="12" r="2"/>
-          </svg>
+      <div class="hero-card">
+        <svg class="hero-card__watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10"/>
+          <circle cx="12" cy="12" r="6"/>
+          <circle cx="12" cy="12" r="2"/>
+        </svg>
         <div class="hero-card__icon">
           <svg viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="10"/>
@@ -233,9 +233,9 @@
             <circle cx="12" cy="12" r="2"/>
           </svg>
         </div>
-          <h3 class="hero-card__title">Comprometimento</h3>
-          <p class="hero-card__text">Solução singular e atendimento próximo, rigorosamente desenhado para suas necessidades operacionais.</p>
-        </div>
+        <h3 class="hero-card__title">Comprometimento</h3>
+        <p class="hero-card__text">Solução singular e atendimento próximo, rigorosamente desenhado para suas necessidades operacionais.</p>
+      </div>
 
       <!-- Card 2: Entendimento -->
       <div class="hero-card">
@@ -244,25 +244,30 @@
           <path d="M9 18h6"/>
           <path d="M10 22h4"/>
         </svg>
-
-      <div class="hero-card__icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
-          <path d="M9 18h6"/>
-          <path d="M10 22h4"/>
-        </svg>
+        <div class="hero-card__icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+            <path d="M9 18h6"/>
+            <path d="M10 22h4"/>
+          </svg>
+        </div>
+        <h3 class="hero-card__title">Entendimento</h3>
+        <p class="hero-card__text">Mapeamos a rotina do cliente para entregar planos flexíveis e projetos sob medida para sua realidade.</p>
       </div>
-
-      <h3 class="hero-card__title">Entendimento</h3>
-      <p class="hero-card__text">Mapeamos a rotina do cliente para entregar planos flexíveis e projetos sob medida para sua realidade.</p>
-      </div>
-
 
       <!-- Card 3: Visão Técnica -->
       <div class="hero-card">
-        <svg class="hero-card__watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 20h20"/><path d="M12 17v3"/></svg>
+        <svg class="hero-card__watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <path d="M2 20h20"/>
+          <path d="M12 17v3"/>
+        </svg>
         <div class="hero-card__icon">
-          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 20h20"/><path d="M12 17v3"/></svg>
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M2 20h20"/>
+            <path d="M12 17v3"/>
+          </svg>
         </div>
         <h3 class="hero-card__title">Visão Técnica</h3>
         <p class="hero-card__text">SLA rígido garantido em contrato, com tempo médio de atendimento presencial de até 4 horas.</p>
@@ -333,7 +338,7 @@
 </section>
 
 <!-- ========================================================
-     NOVA SEÇÃO: NOSSAS HISTÓRIAS (INTERATIVA IGUAL AO PRINT)
+     NOVA SEÇÃO: NOSSAS HISTÓRIAS (AJUSTADA COM PLAYLIST E TEXTO ABAIXO)
      ======================================================== -->
 <section class="section-stories">
   <div class="container">
@@ -353,7 +358,7 @@
       <div class="stories__tabs">
         
         <!-- Opção 1: 30 Anos (Ativo por padrão) -->
-        <button type="button" class="story-tab active" 
+        <button type="button" class="story-tab active" data-category="30-anos"
                 data-video="img/video/apresentacao.mp4"
                 data-title="Comemoração de 30 Anos"
                 data-desc="Três décadas de resiliência, expansão nacional e confiança de centenas de clientes corporativos que crescem junto conosco.">
@@ -364,7 +369,7 @@
         </button>
 
         <!-- Opção 2: Eventos -->
-        <button type="button" class="story-tab" 
+        <button type="button" class="story-tab" data-category="eventos"
                 data-video="img/video/video-eventos.mp4"
                 data-title="Eventos &amp; Convenções de Tecnologia"
                 data-desc="Presença ativa nas maiores feiras empresariais e fóruns de tecnologia, trazendo tendências globais para a rotina dos nossos parceiros.">
@@ -375,7 +380,7 @@
         </button>
 
         <!-- Opção 3: Festas -->
-        <button type="button" class="story-tab" 
+        <button type="button" class="story-tab" data-category="festas"
                 data-video="img/video/video-festas.mp4"
                 data-title="Festas &amp; Confraternizações"
                 data-desc="Valorizamos as pessoas que fazem a InfinityCorp acontecer. Nossas celebrações e momentos de integração fortalecem o time e a cultura da empresa.">
@@ -386,7 +391,7 @@
         </button>
 
         <!-- Opção 4: Redes Sociais -->
-        <button type="button" class="story-tab" 
+        <button type="button" class="story-tab" data-category="redes-sociais"
                 data-video="img/video/propagandaic.mp4"
                 data-title="Redes Sociais &amp; Bastidores"
                 data-desc="Acompanhe de perto nosso dia a dia operacional, entregas de lotes de equipamentos e dicas práticas de gestão de tecnologia.">
@@ -398,17 +403,23 @@
 
       </div>
 
-      <!-- Coluna da Direita: Reprodutor de Vídeo + Card Inferior Sobreposto -->
+      <!-- Coluna da Direita: Vídeo Limpo + Playlist + Texto Posicionado Abaixo -->
       <div class="stories__display">
-        <div class="story-video-card">
+        <div class="story-display-wrapper">
           
-          <video id="storyVideo" autoplay muted loop playsinline poster="img/hero/fundo-hero.png">
-            <source src="img/video/video-site-infinity.mp4" type="video/mp4">
-            Seu navegador não suporta a tag de vídeo.
-          </video>
-          
-          <!-- Box sobreposto na parte inferior com descrição dinâmica -->
-          <div class="story-video-overlay" id="storyOverlay">
+          <!-- Player de Vídeo 100% Livre de Sobreposição -->
+          <div class="story-video-card">
+            <video id="storyVideo" autoplay muted loop playsinline poster="img/hero/fundo-hero.png">
+              <source src="img/video/apresentacao.mp4" type="video/mp4">
+              Seu navegador não suporta a tag de vídeo.
+            </video>
+          </div>
+
+          <!-- Navegação de Múltiplos Vídeos (Injetada dinamicamente pelo JS quando houver mais de 1) -->
+          <div id="storyPlaylistNav" class="story-playlist-nav"></div>
+
+          <!-- Card Descritivo Formatado Logo Abaixo do Player -->
+          <div class="story-info-box" id="storyOverlay">
             <h4 class="story-video-title" id="storyTitle">
               <span class="indicator-dot"></span> Comemoração de 30 Anos
             </h4>
