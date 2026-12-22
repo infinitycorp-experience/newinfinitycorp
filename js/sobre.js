@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .catch(err => console.warn('Footer indisponível:', err));
   }
 
-  // 2. BASE DE DADOS DOS VÍDEOS (Atualize títulos e arquivos aqui)
+  // 2. BASE DE DADOS DOS VÍDEOS
   const storiesData = {
     '30-anos': [
       {
@@ -59,14 +59,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // 3. ELEMENTOS E ESTADO
   const categories = document.querySelectorAll('.story-category');
   const video = document.getElementById('storyVideo');
-  const titleEl = document.getElementById('storyTitle');
-  const descEl = document.getElementById('storyDesc');
-  const overlay = document.getElementById('storyOverlay');
 
   let activeCategoryKey = '30-anos';
   let activeVideoIndex = 0;
 
-  // Constrói os sub-itens clicáveis no menu lateral
+  // Monta os subitens com título e descrição acoplada
   function buildSubnavs() {
     categories.forEach(cat => {
       const key = cat.getAttribute('data-category');
@@ -76,26 +73,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!subnav) return;
 
-      // Se tiver mais de 1 vídeo, monta a lista de links
+      // Se tiver mais de 1 vídeo, monta a listinha de sub-itens
       if (list.length > 1) {
-        if (arrow) arrow.style.display = 'inline-block';
+        if (arrow) arrow.style.display = 'flex';
         subnav.innerHTML = list.map((item, idx) => `
-          <button type="button" class="story-subitem ${key === activeCategoryKey && idx === activeVideoIndex ? 'active' : ''}" data-cat="${key}" data-index="${idx}">
-            <span class="subitem-dot"></span>
-            <span class="subitem-text">${item.title}</span>
-          </button>
+          <div class="story-subitem ${key === activeCategoryKey && idx === activeVideoIndex ? 'active' : ''}" data-cat="${key}" data-index="${idx}">
+            <div class="subitem-header">
+              <span class="subitem-dot"></span>
+              <span class="subitem-text">${item.title}</span>
+            </div>
+            <p class="subitem-desc">${item.desc}</p>
+          </div>
         `).join('');
 
-        subnav.querySelectorAll('.story-subitem').forEach(btn => {
-          btn.addEventListener('click', (e) => {
+        subnav.querySelectorAll('.story-subitem').forEach(itemEl => {
+          itemEl.addEventListener('click', (e) => {
             e.stopPropagation();
-            const idx = parseInt(btn.getAttribute('data-index'), 10);
+            const idx = parseInt(itemEl.getAttribute('data-index'), 10);
             loadVideo(key, idx);
           });
         });
-      } else {
+      } else if (list.length === 1) {
+        // Se tem só 1 vídeo (ex: 30 anos), mostra a descrição logo abaixo do botão
         if (arrow) arrow.style.display = 'none';
-        subnav.innerHTML = '';
+        subnav.innerHTML = `
+          <div class="story-subitem single-desc active">
+            <p class="subitem-desc" style="display:block; padding: 4px 0 0;">${list[0].desc}</p>
+          </div>
+        `;
       }
     });
   }
@@ -109,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
     activeVideoIndex = index;
     const current = list[index];
 
-    // Atualiza classes ativas nas categorias
+    // Atualiza estado ativo das categorias
     categories.forEach(cat => {
       if (cat.getAttribute('data-category') === categoryKey) {
         cat.classList.add('active');
@@ -118,8 +123,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Atualiza classe ativa nos subitens
-    document.querySelectorAll('.story-subitem').forEach(sub => {
+    // Atualiza item ativo nos submenus
+    document.querySelectorAll('.story-subitem:not(.single-desc)').forEach(sub => {
       const subCat = sub.getAttribute('data-cat');
       const subIdx = parseInt(sub.getAttribute('data-index'), 10);
       if (subCat === categoryKey && subIdx === index) {
@@ -129,30 +134,20 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Transição suave de textos e vídeo
-    if (overlay) overlay.style.opacity = '0.3';
-    if (video) video.style.opacity = '0.4';
-
-    setTimeout(() => {
-      if (titleEl) {
-        titleEl.innerHTML = `<span class="indicator-dot"></span> ${current.title}`;
-      }
-      if (descEl) {
-        descEl.textContent = current.desc;
-      }
-      if (overlay) overlay.style.opacity = '1';
-
-      if (video && current.video) {
+    // Atualiza e carrega o vídeo mantendo a prévia do 1º frame
+    if (video && current.video) {
+      video.style.opacity = '0.4';
+      setTimeout(() => {
         video.pause();
-        video.src = current.video;
+        video.src = current.video + '#t=0.001';
         video.load();
         video.style.opacity = '1';
         video.play().catch(() => {});
-      }
-    }, 120);
+      }, 100);
+    }
   }
 
-  // Eventos de clique e hover nas abas principais
+  // Eventos de ativação das categorias
   categories.forEach(cat => {
     const tabBtn = cat.querySelector('.story-tab');
     if (!tabBtn) return;
