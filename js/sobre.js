@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .catch(err => console.warn('Footer indisponível:', err));
   }
 
-  // 2. BASE DE DADOS DOS VÍDEOS (Adicione ou altere vídeos aqui)
+  // 2. BASE DE DADOS DOS VÍDEOS (Atualize títulos e arquivos aqui)
   const storiesData = {
     '30-anos': [
       {
@@ -56,125 +56,120 @@ document.addEventListener('DOMContentLoaded', () => {
     ]
   };
 
-  // 3. ELEMENTOS DA TELA
-  const tabs = document.querySelectorAll('.story-tab');
+  // 3. ELEMENTOS E ESTADO
+  const categories = document.querySelectorAll('.story-category');
   const video = document.getElementById('storyVideo');
   const titleEl = document.getElementById('storyTitle');
   const descEl = document.getElementById('storyDesc');
   const overlay = document.getElementById('storyOverlay');
-  let playlistNav = document.getElementById('storyPlaylistNav');
 
-  // Cria a barra de botões de playlist dinamicamente caso ela não exista no HTML
-  if (!playlistNav && overlay) {
-    playlistNav = document.createElement('div');
-    playlistNav.id = 'storyPlaylistNav';
-    playlistNav.className = 'story-playlist-nav';
-    overlay.parentNode.insertBefore(playlistNav, overlay);
-  }
+  let activeCategoryKey = '30-anos';
+  let activeVideoIndex = 0;
 
-  let currentCategory = '30-anos';
-  let currentVideoIndex = 0;
+  // Constrói os sub-itens clicáveis no menu lateral
+  function buildSubnavs() {
+    categories.forEach(cat => {
+      const key = cat.getAttribute('data-category');
+      const list = storiesData[key] || [];
+      const subnav = cat.querySelector('.story-subnav');
+      const arrow = cat.querySelector('.story-tab__arrow');
 
-  // Função para identificar a chave da categoria mesmo sem data-category
-  function getCategoryKey(tabElement) {
-    if (tabElement.dataset.category) {
-      return tabElement.dataset.category.toLowerCase();
-    }
-    const label = tabElement.querySelector('.story-tab__label')?.textContent.trim().toLowerCase() || '';
-    if (label.includes('30')) return '30-anos';
-    if (label.includes('evento')) return 'eventos';
-    if (label.includes('festa')) return 'festas';
-    if (label.includes('rede') || label.includes('social')) return 'redes-sociais';
-    return '30-anos';
-  }
+      if (!subnav) return;
 
-  // Renderiza os botões de seleção de múltiplos vídeos
-  function renderPlaylistControls(videoList) {
-    if (!playlistNav) return;
+      // Se tiver mais de 1 vídeo, monta a lista de links
+      if (list.length > 1) {
+        if (arrow) arrow.style.display = 'inline-block';
+        subnav.innerHTML = list.map((item, idx) => `
+          <button type="button" class="story-subitem ${key === activeCategoryKey && idx === activeVideoIndex ? 'active' : ''}" data-cat="${key}" data-index="${idx}">
+            <span class="subitem-dot"></span>
+            <span class="subitem-text">${item.title}</span>
+          </button>
+        `).join('');
 
-    if (!videoList || videoList.length <= 1) {
-      playlistNav.innerHTML = '';
-      playlistNav.style.display = 'none';
-      return;
-    }
-
-    playlistNav.style.display = 'flex';
-    playlistNav.innerHTML = videoList.map((item, idx) => `
-      <button type="button" class="story-pill ${idx === currentVideoIndex ? 'active' : ''}" data-index="${idx}">
-        Vídeo ${idx + 1}
-      </button>
-    `).join('');
-
-    // Eventos de clique nas pílulas de vídeo
-    playlistNav.querySelectorAll('.story-pill').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const nextIndex = parseInt(btn.getAttribute('data-index'), 10);
-        if (nextIndex !== currentVideoIndex) {
-          loadVideo(currentCategory, nextIndex);
-        }
-      });
+        subnav.querySelectorAll('.story-subitem').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = parseInt(btn.getAttribute('data-index'), 10);
+            loadVideo(key, idx);
+          });
+        });
+      } else {
+        if (arrow) arrow.style.display = 'none';
+        subnav.innerHTML = '';
+      }
     });
   }
 
-  // Carrega o vídeo e atualiza textos
-  function loadVideo(category, index = 0) {
-    const list = storiesData[category];
+  // Carrega e reproduz o vídeo selecionado
+  function loadVideo(categoryKey, index = 0) {
+    const list = storiesData[categoryKey];
     if (!list || !list[index]) return;
 
-    currentCategory = category;
-    currentVideoIndex = index;
-    const currentItem = list[index];
+    activeCategoryKey = categoryKey;
+    activeVideoIndex = index;
+    const current = list[index];
 
-    // Transição suave
+    // Atualiza classes ativas nas categorias
+    categories.forEach(cat => {
+      if (cat.getAttribute('data-category') === categoryKey) {
+        cat.classList.add('active');
+      } else {
+        cat.classList.remove('active');
+      }
+    });
+
+    // Atualiza classe ativa nos subitens
+    document.querySelectorAll('.story-subitem').forEach(sub => {
+      const subCat = sub.getAttribute('data-cat');
+      const subIdx = parseInt(sub.getAttribute('data-index'), 10);
+      if (subCat === categoryKey && subIdx === index) {
+        sub.classList.add('active');
+      } else {
+        sub.classList.remove('active');
+      }
+    });
+
+    // Transição suave de textos e vídeo
     if (overlay) overlay.style.opacity = '0.3';
     if (video) video.style.opacity = '0.4';
 
     setTimeout(() => {
       if (titleEl) {
-        titleEl.innerHTML = `<span class="indicator-dot"></span> ${currentItem.title}`;
+        titleEl.innerHTML = `<span class="indicator-dot"></span> ${current.title}`;
       }
       if (descEl) {
-        descEl.textContent = currentItem.desc;
+        descEl.textContent = current.desc;
       }
       if (overlay) overlay.style.opacity = '1';
 
-      if (video && currentItem.video) {
+      if (video && current.video) {
         video.pause();
-        video.src = currentItem.video;
+        video.src = current.video;
         video.load();
         video.style.opacity = '1';
-        video.play().catch(() => {
-          // Trata navegadores que bloqueiam autoplay sem interação prévia
-        });
+        video.play().catch(() => {});
       }
-
-      renderPlaylistControls(list);
-    }, 150);
+    }, 120);
   }
 
-  // 4. ATIVAÇÃO DAS ABAS LATERAIS
-  if (tabs.length) {
-    tabs.forEach(tab => {
-      function handleTabActivation() {
-        if (tab.classList.contains('active') && currentCategory === getCategoryKey(tab)) return;
+  // Eventos de clique e hover nas abas principais
+  categories.forEach(cat => {
+    const tabBtn = cat.querySelector('.story-tab');
+    if (!tabBtn) return;
 
-        tabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-
-        const catKey = getCategoryKey(tab);
-        loadVideo(catKey, 0);
+    function activateCategory() {
+      const key = cat.getAttribute('data-category');
+      if (activeCategoryKey !== key) {
+        loadVideo(key, 0);
       }
-
-      tab.addEventListener('mouseenter', handleTabActivation);
-      tab.addEventListener('click', handleTabActivation);
-    });
-
-    // Inicia na aba que estiver com a classe .active
-    const initialActive = document.querySelector('.story-tab.active') || tabs[0];
-    if (initialActive) {
-      loadVideo(getCategoryKey(initialActive), 0);
     }
-  }
+
+    tabBtn.addEventListener('click', activateCategory);
+    tabBtn.addEventListener('mouseenter', activateCategory);
+  });
+
+  // Inicialização
+  buildSubnavs();
+  loadVideo('30-anos', 0);
 
 });
