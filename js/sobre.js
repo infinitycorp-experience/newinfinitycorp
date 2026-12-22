@@ -35,9 +35,9 @@ document.addEventListener('DOMContentLoaded', () => {
         video: "img/video/canecadeouro2026.mp4"
       },
       {
-        title: "Feiras e Congressos do Setor",
-        desc: "Presença marcante nos principais encontros de logística, varejo e infraestrutura de TI do Brasil.",
-        video: "img/video/video-eventos-3.mp4"
+        title: "GPTI 2026",
+        desc: "Conecções e encontros com um dos melhores colaboradores de infraestrutura de TI do Brasil.",
+        video: "img/video/gpti2026.mp4"
       }
     ],
     'festas': [
