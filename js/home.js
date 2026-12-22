@@ -300,81 +300,95 @@ document.addEventListener('DOMContentLoaded', () => {
       .catch(() => {});
   }
 
-  /* ========================================================
-     CARROSSEL DE VÍDEOS ESTILO STORIES (AUTO-AJUSTÁVEL)
-     ======================================================== */
-  const storySlides = document.querySelectorAll('.story-slide');
-  const progressBarsContainer = document.getElementById('storyProgressBars');
-  const storyPrevBtn = document.getElementById('storyPrevBtn');
-  const storyNextBtn = document.getElementById('storyNextBtn');
+    /* ========================================================
+       CARROSSEL DE VÍDEOS ESTILO STORIES - WIDESCREEN
+       ======================================================== */
+    const storySlides = document.querySelectorAll('.story-slide');
+    const progressBarsContainer = document.getElementById('storyProgressBars');
+    const storyPrevBtn = document.getElementById('storyPrevBtn');
+    const storyNextBtn = document.getElementById('storyNextBtn');
+    const storyFrame = document.getElementById('storyFrame');
 
-  if (storySlides.length > 0 && progressBarsContainer) {
-    // GERA AS BARRINHAS AUTOMATICAMENTE DE ACORDO COM O NÚMERO DE VÍDEOS
-    progressBarsContainer.innerHTML = '';
-    storySlides.forEach(() => {
-      const bar = document.createElement('div');
-      bar.className = 'story-bar';
-      bar.innerHTML = '<div class="story-bar-fill"></div>';
-      progressBarsContainer.appendChild(bar);
-    });
-
-    const storyBarFills = progressBarsContainer.querySelectorAll('.story-bar-fill');
-    let currentStory = 0;
-    const totalStories = storySlides.length;
-
-    function activateStory(index) {
-      storySlides.forEach((slide, i) => {
-        const vid = slide.querySelector('video');
-        if (vid) {
-          vid.pause();
-          vid.currentTime = 0;
-        }
-        slide.classList.toggle('active', i === index);
-
-        if (i < index) {
-          storyBarFills[i].style.width = '100%';
-        } else if (i > index) {
-          storyBarFills[i].style.width = '0%';
-        }
+    if (storySlides.length > 0 && progressBarsContainer) {
+      // 1. Gera as barrinhas automaticamente
+      progressBarsContainer.innerHTML = '';
+      storySlides.forEach((_, idx) => {
+        const bar = document.createElement('div');
+        bar.className = 'story-bar';
+        bar.innerHTML = '<div class="story-bar-fill"></div>';
+        // Permite clicar na barrinha para ir direto para o vídeo
+        bar.addEventListener('click', () => activateStory(idx));
+        progressBarsContainer.appendChild(bar);
       });
 
-      currentStory = index;
-      const activeVideo = storySlides[currentStory].querySelector('video');
-      
-      if (activeVideo) {
-        activeVideo.play().catch(() => {
-          activeVideo.muted = true;
-          activeVideo.play();
+      const storyBarFills = progressBarsContainer.querySelectorAll('.story-bar-fill');
+      let currentStory = 0;
+      const totalStories = storySlides.length;
+
+      function activateStory(index) {
+        storySlides.forEach((slide, i) => {
+          const vid = slide.querySelector('video');
+          if (vid) {
+            vid.pause();
+            vid.currentTime = 0;
+          }
+          slide.classList.toggle('active', i === index);
+
+          if (i < index) {
+            storyBarFills[i].style.width = '100%';
+          } else if (i > index) {
+            storyBarFills[i].style.width = '0%';
+          }
         });
 
-        activeVideo.ontimeupdate = () => {
-          if (activeVideo.duration) {
-            const pct = (activeVideo.currentTime / activeVideo.duration) * 100;
-            storyBarFills[currentStory].style.width = `${pct}%`;
-          }
-        };
+        currentStory = index;
+        const activeVideo = storySlides[currentStory].querySelector('video');
+        
+        if (activeVideo) {
+          activeVideo.play().catch(() => {
+            activeVideo.muted = true;
+            activeVideo.play();
+          });
 
-        activeVideo.onended = () => {
-          nextStory();
-        };
+          activeVideo.ontimeupdate = () => {
+            if (activeVideo.duration) {
+              const pct = (activeVideo.currentTime / activeVideo.duration) * 100;
+              storyBarFills[currentStory].style.width = `${pct}%`;
+            }
+          };
+
+          activeVideo.onended = () => {
+            nextStory();
+          };
+        }
       }
+
+      function nextStory() {
+        let nextIndex = (currentStory + 1) % totalStories;
+        activateStory(nextIndex);
+      }
+
+      function prevStory() {
+        let prevIndex = (currentStory - 1 + totalStories) % totalStories;
+        activateStory(prevIndex);
+      }
+
+      if (storyNextBtn) storyNextBtn.addEventListener('click', nextStory);
+      if (storyPrevBtn) storyPrevBtn.addEventListener('click', prevStory);
+
+      // Pausa o vídeo se o usuário passar o mouse por cima (para ler ou ver detalhes)
+      if (storyFrame) {
+        storyFrame.addEventListener('mouseenter', () => {
+          const activeVideo = storySlides[currentStory].querySelector('video');
+          if (activeVideo) activeVideo.pause();
+        });
+        storyFrame.addEventListener('mouseleave', () => {
+          const activeVideo = storySlides[currentStory].querySelector('video');
+          if (activeVideo) activeVideo.play().catch(() => {});
+        });
+      }
+
+      activateStory(0);
     }
-
-    function nextStory() {
-      let nextIndex = (currentStory + 1) % totalStories;
-      activateStory(nextIndex);
-    }
-
-    function prevStory() {
-      let prevIndex = (currentStory - 1 + totalStories) % totalStories;
-      activateStory(prevIndex);
-    }
-
-    if (storyNextBtn) storyNextBtn.addEventListener('click', nextStory);
-    if (storyPrevBtn) storyPrevBtn.addEventListener('click', prevStory);
-
-    activateStory(0);
-  }
-
 
 });
