@@ -109,7 +109,9 @@
   color: #cbd5e1;
 }
 
-/* 3. CARDS DE VALORES SOBREPOSTOS */
+/* ========================================================
+   3. CARDS DE VALORES SOBREPOSTOS & ANIMAÇÃO DE SVGS
+   ======================================================== */
 .hero-cards-overlay {
   margin-top: -50px;
   position: relative;
@@ -126,40 +128,34 @@
 .hero-card {
   background: #ffffff;
   border-radius: 20px;
-  padding: 36px 30px;
+  padding: 38px 32px;
   box-shadow: 0 16px 35px -8px rgba(15, 23, 42, 0.08);
   border: 1.5px solid #f1f5f9;
   position: relative;
   overflow: hidden;
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.4s ease;
 }
 
 .hero-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 25px 45px -12px rgba(15, 23, 42, 0.15);
+  transform: translateY(-9px);
+  box-shadow: 0 26px 50px -12px rgba(15, 23, 42, 0.16);
   border-color: #cbd5e1;
 }
 
-.hero-card__watermark {
-  position: absolute;
-  right: -18px;
-  bottom: -22px;
-  width: 130px;
-  height: 130px;
-  opacity: 0.04;
-  color: #0f172a;
-  pointer-events: none;
-}
-
+/* Animação do Ícone Principal */
 .hero-card__icon {
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   border-radius: 14px;
   background: #fff7ed;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(249, 115, 22, 0.15);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .hero-card__icon svg {
@@ -168,6 +164,40 @@
   stroke: #f97316;
   fill: none;
   stroke-width: 2.2;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hero-card:hover .hero-card__icon {
+  background: #f97316;
+  border-color: #ea580c;
+  box-shadow: 0 10px 22px -4px rgba(249, 115, 22, 0.45);
+}
+
+.hero-card:hover .hero-card__icon svg {
+  stroke: #ffffff;
+  transform: scale(1.18) rotate(6deg);
+}
+
+/* Animação da Marca d'Água de Fundo */
+.hero-card__watermark {
+  position: absolute;
+  right: -15px;
+  bottom: -20px;
+  width: 140px;
+  height: 140px;
+  opacity: 0.04;
+  color: #0f172a;
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+              opacity 0.4s ease, 
+              color 0.4s ease;
+  transform-origin: center center;
+}
+
+.hero-card:hover .hero-card__watermark {
+  opacity: 0.14;
+  color: #f97316;
+  transform: scale(1.18) rotate(-8deg) translate(-4px, -4px);
 }
 
 .hero-card__title {
@@ -182,6 +212,56 @@
   color: #64748b;
   font-size: 0.95rem;
   line-height: 1.65;
+}
+
+/* 3.1 FORMATO DOS 3 TEXTOS DE EXPANSÃO / PARCERIAS */
+.about-pillars {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.about-pillar-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px 26px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.about-pillar-item:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.07);
+  transform: translateY(-3px);
+}
+
+.about-pillar-bullet {
+  width: 28px;
+  height: 3px;
+  background: #f97316;
+  border-radius: 2px;
+  margin-bottom: 14px;
+}
+
+.about-pillar-item p {
+  color: #475569;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.about-pillar-item strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .about-pillars {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* 4. SEÇÃO QUEM SOMOS E VÍDEO INSTITUCIONAL */
