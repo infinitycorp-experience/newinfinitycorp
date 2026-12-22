@@ -319,7 +319,7 @@
 }
 
 /* ========================================================
-   5. SEÇÃO: NOSSAS HISTÓRIAS (INTERATIVA / DARK STYLE PRINT)
+   5. SEÇÃO: NOSSAS HISTÓRIAS (INTERATIVA / DARK STYLE)
    ======================================================== */
 .section-stories {
   padding: 100px 0 110px;
@@ -370,7 +370,7 @@
   display: grid;
   grid-template-columns: 1fr 1.35fr;
   gap: 40px;
-  align-items: center;
+  align-items: flex-start;
   position: relative;
   z-index: 2;
 }
@@ -452,19 +452,29 @@
   color: #ffffff;
 }
 
-/* Painel de Vídeo da Direita */
+/* Painel de Vídeo e Conteúdo da Direita */
 .stories__display {
   position: relative;
+  width: 100%;
 }
 
+.story-display-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+/* Caixa do Vídeo Limpa (sem sobreposição) */
 .story-video-card {
   position: relative;
-  border-radius: 24px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
   overflow: hidden;
   border: 1.5px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6);
   background: #000;
-  aspect-ratio: 16 / 10;
 }
 
 .story-video-card video {
@@ -472,16 +482,45 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: opacity 0.25s ease;
 }
 
-/* Card Flutuante Inferior */
-.story-video-overlay {
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-  right: 20px;
+/* Pílulas de Seleção da Playlist */
+.story-playlist-nav {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.story-pill {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.story-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.story-pill.active {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: #10b981;
+  color: #10b981;
+  box-shadow: 0 4px 15px -2px rgba(16, 185, 129, 0.25);
+}
+
+/* Bloco Informativo Formatado Abaixo do Player */
+.story-info-box {
   background: rgba(11, 17, 32, 0.88);
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  border: 1px solid rgba(16, 185, 129, 0.25);
   backdrop-filter: blur(10px);
   padding: 22px 24px;
   border-radius: 16px;
@@ -491,119 +530,29 @@
 
 .story-video-title {
   font-family: 'Montserrat', sans-serif;
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 800;
   color: #ffffff;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   margin-bottom: 8px;
 }
 
 .indicator-dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: #10b981;
   box-shadow: 0 0 10px #10b981;
   display: inline-block;
+  flex-shrink: 0;
 }
 
 .story-video-desc {
   color: #cbd5e1;
-  font-size: 0.92rem;
-  line-height: 1.6;
-}
-
-/* Container que agrupa vídeo + controles + texto */
-.story-display-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-}
-
-/* Caixa do vídeo limpa sem overlay por cima */
-.story-video-box {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #000;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.story-video-box video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 0.25s ease;
-}
-
-/* Pílulas de seleção de vídeo (quando tem mais de 1) */
-.story-playlist-nav {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.story-pill {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #c7d2e0;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.story-pill:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-}
-
-.story-pill.active {
-  background: rgba(0, 208, 132, 0.15); /* Tom verde da sua identidade */
-  border-color: #00d084;
-  color: #00d084;
-  font-weight: 600;
-}
-
-/* Bloco de Informações logo abaixo */
-.story-info-box {
-  background: rgba(13, 22, 35, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
-  padding: 18px 20px;
-  backdrop-filter: blur(8px);
-}
-
-.story-info__title {
-  color: #ffffff;
-  font-size: 1.15rem;
-  font-weight: 600;
-  margin-bottom: 6px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.story-info__title::before {
-  content: '';
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #00d084;
-}
-
-.story-info__desc {
-  color: #94a3b8;
-  font-size: 0.92rem;
-  line-height: 1.5;
+  font-size: 0.95rem;
+  line-height: 1.65;
   margin: 0;
 }
 
