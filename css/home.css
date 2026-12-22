@@ -140,16 +140,16 @@
   border: 3px solid rgba(59, 130, 246, 0.65);
   box-shadow: 0 0 35px rgba(59, 130, 246, 0.45), inset 0 0 18px rgba(59, 130, 246, 0.35);
   display: flex; align-items: center; justify-content: center; 
-  padding: 4px; /* Diminuído de 10px para 4px para liberar borda interna */
+  padding: 4px;
 }
 
 .hub-center img {
   width: 92%; 
   height: auto; 
-  max-height: 118px; /* Aumentado de 88px para 118px */
+  max-height: 118px;
   object-fit: contain;
   filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.7));
-  transform: scale(1.12); /* Amplia o logo para preencher o centro perfeitamente */
+  transform: scale(1.12);
 }
 
 .hub-center::before {
@@ -325,7 +325,6 @@
   position: absolute;
   inset: 0;
   background:
-    /* Centro bem translúcido (0.50 ~ 0.52) para a foto tech brilhar */
     linear-gradient(
       180deg, 
       rgba(8, 14, 28, 0.82) 0%, 
@@ -334,7 +333,7 @@
     ),
     url('../img/hero/fundo-hero.webp') center center / cover no-repeat;
   pointer-events: none;
-  opacity: 1; /* Mantemos em 1 para a foto não perder nitidez */
+  opacity: 1;
 }
 
 .stats__grid {
@@ -392,17 +391,16 @@
   position: relative; 
   width: 100%; 
   overflow: hidden; 
-  padding: 32px 0; /* Aumentamos de 22px para 32px */
+  padding: 32px 0;
 }
 
-/* Máscaras de degradê mais largas: escondem o excesso nas pontas e focam a visão no centro */
 .brands-carousel::before, 
 .brands-carousel::after {
   content: ''; 
   position: absolute; 
   top: 0; 
   bottom: 0; 
-  width: 28%; /* Ocupa as laterais para deixar em foco o centro e apenas ~1 logo adjacente */
+  width: 28%;
   max-width: 360px;
   z-index: 2; 
   pointer-events: none;
@@ -421,8 +419,8 @@
 .brands-track { 
   display: flex; 
   align-items: center; 
-  gap: 60px; /* Mais respiro entre as marcas */
-  animation: scroll-brands 35s linear infinite; /* Ritmo suave e elegante */
+  gap: 60px; 
+  animation: scroll-brands 35s linear infinite; 
   width: max-content; 
 }
 
@@ -435,7 +433,6 @@
   100% { transform: translateX(-50%); } 
 }
 
-/* Logos normais (em repouso): Menores, discretos e em cinza claro */
 .brand-item {
   flex-shrink: 0; 
   width: 120px; 
@@ -445,18 +442,17 @@
   justify-content: center;
   padding: 0 8px;
   filter: grayscale(100%);
-  opacity: 0.28; /* Bem sutil nas laterais */
-  transform: scale(0.85); /* Reduzido em repouso */
+  opacity: 0.28; 
+  transform: scale(0.85); 
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* O DESTAQUE NO CENTRO (SPOTLIGHT MAIOR) */
 .brand-item.active, 
 .brand-item:hover { 
   filter: grayscale(0%) opacity(1); 
-  transform: scale(1.95); /* Subiu de 1.32 para 1.55 > 1.80 >1.95 (destaque imponente) */
+  transform: scale(1.95); 
   opacity: 1;
-  z-index: 5; /* Fica sempre na camada superior */
+  z-index: 5; 
 }
 
 .brand-item img { 
@@ -470,10 +466,9 @@
 
 .brand-item.active img,
 .brand-item:hover img {
-  filter: drop-shadow(0 10px 20px rgba(15, 23, 42, 0.16)); /* Sombra mais envolvente */
+  filter: drop-shadow(0 10px 20px rgba(15, 23, 42, 0.16)); 
 }
 
-/* Calibragem óptica fina de logos específicos */
 .brand-item img[src*="isd"] {
   max-height: 28px;
 }
@@ -684,7 +679,6 @@
   position: relative;
   color: #ffffff;
   background:
-    /* Degradê idêntico ao da barra de stats: suave no meio para a foto aparecer */
     linear-gradient(
       180deg, 
       rgba(8, 14, 28, 0.88) 0%, 
@@ -794,7 +788,6 @@
   transition: opacity 0.4s ease, transform 0.6s ease;
 }
 
-/* LEGENDA FLUTUANTE - SEM BOLINHA FANTASMA */
 .advantages__overlay-tag {
   position: absolute;
   bottom: 14px;
@@ -811,12 +804,10 @@
   gap: 4px;
 }
 
-/* Remove qualquer pseudo-elemento antigo duplicado */
 .advantages__overlay-tag::before {
   display: none !important;
 }
 
-/* Título com a ÚNICA bolinha verde */
 .adv-overlay__header {
   display: flex;
   align-items: center;
@@ -1079,9 +1070,10 @@
   .methodology-pills { gap: 8px; }
   .meth-pill { width: 100%; text-align: center; }
 }
-/* ==========================================
-   CONHEÇA A INFINITYCORP (STORIES / VÍDEOS RETRATO)
-   ========================================== */
+
+/* ========================================================
+   CONHEÇA A INFINITYCORP (STORIES WIDESCREEN 16:9)
+   ======================================================== */
 .about-story {
   position: relative;
   padding: 80px 0;
@@ -1095,7 +1087,7 @@
 
 .about-story__grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.9fr;
+  grid-template-columns: 1fr 1.05fr;
   gap: 50px;
   align-items: center;
 }
@@ -1106,7 +1098,6 @@
   gap: 18px;
 }
 
-/* 1. CORREÇÃO DA PÍLULA: NÃO ESTICA MAIS */
 .about-story__content .pill-badge {
   align-self: flex-start;
   width: fit-content;
@@ -1114,7 +1105,7 @@
 
 .about-story__content h2 {
   font-family: 'Montserrat', sans-serif;
-  font-size: 2.1rem;
+  font-size: 2.2rem;
   font-weight: 800;
   line-height: 1.25;
   color: #ffffff;
@@ -1131,30 +1122,31 @@
   margin-top: 10px;
 }
 
-/* 2. MOLDURA DO VÍDEO VERTICAL (9:16) */
+/* Moldura Widescreen (16:9) */
 .story-carousel-wrapper {
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 100%;
 }
 
 .story-phone-frame {
   position: relative;
   width: 100%;
-  max-width: 310px;
-  aspect-ratio: 9 / 16;
-  border-radius: 22px;
+  max-width: 540px;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
   overflow: hidden;
   background: #020617;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85), 0 0 0 1.5px rgba(255, 255, 255, 0.15);
 }
 
-/* 3. BARRAS DE PROGRESSO (STORIES) */
+/* Barras de progresso no topo */
 .story-progress-bars {
   position: absolute;
-  top: 14px;
-  left: 12px;
-  right: 12px;
+  top: 12px;
+  left: 14px;
+  right: 14px;
   display: flex;
   gap: 6px;
   z-index: 10;
@@ -1167,6 +1159,7 @@
   border-radius: 4px;
   overflow: hidden;
   backdrop-filter: blur(2px);
+  cursor: pointer;
 }
 
 .story-bar-fill {
@@ -1177,7 +1170,7 @@
   transition: width 0.1s linear;
 }
 
-/* 4. CONTAINER DE SLIDES */
+/* Container de Slides */
 .story-slides {
   position: relative;
   width: 100%;
@@ -1189,7 +1182,7 @@
   inset: 0;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.4s ease-in-out;
+  transition: opacity 0.35s ease-in-out;
 }
 
 .story-slide.active {
@@ -1204,29 +1197,31 @@
   display: block;
 }
 
+/* Selo do Trecho */
 .story-slide-info {
   position: absolute;
-  top: 28px;
+  top: 24px;
   left: 14px;
   z-index: 5;
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(4px);
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(6px);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
   color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* 5. SETAS SEMITRANPARENTES */
+/* Setas de navegação */
 .story-nav-btn {
   position: absolute;
-  top: 50%;
+  top: 55%;
   transform: translateY(-50%);
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(15, 23, 42, 0.5);
   backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.2);
   display: flex;
@@ -1238,7 +1233,7 @@
 }
 
 .story-nav-btn:hover {
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(15, 23, 42, 0.9);
   border-color: rgba(255, 255, 255, 0.4);
   transform: translateY(-50%) scale(1.08);
 }
@@ -1253,20 +1248,18 @@
   stroke-linejoin: round;
 }
 
-.story-nav-btn.prev { left: 10px; }
-.story-nav-btn.next { right: 10px; }
+.story-nav-btn.prev { left: 12px; }
+.story-nav-btn.next { right: 12px; }
 
-/* 6. LINK DE CONVITE NO RODAPÉ DO VÍDEO */
+/* Link de convite no rodapé */
 .story-footer-link {
   position: absolute;
-  bottom: 14px;
-  left: 14px;
+  bottom: 12px;
   right: 14px;
   z-index: 10;
-  text-align: center;
-  padding: 8px 12px;
+  padding: 6px 14px;
   border-radius: 8px;
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(15, 23, 42, 0.75);
   backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #ffffff;
@@ -1277,17 +1270,18 @@
 }
 
 .story-footer-link:hover {
-  background: rgba(2, 132, 199, 0.85);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: #f97316;
+  border-color: #ea580c;
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4);
 }
 
 @media (max-width: 992px) {
   .about-story__grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 36px;
   }
   .story-phone-frame {
-    max-width: 280px;
+    max-width: 100%;
   }
   .about-story__content h2 {
     font-size: 1.8rem;
