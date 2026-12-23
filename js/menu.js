@@ -1,16 +1,73 @@
-// ===== CONTROLE DO MENU E MEGA MENU =====
+// ===== CONTROLE DO MENU, MEGA MENU E MOBILE (iOS & ANDROID) =====
 document.addEventListener('DOMContentLoaded', () => {
-  // Mobile Toggle
+
+  /* ========================================================
+     1. CONTROLE DO MENU MOBILE (GAVETA + ANIMAÇÃO "X")
+     ======================================================== */
   const menuToggle = document.getElementById('menuToggle');
   const nav = document.getElementById('nav');
+  const dropdownItem = document.querySelector('.nav__item--dropdown');
+  const dropdownLink = dropdownItem ? dropdownItem.querySelector('.nav__link') : null;
 
   if (menuToggle && nav) {
-    menuToggle.addEventListener('click', () => {
-      nav.classList.toggle('active');
+    // Abrir / Fechar menu mobile ao tocar no ícone de 3 linhas
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = nav.classList.toggle('is-open');
+      nav.classList.toggle('active', isOpen);
+      menuToggle.classList.toggle('is-active', isOpen);
+      menuToggle.classList.toggle('active', isOpen);
+
+      // Evita rolagem indesejada de fundo no celular com menu aberto
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    // Acordeão de "Serviços" no Mobile (Telas até 900px)
+    if (dropdownLink && dropdownItem) {
+      dropdownLink.addEventListener('click', (e) => {
+        if (window.innerWidth <= 900) {
+          e.preventDefault(); // Não pula a página
+          dropdownItem.classList.toggle('is-open');
+          dropdownItem.classList.toggle('active');
+        }
+      });
+    }
+
+    // Fechar menu ao tocar em qualquer link interno
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        // Se for o link pai de Serviços no mobile, não fecha o menu principal
+        if (window.innerWidth <= 900 && link === dropdownLink) return;
+
+        nav.classList.remove('is-open', 'active');
+        menuToggle.classList.remove('is-active', 'active');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Fechar ao tocar fora da gaveta do menu
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('is-open') && !nav.contains(e.target) && !menuToggle.contains(e.target)) {
+        nav.classList.remove('is-open', 'active');
+        menuToggle.classList.remove('is-active', 'active');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Restaura o estado caso a janela seja redimensionada para desktop
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900 && nav.classList.contains('is-open')) {
+        nav.classList.remove('is-open', 'active');
+        menuToggle.classList.remove('is-active', 'active');
+        document.body.style.overflow = '';
+        if (dropdownItem) dropdownItem.classList.remove('is-open', 'active');
+      }
     });
   }
 
-  // Mega Menu Interativo
+  /* ========================================================
+     2. MEGA MENU INTERATIVO (EXCLUSIVO DESKTOP)
+     ======================================================== */
   const megaItems = document.querySelectorAll('.mega-menu__item');
   const megaBg = document.getElementById('megaFeaturedBg');
   const megaBadge = document.getElementById('megaFeaturedBadge');
@@ -60,7 +117,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Pré-carregamento das imagens em cache para hover instantâneo
+  /* ========================================================
+     3. PRÉ-CARREGAMENTO EM CACHE DAS IMAGENS DO MENU
+     ======================================================== */
   const menuImages = [
     'img/menu/menu-impressao.webp',
     'img/menu/menu-notebooks.webp',
@@ -71,4 +130,5 @@ document.addEventListener('DOMContentLoaded', () => {
     const img = new Image();
     img.src = src;
   });
+
 });
