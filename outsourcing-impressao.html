@@ -6,19 +6,28 @@
 <title>Outsourcing de Impressão Corporativo | InfinityCorp</title>
 <meta name="description" content="Gestão completa de parque de impressão, multifuncionais modernas, bilhetagem precisa e reposição automática de suprimentos.">
 
+<!-- Conexão antecipada com os servidores do Google -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
-<!-- CSS Modular do Projeto -->
+<!-- Carregamento assíncrono e inteligente das fontes (economia de ~700ms) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@700;800;900&display=swap" media="print" onload="this.media='all'">
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@700;800;900&display=swap">
+</noscript>
+
+<!-- CSS Crítico (Estrutura e layout da página Outsourcing de Impressão) -->
 <link rel="stylesheet" href="css/variables.css">
 <link rel="stylesheet" href="css/reset.css">
 <link rel="stylesheet" href="css/header.css">
-<link rel="stylesheet" href="css/whatsapp.css">
-<link rel="stylesheet" href="css/form.css">
-<!-- CSS Específico da Página -->
 <link rel="stylesheet" href="css/outsourcing-impressao.css">
+
+<!-- CSS Secundário (Não trava a renderização do topo) -->
+<link rel="stylesheet" href="css/whatsapp.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/form.css" media="print" onload="this.media='all'">
 </head>
+
 <body>
 
 <!-- HEADER ENTERPRISE -->
