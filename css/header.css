@@ -6,18 +6,20 @@
   width: 100%;
   background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(12px);
-  z-index: var(--z-sticky);
-  border-bottom: 1px solid var(--border);
-  transition: all var(--transition-base);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: var(--z-sticky, 1000);
+  border-bottom: 1px solid var(--border, #e2e8f0);
+  transition: all var(--transition-base, 0.3s ease);
 }
 
 .header__container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 24px;   /* Reduzimos de 10px para 8px */
+  padding: 8px 24px;
   max-width: 1280px;
   margin: 0 auto;
+  position: relative;
 }
 
 .header__logo {
@@ -26,11 +28,11 @@
 }
 
 .header__logo img {
-  height: 48px;                 /* Mantém a "caixa física" pequena para não estufar a barra */
+  height: 48px;
   width: auto;
   display: block;
-  transform: scale(1.7);        /* Aumenta o logo visualmente em 30%! */
-  transform-origin: left center; /* Faz ele crescer para o centro/direita sem sair da margem */
+  transform: scale(1.7);
+  transform-origin: left center;
 }
 
 .nav__list {
@@ -45,25 +47,26 @@
   align-items: center;
   gap: 6px;
   padding: 10px 18px;
-  color: var(--text-dark);
+  color: var(--text-dark, #0f172a);
   font-weight: 600;
   font-size: 0.95rem;
-  border-radius: var(--radius-md);
-  transition: all var(--transition-fast);
+  border-radius: var(--radius-md, 8px);
+  transition: all var(--transition-fast, 0.2s ease);
+  text-decoration: none;
 }
 
 .nav__link:hover,
 .nav__link.active {
-  color: var(--primary);
+  color: var(--primary, #0284c7);
   background: rgba(30, 64, 175, 0.06);
 }
 
 .nav__chevron {
   font-size: 0.75rem;
-  transition: transform var(--transition-base);
+  transition: transform var(--transition-base, 0.3s ease);
 }
 
-/* ===== MEGA MENU ===== */
+/* ===== MEGA MENU DESKTOP ===== */
 .nav__item--dropdown {
   position: relative;
 }
@@ -87,7 +90,7 @@
   visibility: hidden;
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
-  z-index: var(--z-dropdown);
+  z-index: var(--z-dropdown, 1100);
 }
 
 .mega-menu::before {
@@ -121,7 +124,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  color: var(--primary);
+  color: var(--primary, #0284c7);
   background: rgba(30, 64, 175, 0.08);
   padding: 4px 10px;
   border-radius: 20px;
@@ -129,7 +132,7 @@
 
 .mega-menu__subtitle {
   font-size: 0.88rem;
-  color: var(--text-gray);
+  color: var(--text-gray, #64748b);
   font-weight: 500;
 }
 
@@ -153,7 +156,7 @@
   padding: 14px;
   border-radius: 12px;
   text-decoration: none;
-  transition: all var(--transition-fast);
+  transition: all var(--transition-fast, 0.2s ease);
   border: 1px solid transparent;
 }
 
@@ -172,12 +175,12 @@
   justify-content: center;
   flex-shrink: 0;
   background: var(--svc-bg, #eff6ff);
-  color: var(--svc-color, var(--primary));
-  transition: all var(--transition-fast);
+  color: var(--svc-color, var(--primary, #0284c7));
+  transition: all var(--transition-fast, 0.2s ease);
 }
 
 .mega-menu__item:hover .mega-menu__item-icon {
-  background: var(--svc-color, var(--primary));
+  background: var(--svc-color, var(--primary, #0284c7));
   color: #ffffff;
   transform: scale(1.05);
 }
@@ -195,22 +198,22 @@
 .mega-menu__item-title {
   font-size: 0.92rem;
   font-weight: 700;
-  color: var(--text-dark);
+  color: var(--text-dark, #0f172a);
   margin-bottom: 3px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.mega-menu__item:hover .mega-menu__item-title { color: var(--svc-color, var(--primary)); }
-.mega-menu__item-desc { font-size: 0.78rem; color: var(--text-gray); line-height: 1.4; }
+.mega-menu__item:hover .mega-menu__item-title { color: var(--svc-color, var(--primary, #0284c7)); }
+.mega-menu__item-desc { font-size: 0.78rem; color: var(--text-gray, #64748b); line-height: 1.4; }
 
 .mega-menu__item-arrow {
   opacity: 0;
   transform: translateX(-6px);
-  transition: all var(--transition-fast);
+  transition: all var(--transition-fast, 0.2s ease);
   font-size: 0.85rem;
-  color: var(--svc-color, var(--primary));
+  color: var(--svc-color, var(--primary, #0284c7));
 }
 
 .mega-menu__item:hover .mega-menu__item-arrow {
@@ -290,16 +293,18 @@
   border-radius: 50px;
   background: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.4);
   color: #ffffff;
   font-size: 0.80rem;
   font-weight: 700;
-  transition: all var(--transition-fast);
+  text-decoration: none;
+  transition: all var(--transition-fast, 0.2s ease);
 }
 
 .mega-menu__featured-btn:hover {
   background: #ffffff;
-  color: var(--text-dark);
+  color: var(--text-dark, #0f172a);
   border-color: #ffffff;
   transform: translateX(3px);
 }
@@ -311,57 +316,195 @@
   gap: 16px;
 }
 
-.header__phone {
-  color: var(--text-dark);
-  font-weight: 700;
-  font-size: 0.95rem;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.header__btn {
-  padding: 12px 28px;
-  background: #ef4444;
-  color: #fff;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  transition: all var(--transition-base);
-}
-
-.header__btn:hover {
-  background: #dc2626;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
-}
-
-/* Mobile Toggle */
-.menu-toggle {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  cursor: pointer;
-  padding: 8px;
-}
-
-.menu-toggle span {
-  width: 26px;
-  height: 3px;
-  background: var(--text-dark);
-  border-radius: 2px;
-}
-
 @media (max-width: 1100px) {
   .mega-menu { width: 720px; }
 }
 
-@media (max-width: 900px) {
-  .nav { display: none; }
-  .menu-toggle { display: flex; }
-}
 /* ========================================================
-   MICRO TOP-BAR CORPORATIVA (css/header.css)
+   RESPONSIVIDADE OFICIAL DO HEADER & MENU MOBILE (iOS / ANDROID)
+   ======================================================== */
+
+/* Ícone Hambúrguer com animação fluida para 'X' */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  z-index: 1002;
+  transition: all 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-toggle span {
+  width: 22px;
+  height: 2.5px;
+  background: #0f172a;
+  border-radius: 2px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center;
+}
+
+/* Transforma o ícone em "X" quando ativo */
+.menu-toggle.is-active span:nth-child(1),
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+.menu-toggle.is-active span:nth-child(2),
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.menu-toggle.is-active span:nth-child(3),
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+@media (max-width: 900px) {
+  .menu-toggle { 
+    display: flex; 
+  }
+
+  /* Gaveta do Menu Mobile colada perfeitamente abaixo do header */
+  .nav {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 0;
+    background: #ffffff;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: 0 25px 40px rgba(15, 23, 42, 0.18);
+    border-bottom: 2px solid #e2e8f0;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1000;
+  }
+
+  /* Estado ABERTO do Menu */
+  .nav.is-open,
+  .nav.active {
+    max-height: calc(100vh - 75px);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    padding: 16px 20px 30px;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .nav__link {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 13px 14px;
+    font-size: 1.02rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
+  }
+
+  .nav__link:hover,
+  .nav__link:active {
+    background: #f1f5f9;
+  }
+
+  /* ADAPTAÇÃO DO MEGA-MENU PARA ACORDEÃO NO MOBILE */
+  .mega-menu {
+    position: static;
+    transform: none !important;
+    width: 100% !important;
+    box-shadow: none;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 6px;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* Quando o usuário toca em "Serviços", expande os itens */
+  .nav__item--dropdown.is-open .mega-menu,
+  .nav__item--dropdown.active .mega-menu {
+    display: block;
+  }
+
+  .nav__item--dropdown.is-open .nav__chevron,
+  .nav__item--dropdown.active .nav__chevron {
+    transform: rotate(180deg);
+  }
+
+  .mega-menu__header {
+    display: none;
+  }
+
+  .mega-menu__body {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .mega-menu__services {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .mega-menu__item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 10px 12px;
+  }
+
+  .mega-menu__featured {
+    display: none;
+  }
+}
+
+/* Telas menores que 600px */
+@media (max-width: 600px) {
+  .header__container {
+    padding: 8px 16px;
+  }
+
+  .header__logo img {
+    height: 38px;
+    transform: scale(1.3);
+  }
+
+  .header__portal-btn span {
+    display: none;
+  }
+
+  .header__portal-btn {
+    padding: 9px 12px;
+    border-radius: 50%;
+  }
+
+  .portal-pill-tooltip {
+    display: none;
+  }
+}
+
+/* ========================================================
+   MICRO TOP-BAR CORPORATIVA
    ======================================================== */
 .topbar {
   background-color: #0b1329;
@@ -493,7 +636,6 @@
   transform: scale(1.15);
 }
 
-/* No mobile esconde a agenda da topbar para não quebrar */
 @media (max-width: 768px) {
   .topbar__schedule,
   .topbar__divider,
@@ -514,7 +656,7 @@
 }
 
 .topbar__email svg {
-  color: #f97316; /* Ícone Laranja */
+  color: #f97316;
 }
 
 .topbar__email:hover {
@@ -542,6 +684,7 @@
   transform: translateY(-2px) scale(1.1);
   box-shadow: 0 4px 12px rgba(220, 39, 67, 0.4);
 }
+
 .topbar__social-link.social--facebook {
   background: #1877f2;
   color: #ffffff;
@@ -582,7 +725,6 @@
   z-index: 1000;
 }
 
-/* Pequena seta apontando para cima */
 .portal-pill-tooltip::before {
   content: '';
   position: absolute;
@@ -595,7 +737,6 @@
   border-bottom: 5px solid #0f172a;
 }
 
-/* Aparece suavemente no Hover */
 .portal-wrapper:hover .portal-pill-tooltip {
   opacity: 1;
   visibility: visible;
