@@ -327,9 +327,9 @@
   background:
     linear-gradient(
       180deg, 
-      rgba(8, 14, 28, 0.82) 0%, 
-      rgba(15, 29, 61, 0.50) 50%, 
-      rgba(8, 14, 28, 0.82) 100%
+      rgba(11, 17, 32, 0.93) 0%, 
+      rgba(15, 23, 42, 0.82) 50%, 
+      rgba(11, 17, 32, 0.93) 100%
     ),
     url('../img/hero/fundo-hero.webp') center center / cover no-repeat;
   pointer-events: none;
@@ -681,9 +681,9 @@
   background:
     linear-gradient(
       180deg, 
-      rgba(8, 14, 28, 0.88) 0%, 
-      rgba(15, 29, 61, 0.55) 50%, 
-      rgba(8, 14, 28, 0.88) 100%
+      rgba(11, 17, 32, 0.93) 0%, 
+      rgba(15, 23, 42, 0.82) 50%, 
+      rgba(11, 17, 32, 0.93) 100%
     ),
     url('../img/hero/fundo-hero.webp') center center / cover no-repeat;
 }
