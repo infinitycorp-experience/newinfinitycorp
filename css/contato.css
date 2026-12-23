@@ -468,4 +468,25 @@
   .page-hero__title {
     font-size: 2.3rem;
   }
+
+  /* LINK DA POLÍTICA DE PRIVACIDADE NO FORMULÁRIO */
+.form-privacy-note {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin: 12px 0 16px;
+  line-height: 1.4;
+}
+
+.form-privacy-note a {
+  color: #0284c7;           /* Azul institucional */
+  font-weight: 600;
+  text-decoration: none;    /* Sem sublinhado */
+  transition: color 0.2s ease;
+}
+
+.form-privacy-note a:hover {
+  color: #f97316;           /* Fica laranja sutil ao passar o mouse */
+}
+
+  
 }
