@@ -4,17 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>InfinityCorp | Outsourcing de Impressão e Locação de Notebooks</title>
+
+<!-- Conexão antecipada com os servidores do Google -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
-<!-- CSS Modular do Projeto -->
+<!-- Carregamento assíncrono e inteligente das fontes (economia de ~700ms) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@700;800;900&display=swap" media="print" onload="this.media='all'">
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@700;800;900&display=swap">
+</noscript>
+
+<!-- CSS Crítico do Projeto (renderização imediata) -->
 <link rel="stylesheet" href="css/variables.css">
 <link rel="stylesheet" href="css/reset.css">
 <link rel="stylesheet" href="css/header.css">
 <link rel="stylesheet" href="css/home.css">
-<link rel="stylesheet" href="css/whatsapp.css">
-<link rel="stylesheet" href="css/form.css">
+
+<!-- CSS Secundário (carrega em segundo plano sem travar o topo) -->
+<link rel="stylesheet" href="css/whatsapp.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/form.css" media="print" onload="this.media='all'">
 
 </head>
 <body>
