@@ -468,23 +468,24 @@
   .page-hero__title {
     font-size: 2.3rem;
   }
+} /* <--- ESSA CHAVE FECHA O MOBILE */
 
-  /* LINK DA POLÍTICA DE PRIVACIDADE NO FORMULÁRIO */
+/* LINK DA POLÍTICA DE PRIVACIDADE (APLICA EM QUALQUER TELA) */
 .form-privacy-note {
   font-size: 0.82rem;
   color: #64748b;
-  margin: 12px 0 16px;
+  margin: 10px 0 14px;
   line-height: 1.4;
+  text-align: left;
 }
 
 .form-privacy-note a {
-  color: #0284c7;           /* Azul institucional */
-  font-weight: 600;
-  text-decoration: none;    /* Sem sublinhado */
+  color: #0284c7 !important;           /* Azul institucional em destaque */
+  font-weight: 700 !important;
+  text-decoration: none !important;    /* Sem sublinhado */
   transition: color 0.2s ease;
 }
 
 .form-privacy-note a:hover {
-  color: #f97316;           /* Fica laranja sutil ao passar o mouse */
+  color: #f97316 !important;           /* Laranja no hover */
 }
-
