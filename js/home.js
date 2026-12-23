@@ -182,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <circle cx="150" cy="100" r="10" fill="#dc2626"/>
         </svg>`
       },
-      2: {
+            2: {
         badge: "EQUIPE & UX EXPERIÊNCIA",
         title: "Capacitação & Treinamento de Usuários",
         desc: "Profissionais técnicos capacitados para a implantação de sistemas e hardwares, oferecendo treinamento completo a todos os usuários sobre as funcionalidades dos equipamentos instalados.",
@@ -192,11 +192,26 @@ document.addEventListener('DOMContentLoaded', () => {
           "Menos dúvidas diárias e aumento comprovado de produtividade"
         ],
         svg: `<svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="150,40 260,105 150,170 40,105" stroke="#dc2626" stroke-width="2" fill="rgba(220,38,38,0.05)" class="iso-draw-line"/>
-          <polygon points="100,120 180,75 220,95 140,140" stroke="#dc2626" stroke-width="2" fill="#0f172a" class="iso-draw-line"/>
-          <polygon points="140,140 220,95 220,105 140,150" stroke="#dc2626" stroke-width="2" fill="#dc2626" class="iso-draw-line"/>
-          <circle cx="150" cy="180" r="25" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 5" class="iso-draw-line"/>
-          <path d="M140 180 L148 188 L162 172" stroke="#22c55e" stroke-width="3" stroke-linecap="round" class="iso-draw-line"/>
+          <!-- Base isométrica da estação de treinamento -->
+          <polygon points="150,55 260,118 150,182 40,118" stroke="#dc2626" stroke-width="2" fill="rgba(220,38,38,0.04)" class="iso-draw-line"/>
+          
+          <!-- Lousa / Painel de Treinamento Isométrico -->
+          <polygon points="85,60 175,110 175,175 85,125" stroke="#dc2626" stroke-width="2.5" fill="rgba(15,23,42,0.06)" class="iso-draw-line"/>
+          <line x1="100" y1="85" x2="160" y2="120" stroke="#dc2626" stroke-width="2" stroke-linecap="round" class="iso-draw-line"/>
+          <line x1="100" y1="102" x2="145" y2="128" stroke="#dc2626" stroke-width="2" stroke-linecap="round" class="iso-draw-line"/>
+          <polyline points="100,122 118,110 135,125 160,105" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="iso-draw-line"/>
+          
+          <!-- Usuário / Instrutor (Avatar Isométrico) -->
+          <circle cx="215" cy="115" r="14" stroke="#dc2626" stroke-width="2.5" fill="#ffffff" class="iso-draw-line"/>
+          <path d="M195 155 C195 135, 235 135, 235 155" stroke="#dc2626" stroke-width="2.5" fill="rgba(220,38,38,0.15)" class="iso-draw-line"/>
+          
+          <!-- Usuário em Treinamento -->
+          <circle cx="150" cy="195" r="12" stroke="#dc2626" stroke-width="2" fill="#ffffff" class="iso-draw-line"/>
+          <path d="M132 230 C132 212, 168 212, 168 230" stroke="#dc2626" stroke-width="2" fill="rgba(15,23,42,0.08)" class="iso-draw-line"/>
+          
+          <!-- Selo de Capacitação / Sucesso -->
+          <circle cx="230" cy="200" r="18" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" class="iso-draw-line"/>
+          <polyline points="222 200 228 206 238 194" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="iso-draw-line"/>
         </svg>`
       },
       3: {
@@ -209,11 +224,27 @@ document.addEventListener('DOMContentLoaded', () => {
           "Zero intervenções constantes da equipe interna de TI"
         ],
         svg: `<svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="150,30 270,100 150,170 30,100" stroke="#dc2626" stroke-width="2" fill="rgba(220,38,38,0.03)" class="iso-draw-line" />
-          <polygon points="80,120 110,105 110,170 80,185" stroke="#dc2626" stroke-width="2" fill="rgba(220,38,38,0.2)" class="iso-draw-line"/>
-          <polygon points="135,90 165,75 165,170 135,185" stroke="#dc2626" stroke-width="2.5" fill="rgba(220,38,38,0.4)" class="iso-draw-line"/>
-          <polygon points="190,60 220,45 220,170 190,185" stroke="#dc2626" stroke-width="3" fill="#dc2626" class="iso-draw-line"/>
-          <line x1="95" y1="112" x2="205" y2="52" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 4" class="iso-draw-line"/>
+          <!-- Plataforma do Equipamento -->
+          <polygon points="150,45 265,110 150,175 35,110" stroke="#dc2626" stroke-width="2" fill="rgba(220,38,38,0.03)" class="iso-draw-line"/>
+          
+          <!-- Cartucho de Toner / Módulo de Insumo Isométrico -->
+          <!-- Face Superior -->
+          <polygon points="110,85 185,128 150,148 75,105" stroke="#dc2626" stroke-width="2.5" fill="rgba(220,38,38,0.2)" class="iso-draw-line"/>
+          <!-- Face Lateral Esquerda -->
+          <polygon points="75,105 150,148 150,215 75,172" stroke="#dc2626" stroke-width="2.5" fill="rgba(15,23,42,0.12)" class="iso-draw-line"/>
+          <!-- Face Lateral Direita -->
+          <polygon points="185,128 150,148 150,215 185,195" stroke="#dc2626" stroke-width="2.5" fill="#dc2626" class="iso-draw-line"/>
+          
+          <!-- Indicador de Nível de Insumo (Barras C, M, Y, K) -->
+          <rect x="92" y="132" width="6" height="28" rx="2" fill="#38bdf8" />
+          <rect x="103" y="138" width="6" height="22" rx="2" fill="#ec4899" />
+          <rect x="114" y="144" width="6" height="16" rx="2" fill="#eab308" />
+          <rect x="125" y="150" width="6" height="10" rx="2" fill="#0f172a" />
+          
+          <!-- Ondas de Telemetria / Monitoramento Inteligente -->
+          <path d="M198 88 A 20 20 0 0 1 228 105" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" class="iso-draw-line"/>
+          <path d="M208 76 A 35 35 0 0 1 248 100" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" class="iso-draw-line"/>
+          <circle cx="185" cy="100" r="5" fill="#22c55e"/>
         </svg>`
       },
       4: {
@@ -226,15 +257,25 @@ document.addEventListener('DOMContentLoaded', () => {
           "Cobertura operacional ampla para filiais e matriz"
         ],
         svg: `<svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <line x1="30" y1="210" x2="150" y2="280" stroke="rgba(220,38,38,0.2)" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <line x1="150" y1="280" x2="270" y2="210" stroke="rgba(220,38,38,0.2)" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <polygon points="50,110 170,40 170,140 50,210" stroke="#dc2626" stroke-width="2.5" fill="rgba(220,38,38,0.08)" class="iso-draw-line"/>
-          <polygon points="170,40 230,75 230,175 170,140" stroke="#dc2626" stroke-width="2" fill="rgba(15,23,42,0.1)" class="iso-draw-line"/>
-          <polygon points="170,140 210,165 210,210 170,185" stroke="#dc2626" stroke-width="2" fill="rgba(220,38,38,0.15)" class="iso-draw-line"/>
-          <polygon points="210,165 240,148 240,192 210,210" stroke="#dc2626" stroke-width="2" fill="rgba(220,38,38,0.25)" class="iso-draw-line"/>
-          <ellipse cx="85" cy="225" rx="14" ry="9" stroke="#dc2626" stroke-width="2" fill="#0f172a" class="iso-draw-line"/>
-          <ellipse cx="145" cy="190" rx="14" ry="9" stroke="#dc2626" stroke-width="2" fill="#0f172a" class="iso-draw-line"/>
-          <ellipse cx="215" cy="215" rx="14" ry="9" stroke="#dc2626" stroke-width="2" fill="#0f172a" class="iso-draw-line"/>
+          <!-- Malha de rota no solo -->
+          <ellipse cx="150" cy="225" rx="100" ry="40" stroke="rgba(220,38,38,0.25)" stroke-width="1.5" stroke-dasharray="6 4" class="iso-draw-line"/>
+          
+          <!-- Caixa de Carga / Entrega Expressa Isométrica -->
+          <!-- Topo da caixa -->
+          <polygon points="150,110 205,142 150,174 95,142" stroke="#dc2626" stroke-width="2.5" fill="rgba(220,38,38,0.12)" class="iso-draw-line"/>
+          <!-- Lado esquerdo -->
+          <polygon points="95,142 150,174 150,230 95,198" stroke="#dc2626" stroke-width="2.5" fill="rgba(15,23,42,0.06)" class="iso-draw-line"/>
+          <!-- Lado direito -->
+          <polygon points="205,142 150,174 150,230 205,198" stroke="#dc2626" stroke-width="2.5" fill="rgba(220,38,38,0.25)" class="iso-draw-line"/>
+          <!-- Fita de lacre da caixa -->
+          <line x1="122" y1="126" x2="178" y2="158" stroke="#dc2626" stroke-width="3" class="iso-draw-line"/>
+          
+          <!-- Pin de GPS / Rastreamento na entrega -->
+          <path d="M150 48 C136 48 125 59 125 73 C125 92 150 112 150 112 C150 112 175 92 175 73 C175 59 164 48 150 48 Z" stroke="#dc2626" stroke-width="2.5" fill="#ffffff" class="iso-draw-line"/>
+          <circle cx="150" cy="72" r="7" fill="#dc2626"/>
+          
+          <!-- Silhueta Aérea / Rota Expressa (Avião de Carga) -->
+          <path d="M220 50 L245 62 L235 66 L250 82 L242 85 L228 72 L218 76 L216 86 L210 88 L212 76 L200 80 L204 68 Z" fill="#0f172a" stroke="#dc2626" stroke-width="1.5" class="iso-draw-line"/>
         </svg>`
       },
       5: {
