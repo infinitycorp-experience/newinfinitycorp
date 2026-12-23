@@ -367,47 +367,50 @@
   display: block;
 }
 
-/* 5. RESPONSIVIDADE MOBILE UNIFICADA */
-@media (max-width: 576px) {
-  .floating-actions {
-    bottom: 16px;
-    right: 16px;
-    gap: 8px;
-  }
-  .whatsapp-float {
-    width: 46px;
-    height: 46px;
-  }
-  .whatsapp-float svg {
-    width: 25px;
-    height: 25px;
-  }
-  .float-quote-btn {
-    padding: 9px 15px;
-    font-size: 0.80rem;
-  }
-  .modal-container {
-    padding: 24px 18px;
-  }
-  .form-row {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-/* LINK DA POLÍTICA DE PRIVACIDADE NO FORMULÁRIO */
-.form-privacy-note {
-  font-size: 0.82rem;
-  color: #64748b;
-  margin: 12px 0 16px;
-  line-height: 1.4;
-}
+    /* 5. RESPONSIVIDADE MOBILE UNIFICADA */
+    @media (max-width: 576px) {
+      .floating-actions {
+        bottom: 16px;
+        right: 16px;
+        gap: 8px;
+      }
+      .whatsapp-float {
+        width: 46px;
+        height: 46px;
+      }
+      .whatsapp-float svg {
+        width: 25px;
+        height: 25px;
+      }
+      .float-quote-btn {
+        padding: 9px 15px;
+        font-size: 0.80rem;
+      }
+      .modal-container {
+        padding: 24px 18px;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    } /* <--- ESSA CHAVE FECHA O MOBILE */
 
-.form-privacy-note a {
-  color: #0284c7;           /* Azul institucional */
-  font-weight: 600;
-  text-decoration: none;    /* Sem sublinhado */
-  transition: color 0.2s ease;
-}
+    /* LINK DA POLÍTICA DE PRIVACIDADE (APLICA EM QUALQUER TELA) */
+    .form-privacy-note {
+      font-size: 0.82rem;
+      color: #64748b;
+      margin: 10px 0 14px;
+      line-height: 1.4;
+      text-align: left;
+    }
 
-.form-privacy-note a:hover {
-  color: #f97316;           /* Fica laranja sutil ao passar o mouse */
-}
+    .form-privacy-note a {
+      color: #0284c7 !important;           /* Azul institucional em destaque */
+      font-weight: 700 !important;
+      text-decoration: none !important;    /* Sem sublinhado */
+      transition: color 0.2s ease;
+    }
+
+    .form-privacy-note a:hover {
+      color: #f97316 !important;           /* Laranja no hover */
+    }
