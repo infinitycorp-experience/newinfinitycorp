@@ -1408,3 +1408,42 @@
   .seg-popover__title { color: var(--text-dark, #0f172a); font-size: 0.92rem; }
   .seg-popover__desc { color: var(--text-gray, #64748b); font-size: 0.82rem; }
 }
+
+/* =========================================================
+   CORREÇÃO MOBILE (24/12/2026) — cartão do hub orbital
+   O .hub-tooltip (220px) abria a 70px do nó; nos nós das
+   bordas (left 17,6% / 82,4% de um hub de ~310px) ele
+   vazava para fora da tela do celular. No mobile o cartão
+   passa a abrir centralizado sobre o diagrama: cada nó
+   ganha --tip-x/--tip-y com o deslocamento do seu centro
+   até o centro do hub (limitado em px p/ hub no tamanho
+   máximo e em vw p/ telas menores). Desktop inalterado.
+   ========================================================= */
+@media (max-width: 768px) {
+  .hub-nodes .hub-node .hub-tooltip {
+    left: 50%;
+    right: auto;
+    top: 50%;
+    width: min(270px, calc(100vw - 40px));
+    max-width: calc(100vw - 40px);
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+    padding: 14px 16px;
+    transform: translate(calc(-50% + var(--tip-x, 0px)), calc(-50% + var(--tip-y, 0px)));
+  }
+  .hub-nodes .hub-node.is-active .hub-tooltip {
+    transform: translate(calc(-50% + var(--tip-x, 0px)), calc(-50% + var(--tip-y, 0px)));
+  }
+  .hub-nodes .hub-node .hub-tooltip::before { display: none; }
+  /* Deslocamento de cada nó até o centro do hub */
+  .hub-nodes .hub-node:nth-child(1) { --tip-x: 0px; --tip-y: min(102px, 33vw); }
+  .hub-nodes .hub-node:nth-child(2) { --tip-x: max(-81px, -26vw); --tip-y: min(63px, 20.4vw); }
+  .hub-nodes .hub-node:nth-child(3) { --tip-x: max(-100px, -32.4vw); --tip-y: max(-24px, -7.6vw); }
+  .hub-nodes .hub-node:nth-child(4) { --tip-x: max(-45px, -14.4vw); --tip-y: max(-93px, -30vw); }
+  .hub-nodes .hub-node:nth-child(5) { --tip-x: min(45px, 14.4vw); --tip-y: max(-93px, -30vw); }
+  .hub-nodes .hub-node:nth-child(6) { --tip-x: min(100px, 32.4vw); --tip-y: max(-24px, -7.6vw); }
+  .hub-nodes .hub-node:nth-child(7) { --tip-x: min(81px, 26vw); --tip-y: min(63px, 20.4vw); }
+  .hub-tooltip__badge { max-width: 100%; white-space: normal; overflow-wrap: break-word; }
+  .hub-tooltip__title, .hub-tooltip__desc { overflow-wrap: break-word; }
+  .hub-tooltip__link { flex-wrap: wrap; }
+}
