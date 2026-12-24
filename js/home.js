@@ -47,6 +47,29 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }, 350);
       });
+
+      // Toque no celular: mouseenter abre; tocar de novo no
+      // mesmo nó fecha (o mouseleave não dispara no toque e
+      // o cartão ficava grudado). Link do cartão navega normal.
+      node.addEventListener('click', (e) => {
+        if (window.innerWidth > 768) return;
+        if (e.target.closest('.hub-tooltip__link')) return;
+        if (node.dataset.tapOpen === '1') {
+          node.dataset.tapOpen = '';
+          node.classList.remove('is-active');
+          hubNodesContainer.classList.remove('is-hovering');
+          if (lineEl) {
+            lineEl.classList.remove('active');
+            lineEl.style.stroke = '';
+            lineEl.style.filter = '';
+          }
+        } else {
+          nodes.forEach(n => { n.dataset.tapOpen = ''; });
+          node.dataset.tapOpen = '1';
+          node.classList.add('is-active');
+          hubNodesContainer.classList.add('is-hovering');
+        }
+      });
     });
   }
 
