@@ -15,6 +15,7 @@
   gap: 12px;
   pointer-events: none; /* Deixa cliques passarem em volta */
 }
+
 /* ========================================================
    BALÃO DE MENSAGEM DO WHATSAPP
    ======================================================== */
@@ -25,7 +26,7 @@
   align-items: center;
 }
 
-/* BALÃO DE MENSAGEM DO WHATSAPP (AGORA SOMENTE NO HOVER) */
+/* BALÃO DE MENSAGEM DO WHATSAPP (SOMENTE NO HOVER) */
 .whatsapp-speech-bubble {
   position: absolute;
   bottom: 64px;
@@ -69,35 +70,12 @@
   transform: translateY(0);
 }
 
-/* Triângulo do balão apontando para o ícone */
-.whatsapp-speech-bubble::after {
-  content: '';
-  position: absolute;
-  bottom: -6px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 0;
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-top: 6px solid #ffffff;
-}
-
 @keyframes floatBubble {
   0%, 100% {
     transform: translateY(0);
   }
   50% {
     transform: translateY(-5px);
-  }
-}
-
-/* No mobile reduz o tamanho do balão */
-@media (max-width: 576px) {
-  .whatsapp-speech-bubble {
-    font-size: 0.72rem;
-    padding: 6px 11px;
-    bottom: 54px;
   }
 }
 
@@ -367,50 +345,109 @@
   display: block;
 }
 
-    /* 5. RESPONSIVIDADE MOBILE UNIFICADA */
-    @media (max-width: 576px) {
-      .floating-actions {
-        bottom: 16px;
-        right: 16px;
-        gap: 8px;
-      }
-      .whatsapp-float {
-        width: 46px;
-        height: 46px;
-      }
-      .whatsapp-float svg {
-        width: 25px;
-        height: 25px;
-      }
-      .float-quote-btn {
-        padding: 9px 15px;
-        font-size: 0.80rem;
-      }
-      .modal-container {
-        padding: 24px 18px;
-      }
-      .form-row {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-    } /* <--- ESSA CHAVE FECHA O MOBILE */
+/* LINK DA POLÍTICA DE PRIVACIDADE (APLICA EM QUALQUER TELA) */
+.form-privacy-note {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin: 10px 0 14px;
+  line-height: 1.4;
+  text-align: left;
+}
 
-    /* LINK DA POLÍTICA DE PRIVACIDADE (APLICA EM QUALQUER TELA) */
-    .form-privacy-note {
-      font-size: 0.82rem;
-      color: #64748b;
-      margin: 10px 0 14px;
-      line-height: 1.4;
-      text-align: left;
-    }
+.form-privacy-note a {
+  color: #0284c7 !important;           /* Azul institucional em destaque */
+  font-weight: 700 !important;
+  text-decoration: none !important;    /* Sem sublinhado */
+  transition: color 0.2s ease;
+}
 
-    .form-privacy-note a {
-      color: #0284c7 !important;           /* Azul institucional em destaque */
-      font-weight: 700 !important;
-      text-decoration: none !important;    /* Sem sublinhado */
-      transition: color 0.2s ease;
-    }
+.form-privacy-note a:hover {
+  color: #f97316 !important;           /* Laranja no hover */
+}
 
-    .form-privacy-note a:hover {
-      color: #f97316 !important;           /* Laranja no hover */
-    }
+/* ========================================================
+   5. RESPONSIVIDADE MOBILE UNIFICADA (Android e iOS Safari)
+   ======================================================== */
+@media (max-width: 576px) {
+  /* Botões Flutuantes com Safe Area para iPhone */
+  .floating-actions {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    right: 16px;
+    gap: 8px;
+  }
+
+  .whatsapp-float {
+    width: 46px;
+    height: 46px;
+  }
+
+  .whatsapp-float svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .float-quote-btn {
+    padding: 9px 15px;
+    font-size: 0.80rem;
+  }
+
+  .whatsapp-speech-bubble {
+    display: none; /* No mobile dispensa hover que pode travar no touch */
+  }
+
+  /* Modal de Orçamento Responsivo e Perfeitamente Acessível */
+  .modal-overlay {
+    padding: 12px;
+    align-items: flex-end; /* Abre encostado na base, estilo bottom-sheet suave */
+  }
+
+  .modal-container {
+    padding: 22px 16px 16px;
+    border-radius: 18px 18px 12px 12px;
+    max-height: 88dvh; /* dvh evita que a barra de navegação do Safari corte o botão */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-header {
+    margin-bottom: 14px;
+  }
+
+  .modal-title {
+    font-size: 1.25rem;
+  }
+
+  .modal-subtitle {
+    font-size: 0.82rem;
+  }
+
+  .modal-form {
+    gap: 10px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* Evita o zoom in involuntário do Safari iOS */
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 16px !important;
+    padding: 9px 12px;
+  }
+
+  .form-group textarea {
+    min-height: 65px;
+  }
+
+  /* Botão de envio com destaque e sempre visível */
+  .form-submit-btn {
+    padding: 13px;
+    font-size: 0.95rem;
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+  }
+}
