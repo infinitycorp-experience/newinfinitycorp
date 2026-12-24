@@ -1,4 +1,4 @@
-/* ===== WHATSAPP FLUTUANTE ===== */
+/* ===== WHATSAPP FLUTUANTE (DESKTOP - INALTERADO) ===== */
 .whatsapp-float {
   position: fixed;
   bottom: 24px;
@@ -23,4 +23,28 @@
   width: 32px;
   height: 32px;
   fill: #fff;
+}
+
+/* ===== CORREÇÃO RESPONSIVA MOBILE (iOS Safari e Android) ===== */
+@media (max-width: 768px) {
+  .whatsapp-float {
+    width: 48px;
+    height: 48px;
+    right: 16px;
+    /* Respeita a barra inferior/notch do iPhone e fixa com 16px de margem */
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 3px 12px rgba(37, 211, 102, 0.35);
+  }
+
+  .whatsapp-float svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* Garante que o fim do rodapé não fique coberto pelo botão no celular */
+  footer,
+  .site-footer,
+  .footer {
+    padding-bottom: calc(75px + env(safe-area-inset-bottom, 0px)) !important;
+  }
 }
