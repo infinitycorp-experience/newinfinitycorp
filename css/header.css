@@ -1,4 +1,8 @@
-/* ===== HEADER OFICIAL UNIFICADO ===== */
+/* ========================================================
+   HEADER OFICIAL UNIFICADO & MEGA MENU (css/header.css)
+   InfinityCorp - Desktop 100% Preservado
+   ======================================================== */
+
 .header {
   position: fixed;
   top: 0;
@@ -66,7 +70,9 @@
   transition: transform var(--transition-base, 0.3s ease);
 }
 
-/* ===== MEGA MENU DESKTOP ===== */
+/* ========================================================
+   MEGA MENU DESKTOP
+   ======================================================== */
 .nav__item--dropdown {
   position: relative;
 }
@@ -321,190 +327,7 @@
 }
 
 /* ========================================================
-   RESPONSIVIDADE OFICIAL DO HEADER & MENU MOBILE (iOS / ANDROID)
-   ======================================================== */
-
-/* Ícone Hambúrguer com animação fluida para 'X' */
-.menu-toggle {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  width: 40px;
-  height: 40px;
-  cursor: pointer;
-  padding: 8px;
-  border-radius: 8px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  z-index: 1002;
-  transition: all 0.25s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.menu-toggle span {
-  width: 22px;
-  height: 2.5px;
-  background: #0f172a;
-  border-radius: 2px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  transform-origin: center;
-}
-
-/* Transforma o ícone em "X" quando ativo */
-.menu-toggle.is-active span:nth-child(1),
-.menu-toggle.active span:nth-child(1) {
-  transform: translateY(7.5px) rotate(45deg);
-}
-.menu-toggle.is-active span:nth-child(2),
-.menu-toggle.active span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0);
-}
-.menu-toggle.is-active span:nth-child(3),
-.menu-toggle.active span:nth-child(3) {
-  transform: translateY(-7.5px) rotate(-45deg);
-}
-
-@media (max-width: 900px) {
-  .menu-toggle { 
-    display: flex; 
-  }
-
-  /* Gaveta do Menu Mobile colada perfeitamente abaixo do header */
-  .nav {
-    display: block;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    width: 100%;
-    max-height: 0;
-    background: #ffffff;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    box-shadow: 0 25px 40px rgba(15, 23, 42, 0.18);
-    border-bottom: 2px solid #e2e8f0;
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 1000;
-  }
-
-  /* Estado ABERTO do Menu */
-  .nav.is-open,
-  .nav.active {
-    max-height: calc(100vh - 75px);
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    padding: 16px 20px 30px;
-  }
-
-  .nav__list {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-    width: 100%;
-  }
-
-  .nav__link {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    padding: 13px 14px;
-    font-size: 1.02rem;
-    border-radius: 10px;
-    border: 1px solid transparent;
-  }
-
-  .nav__link:hover,
-  .nav__link:active {
-    background: #f1f5f9;
-  }
-
-  /* ADAPTAÇÃO DO MEGA-MENU PARA ACORDEÃO NO MOBILE */
-  .mega-menu {
-    position: static;
-    transform: none !important;
-    width: 100% !important;
-    box-shadow: none;
-    border: 1px solid #e2e8f0;
-    background: #f8fafc;
-    border-radius: 12px;
-    padding: 12px;
-    margin-top: 6px;
-    display: none;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-
-  /* Quando o usuário toca em "Serviços", expande os itens */
-  .nav__item--dropdown.is-open .mega-menu,
-  .nav__item--dropdown.active .mega-menu {
-    display: block;
-  }
-
-  .nav__item--dropdown.is-open .nav__chevron,
-  .nav__item--dropdown.active .nav__chevron {
-    transform: rotate(180deg);
-  }
-
-  .mega-menu__header {
-    display: none;
-  }
-
-  .mega-menu__body {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .mega-menu__services {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .mega-menu__item {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    padding: 10px 12px;
-  }
-
-  .mega-menu__featured {
-    display: none;
-  }
-}
-
-/* Telas menores que 600px */
-@media (max-width: 600px) {
-  .header__container {
-    padding: 8px 16px;
-  }
-
-  .header__logo img {
-    height: 38px;
-    transform: scale(1.3);
-  }
-
-  .header__portal-btn span {
-    display: none;
-  }
-
-  .header__portal-btn {
-    padding: 9px 12px;
-    border-radius: 50%;
-  }
-
-  .portal-pill-tooltip {
-    display: none;
-  }
-}
-
-/* ========================================================
-   MICRO TOP-BAR CORPORATIVA
+   MICRO TOP-BAR CORPORATIVA (DESKTOP)
    ======================================================== */
 .topbar {
   background-color: #0b1329;
@@ -602,49 +425,6 @@
   transform: translateY(-2px);
 }
 
-/* BOTÃO ÁREA DO CLIENTE */
-.header__portal-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 18px;
-  background: #0f172a;
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 50px;
-  font-size: 0.84rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-}
-
-.header__portal-btn svg {
-  color: #38bdf8;
-  transition: transform 0.2s ease;
-}
-
-.header__portal-btn:hover {
-  background: #1e293b;
-  border-color: #38bdf8;
-  color: #38bdf8;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.2);
-}
-
-.header__portal-btn:hover svg {
-  transform: scale(1.15);
-}
-
-@media (max-width: 768px) {
-  .topbar__schedule,
-  .topbar__divider,
-  .topbar__social-label {
-    display: none;
-  }
-}
-
-/* E-mail no TopBar */
 .topbar__email {
   display: flex;
   align-items: center;
@@ -696,6 +476,40 @@
   box-shadow: 0 4px 12px rgba(24, 119, 242, 0.4);
 }
 
+/* BOTÃO ÁREA DO CLIENTE */
+.header__portal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  background: #0f172a;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.header__portal-btn svg {
+  color: #38bdf8;
+  transition: transform 0.2s ease;
+}
+
+.header__portal-btn:hover {
+  background: #1e293b;
+  border-color: #38bdf8;
+  color: #38bdf8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.2);
+}
+
+.header__portal-btn:hover svg {
+  transform: scale(1.15);
+}
+
 /* WRAPPER E PÍLULA ELEGANTE DA ÁREA DO CLIENTE */
 .portal-wrapper {
   position: relative;
@@ -742,95 +556,239 @@
   visibility: visible;
   transform: translateY(0);
 }
-/* =========================================================
-   AJUSTES RESPONSIVOS MOBILE (HEADER & TOP-BAR)
-   Desktop (> 992px) permanece 100% inalterado
-   ========================================================= */
-@media (max-width: 991px) {
-  /* 1. Barra Superior Compacta */
-  .top-bar, 
-  .header-top {
-    padding: 6px 12px;
+
+/* ========================================================
+   ÍCONE HAMBÚRGUER COM ANIMAÇÃO PARA 'X'
+   ======================================================== */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  z-index: 1002;
+  transition: all 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-toggle span {
+  width: 22px;
+  height: 2.5px;
+  background: #0f172a;
+  border-radius: 2px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center;
+}
+
+/* Transforma o ícone em "X" quando ativo */
+.menu-toggle.is-active span:nth-child(1),
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+.menu-toggle.is-active span:nth-child(2),
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.menu-toggle.is-active span:nth-child(3),
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* ========================================================
+   RESPONSIVIDADE MOBILE & TABLET (Até 900px)
+   Correções 1, 2 e 9 com as classes oficiais BEM
+   ======================================================== */
+@media (max-width: 900px) {
+
+  /* 1. TOPBAR COMPACTA: Telefone centralizado em 1 linha só */
+  .topbar {
+    padding: 6px 0;
   }
 
-  /* Oculta e-mail e redes sociais no mobile, mantém apenas o telefone em 1 linha */
-  .top-bar .social-links,
-  .top-bar .email-info,
-  .header-top .header-top-right,
-  .top-bar-email {
+  .topbar__container {
+    justify-content: center !important;
+    padding: 0 16px;
+  }
+
+  /* Oculta tudo que aperta a topbar no celular */
+  .topbar__right,
+  .topbar__email,
+  .topbar__schedule,
+  .topbar__divider,
+  .topbar__social-label {
     display: none !important;
   }
 
-  .top-bar .container,
-  .header-top .container {
+  .topbar__left {
     display: flex;
     justify-content: center;
     align-items: center;
-  }
-
-  .top-bar a,
-  .top-bar .phone-info {
-    font-size: 0.78rem;
-    white-space: nowrap;
-    letter-spacing: 0.2px;
-  }
-
-  /* 2. Cabeçalho Fixo e Menu Mobile */
-  .main-header,
-  header.fixed-top {
-    position: fixed;
-    top: 0;
-    left: 0;
     width: 100%;
-    z-index: 1000;
+    gap: 0;
   }
 
-  /* 9. Menu Gaveta Mobile com suporte a notch e barra do Safari */
-  .mobile-menu-drawer,
-  .nav-menu.active {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 85%;
-    max-width: 340px;
-    height: 100dvh; /* dvh evita que a barra de endereços do Safari corte o fim do menu */
-    background: #0B192C; /* Mantém a identidade azul escura */
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: calc(70px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px));
-    z-index: 1001;
-    overscroll-behavior: contain;
+  .topbar__phone {
+    font-size: 0.82rem;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
   }
 
-  /* Dropdown/Submenu de Serviços em formato acordeão */
-  .nav-menu .dropdown-menu {
-    position: static !important;
-    transform: none !important;
-    box-shadow: none !important;
-    background: rgba(255, 255, 255, 0.04) !important;
-    border-radius: 8px;
-    padding: 8px 12px !important;
-    margin-top: 6px;
-    display: none;
-    width: 100% !important;
+  .topbar__phone svg {
+    width: 14px;
+    height: 14px;
   }
 
-  .nav-menu .dropdown.active .dropdown-menu {
-    display: block !important;
-  }
-}
-
-/* 2. Compensação do conteúdo atrás do header fixo */
-@media (max-width: 991px) {
-  /* No mobile, empurramos o topo para não sobrepor o Hero e os Breadcrumbs */
+  /* 2. COMPENSAÇÃO DO TOPO: O Header fixo não corta o conteúdo */
   body {
-    padding-top: 86px; /* Altura combinada da barra superior + menu principal no mobile */
+    padding-top: 86px;
   }
 
-  .hero-section,
+  .hero,
   .page-banner,
   .breadcrumb-section {
     margin-top: 0 !important;
-    padding-top: 24px !important;
+  }
+
+  /* 9. GAVETA DO MENU MOBILE & ACORDEÃO */
+  .menu-toggle { 
+    display: flex; 
+  }
+
+  .nav {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 0;
+    background: #ffffff;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: 0 25px 40px rgba(15, 23, 42, 0.18);
+    border-bottom: 2px solid #e2e8f0;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1000;
+  }
+
+  /* Estado ABERTO do Menu (suporta barra de endereço do Safari) */
+  .nav.is-open,
+  .nav.active {
+    max-height: calc(100dvh - 86px);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    padding: 16px 20px 30px;
+    overscroll-behavior: contain;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .nav__link {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 13px 14px;
+    font-size: 1.02rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
+  }
+
+  .nav__link:hover,
+  .nav__link:active {
+    background: #f1f5f9;
+  }
+
+  /* Acordeão de Serviços no Mobile */
+  .mega-menu {
+    position: static;
+    transform: none !important;
+    width: 100% !important;
+    box-shadow: none;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 6px;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nav__item--dropdown.is-open .mega-menu,
+  .nav__item--dropdown.active .mega-menu {
+    display: block;
+  }
+
+  .nav__item--dropdown.is-open .nav__chevron,
+  .nav__item--dropdown.active .nav__chevron {
+    transform: rotate(180deg);
+  }
+
+  .mega-menu__header,
+  .mega-menu__featured {
+    display: none;
+  }
+
+  .mega-menu__body,
+  .mega-menu__services {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .mega-menu__item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 10px 12px;
+  }
+}
+
+/* Telas menores (Mobile Estreito - 360px a 600px) */
+@media (max-width: 600px) {
+  .header__container {
+    padding: 8px 16px;
+  }
+
+  .header__logo img {
+    height: 38px;
+    transform: scale(1.3);
+  }
+
+  .header__portal-btn span {
+    display: none;
+  }
+
+  .header__portal-btn {
+    padding: 9px 12px;
+    border-radius: 50%;
+  }
+
+  .portal-pill-tooltip {
+    display: none;
+  }
+
+  .topbar__phone {
+    font-size: 0.78rem;
+  }
+
+  body {
+    padding-top: 80px;
   }
 }
