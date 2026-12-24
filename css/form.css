@@ -451,3 +451,21 @@
     z-index: 2;
   }
 }
+
+/* =========================================================
+   CORREÇÃO MOBILE (24/12/2026) — botões flutuantes menores
+   para cobrir menos conteúdo ao rolar. Desktop inalterado.
+   ========================================================= */
+@media (max-width: 768px) {
+  .floating-actions {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    right: 12px;
+    gap: 7px;
+  }
+  .floating-actions .whatsapp-float { width: 44px; height: 44px; }
+  .floating-actions .whatsapp-float svg { width: 24px; height: 24px; }
+  .float-quote-btn { padding: 8px 13px; font-size: 0.76rem; gap: 6px; opacity: 0.94; }
+  .float-quote-btn svg { width: 15px; height: 15px; }
+  /* Respiro no fim da página para o rodapé não ficar coberto */
+  .footer__bottom { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+}
