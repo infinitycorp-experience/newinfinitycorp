@@ -742,3 +742,95 @@
   visibility: visible;
   transform: translateY(0);
 }
+/* =========================================================
+   AJUSTES RESPONSIVOS MOBILE (HEADER & TOP-BAR)
+   Desktop (> 992px) permanece 100% inalterado
+   ========================================================= */
+@media (max-width: 991px) {
+  /* 1. Barra Superior Compacta */
+  .top-bar, 
+  .header-top {
+    padding: 6px 12px;
+  }
+
+  /* Oculta e-mail e redes sociais no mobile, mantém apenas o telefone em 1 linha */
+  .top-bar .social-links,
+  .top-bar .email-info,
+  .header-top .header-top-right,
+  .top-bar-email {
+    display: none !important;
+  }
+
+  .top-bar .container,
+  .header-top .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .top-bar a,
+  .top-bar .phone-info {
+    font-size: 0.78rem;
+    white-space: nowrap;
+    letter-spacing: 0.2px;
+  }
+
+  /* 2. Cabeçalho Fixo e Menu Mobile */
+  .main-header,
+  header.fixed-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+  }
+
+  /* 9. Menu Gaveta Mobile com suporte a notch e barra do Safari */
+  .mobile-menu-drawer,
+  .nav-menu.active {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 85%;
+    max-width: 340px;
+    height: 100dvh; /* dvh evita que a barra de endereços do Safari corte o fim do menu */
+    background: #0B192C; /* Mantém a identidade azul escura */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: calc(70px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px));
+    z-index: 1001;
+    overscroll-behavior: contain;
+  }
+
+  /* Dropdown/Submenu de Serviços em formato acordeão */
+  .nav-menu .dropdown-menu {
+    position: static !important;
+    transform: none !important;
+    box-shadow: none !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-radius: 8px;
+    padding: 8px 12px !important;
+    margin-top: 6px;
+    display: none;
+    width: 100% !important;
+  }
+
+  .nav-menu .dropdown.active .dropdown-menu {
+    display: block !important;
+  }
+}
+
+/* 2. Compensação do conteúdo atrás do header fixo */
+@media (max-width: 991px) {
+  /* No mobile, empurramos o topo para não sobrepor o Hero e os Breadcrumbs */
+  body {
+    padding-top: 86px; /* Altura combinada da barra superior + menu principal no mobile */
+  }
+
+  .hero-section,
+  .page-banner,
+  .breadcrumb-section {
+    margin-top: 0 !important;
+    padding-top: 24px !important;
+  }
+}
