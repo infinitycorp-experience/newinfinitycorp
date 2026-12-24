@@ -739,3 +739,9 @@
 .form-privacy-note a:hover {
   color: #f97316 !important;           /* Laranja no hover */
 }
+
+/* CORREÇÃO MOBILE (24/12/2026) — escala enxuta, desktop inalterado */
+@media (max-width: 768px) {
+  .hero-card { padding: 22px 18px; }
+  .hero-card__watermark { display: none; }
+}
