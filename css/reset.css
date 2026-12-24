@@ -65,3 +65,27 @@ img { max-width: 100%; display: block; }
   border-color: #ffffff;
   transform: translateY(-2px);
 }
+/* =========================================================
+   BLINDAGEM CONTRA ROLAGEM HORIZONTAL E SAFARI FIXES
+   ========================================================= */
+html, body {
+  overflow-x: hidden !important;
+  width: 100%;
+  max-width: 100vw;
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Evita zoom automático chato no Safari iOS ao focar em inputs */
+@media (max-width: 768px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    font-size: 16px !important; /* Safari exige >= 16px para não forçar zoom */
+  }
+}
