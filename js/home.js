@@ -433,3 +433,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 });
+
+/* =========================================================
+   Toque nos cartões de segmento (mobile)
+   No desktop o popover abre no hover (CSS); no celular o
+   toque alterna .is-open e a informação abre dentro do
+   cartão. Inofensivo no desktop: só age até 768px.
+   ========================================================= */
+document.addEventListener('DOMContentLoaded', function () {
+  var segCards = document.querySelectorAll('.seg-card');
+  if (!segCards.length) return;
+  segCards.forEach(function (card) {
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-expanded', 'false');
+    card.addEventListener('click', function (e) {
+      if (window.innerWidth > 768) return;
+      if (e.target.closest('a')) return; /* link "Consultar solução" navega normal */
+      var wasOpen = card.classList.contains('is-open');
+      segCards.forEach(function (c) {
+        c.classList.remove('is-open');
+        c.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        card.classList.add('is-open');
+        card.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+});
