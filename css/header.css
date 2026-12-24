@@ -792,3 +792,117 @@
     padding-top: 80px;
   }
 }
+
+/* ========================================================
+   TOPBAR ROTATIVA MOBILE (telefone / território / redes)
+   A cada 5s desliza para o lado, ciclo contínuo de 15s.
+   Só mobile: desktop permanece como está.
+   ======================================================== */
+@media (max-width: 900px) {
+  .topbar {
+    overflow: hidden;
+  }
+
+  .topbar__container {
+    position: relative;
+    height: 20px;
+    overflow: hidden;
+  }
+
+  /* Itens do carrossel ocupam a barra inteira, um por vez */
+  .topbar__left {
+    display: contents;
+  }
+
+  .topbar__phone,
+  .topbar__schedule,
+  .topbar__right {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    animation: topbar-cycle 15s ease-in-out infinite both;
+    will-change: transform, opacity;
+  }
+
+  .topbar__schedule {
+    font-size: 0.78rem;
+    animation-delay: 5s;
+  }
+
+  .topbar__right {
+    gap: 10px;
+    animation-delay: 10s;
+  }
+
+  .topbar__social-label {
+    display: inline !important;
+  }
+
+  .topbar__social-link {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Pausa ao segurar o toque, passar o mouse ou focar num link */
+  .topbar:hover .topbar__phone,
+  .topbar:hover .topbar__schedule,
+  .topbar:hover .topbar__right,
+  .topbar:active .topbar__phone,
+  .topbar:active .topbar__schedule,
+  .topbar:active .topbar__right,
+  .topbar:focus-within .topbar__phone,
+  .topbar:focus-within .topbar__schedule,
+  .topbar:focus-within .topbar__right {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes topbar-cycle {
+  0% {
+    transform: translateX(60%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  3% {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  30% {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  33.333% {
+    transform: translateX(-60%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  100% {
+    transform: translateX(-60%);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Sem movimento para quem prefere: fica só o telefone, como antes */
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .topbar__phone {
+    position: static;
+    animation: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .topbar__schedule,
+  .topbar__right {
+    display: none !important;
+    animation: none;
+  }
+}
