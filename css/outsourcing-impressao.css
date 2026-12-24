@@ -562,3 +562,47 @@
     align-items: center;
   }
 }
+
+/* CORREÇÃO MOBILE (24/12/2026) — botão do CTA final dentro da tela, desktop inalterado */
+@media (max-width: 768px) {
+  .service-cta {
+    padding: 56px 0 64px;
+  }
+  .service-cta__box {
+    padding: 36px 20px;
+    gap: 24px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .service-cta__content {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .service-cta__content h2 {
+    font-size: 1.55rem;
+  }
+  .service-cta__content p {
+    font-size: 0.98rem;
+  }
+  .service-cta__action {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+  }
+  .btn-cta-fixed {
+    white-space: normal;
+    text-align: center;
+    width: 100%;
+    max-width: 340px;
+    padding: 15px 20px;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    flex-shrink: 1;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+  }
+  .btn-cta-fixed:hover {
+    transform: none;
+  }
+}
