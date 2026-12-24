@@ -42,3 +42,73 @@
   --z-modal: 1200;
   --z-whatsapp: 999;
 }
+/* =========================================================
+   TIPOGRAFIA, WATERMARK E CARDS MOBILE
+   ========================================================= */
+@media (max-width: 768px) {
+  /* 4. Escala tipográfica enxuta e redução de paddings longos */
+  h1, .hero-title {
+    font-size: 1.85rem !important;
+    line-height: 1.25 !important;
+  }
+
+  h2, .section-title {
+    font-size: 1.45rem !important;
+    line-height: 1.3 !important;
+    margin-bottom: 16px !important;
+  }
+
+  h3, .card-title {
+    font-size: 1.2rem !important;
+  }
+
+  p, .lead {
+    font-size: 0.92rem !important;
+    line-height: 1.5 !important;
+  }
+
+  section, .section-py {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+
+  /* Cards mais compactos sem espaço ocioso */
+  .card, .service-card, .feature-card {
+    padding: 20px 16px !important;
+    border-radius: 10px !important;
+  }
+
+  /* 5. Textos decorativos borrados de fundo (Watermarks) */
+  .watermark-text,
+  .bg-text-blur,
+  .bg-text-decorative,
+  [class*="watermark"],
+  [class*="bg-text"] {
+    display: none !important; /* Oculta no mobile para máxima legibilidade */
+  }
+
+  /* 8. Cartões de segmento: modo touch */
+  .segment-card,
+  .card-hover-box {
+    position: relative;
+    cursor: pointer;
+  }
+
+  /* Quando o usuário tocar no card de segmento */
+  .segment-card .hover-content,
+  .card-hover-box .details-box {
+    position: static !important; /* Não flutua cobrindo header */
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, margin-top 0.35s ease;
+  }
+
+  .segment-card.active .hover-content,
+  .card-hover-box.active .details-box {
+    max-height: 300px;
+    margin-top: 12px;
+  }
+}
