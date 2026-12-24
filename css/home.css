@@ -1353,10 +1353,32 @@
   /* Toque no segmento: a informação abre DENTRO do cartão
      (antes o popover era display:none no mobile e o toque
      só pintava a borda). JS alterna a classe .is-open. */
+  .seg-card { min-width: 0; }
+  .seg-card:hover { transform: none; }
+  /* O toque deixa o :hover do desktop "grudado" no celular e a
+     regra .seg-card:hover .seg-card__popover (especificidade maior)
+     reaplicava transform: translateX(-50%), jogando o texto para
+     fora do cartão. Neutraliza hover/first/last-child no mobile. */
+  .seg-card:hover .seg-card__popover,
+  .seg-card:first-child:hover .seg-card__popover,
+  .seg-card:last-child:hover .seg-card__popover,
+  .seg-card:first-child .seg-card__popover,
+  .seg-card:last-child .seg-card__popover {
+    transform: none;
+    left: auto;
+    right: auto;
+    bottom: auto;
+  }
   .seg-card__popover {
     display: block;
     position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
     width: auto;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
     transform: none;
     margin-top: 0;
     padding: 0 4px;
@@ -1380,7 +1402,9 @@
     margin-top: 10px;
     pointer-events: auto;
   }
-  .seg-popover__badge { color: var(--accent-seg, #0284c7); background: rgba(2,132,199,0.08); }
+  .seg-popover__badge { color: var(--accent-seg, #0284c7); background: rgba(2,132,199,0.08); max-width: 100%; white-space: normal; overflow-wrap: break-word; }
+  .seg-popover__desc, .seg-popover__title { overflow-wrap: break-word; }
+  .seg-popover__link { flex-wrap: wrap; }
   .seg-popover__title { color: var(--text-dark, #0f172a); font-size: 0.92rem; }
   .seg-popover__desc { color: var(--text-gray, #64748b); font-size: 0.82rem; }
 }
