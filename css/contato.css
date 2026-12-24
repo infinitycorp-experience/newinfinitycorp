@@ -489,3 +489,36 @@
 .form-privacy-note a:hover {
   color: #f97316 !important;           /* Laranja no hover */
 }
+
+/* =========================================================
+   CORREÇÃO MOBILE (24/12/2026) — formulário cortado à direita
+   Causa: itens de grid com min-width automático estouravam a
+   coluna no celular. Desktop inalterado.
+   ========================================================= */
+@media (max-width: 768px) {
+  .contact-section { padding: 48px 0 64px; }
+  .contact__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .contact-form-card,
+  .contact-info-col,
+  .info-card-block,
+  .units-card { min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box; }
+  .contact-form-card { padding: 26px 18px; border-radius: 16px; }
+  .info-card-block { padding: 26px 18px; border-radius: 16px; }
+  .form-header h2 { font-size: 1.45rem; }
+  .main-contact-form, .form-grid-2, .form-group { min-width: 0; max-width: 100%; }
+  .form-grid-2 { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; max-width: 100%; box-sizing: border-box;
+    font-size: 16px; /* Safari iOS não dá zoom */
+    padding: 11px 12px;
+  }
+  .info-item { padding: 12px 14px; gap: 12px; min-width: 0; }
+  .info-item__body { min-width: 0; }
+  .info-item__value { overflow-wrap: anywhere; font-size: 0.92rem; }
+  .units-grid { grid-template-columns: minmax(0, 1fr); }
+  .page-hero { padding: 105px 0 56px; }
+  .page-hero__title { font-size: 1.85rem; line-height: 1.22; }
+  .page-hero__desc { font-size: 0.98rem; line-height: 1.6; }
+}
