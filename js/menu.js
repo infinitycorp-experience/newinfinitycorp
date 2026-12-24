@@ -131,4 +131,46 @@ document.addEventListener('DOMContentLoaded', () => {
     img.src = src;
   });
 
+  /* ========================================================
+     4. CONTROLE DAS ABAS / DIFERENCIAIS (PROBLEMA 7)
+     Pausa a rotação automática ao tocar ou interagir no Mobile
+     ======================================================== */
+  const tabContainers = document.querySelectorAll('.tabs, .diferenciais-tabs, .tabs-wrapper, [data-tabs]');
+  tabContainers.forEach(container => {
+    const pauseTabs = () => {
+      // Procura timers globais de carrossel/abas e cancela
+      if (window.tabTimer) clearInterval(window.tabTimer);
+      if (window.tabsInterval) clearInterval(window.tabsInterval);
+      if (window.diferenciaisTimer) clearInterval(window.diferenciaisTimer);
+    };
+
+    container.addEventListener('touchstart', pauseTabs, { passive: true });
+    container.addEventListener('click', pauseTabs);
+  });
+
+  /* ========================================================
+     5. CARTÕES DE SEGMENTO: SUPORTE A TOQUE NO MOBILE (PROBLEMA 8)
+     Substitui o efeito de hover pelo toque sem sobrepor o topo
+     ======================================================== */
+  const segmentCards = document.querySelectorAll('.segment-card, .segmento-card, .card-segmento');
+  segmentCards.forEach(card => {
+    card.addEventListener('click', function (e) {
+      if (window.innerWidth <= 900) {
+        const isCurrentActive = this.classList.contains('is-active') || this.classList.contains('active');
+
+        // Fecha outros cards abertos para manter a leitura limpa
+        segmentCards.forEach(c => {
+          c.classList.remove('is-active');
+          c.classList.remove('active');
+        });
+
+        // Alterna o selecionado
+        if (!isCurrentActive) {
+          this.classList.add('is-active');
+          this.classList.add('active');
+        }
+      }
+    });
+  });
+
 });
