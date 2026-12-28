@@ -518,6 +518,13 @@
   position: absolute; inset: 0; z-index: 5; overflow-y: auto;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
+/* Sucesso aberto: formulário e cabeçalho somem (sem botão Enviar
+   aparecendo embaixo) e o painel vira o conteúdo da caixa. */
+.modal-container.ic-success-open .modal-header,
+.modal-container.ic-success-open .modal-form { display: none; }
+.modal-container.ic-success-open .ic-success.is-visible {
+  position: static; overflow: visible; min-height: 380px;
+}
 .ic-success__svg { width: 96px; height: 96px; margin: 0 auto 18px; display: block; }
 .ic-success__ring {
   fill: rgba(34,197,94,.10); stroke: #22c55e; stroke-width: 3.5;
