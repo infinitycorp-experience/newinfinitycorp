@@ -197,7 +197,11 @@
           <p>Preencha os campos abaixo. Entraremos em contato em até 3 horas úteis.</p>
         </div>
 
-        <form action="https://formspree.io/f/SEU_FORM_ID" method="POST" class="main-contact-form">
+        <form class="main-contact-form" id="contactForm">
+      <!-- Honeypot anti-spam: invisível para humanos, robôs preenchem e são ignorados -->
+      <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;">
+        <label>Não preencha este campo<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
           <div class="form-grid-2">
             <div class="form-group">
               <label for="nome">Seu Nome <span>*</span></label>
@@ -236,6 +240,8 @@
             <label for="mensagem">Detalhes da Necessidade</label>
             <textarea id="mensagem" name="mensagem" rows="4" placeholder="Quantidade estimada de equipamentos, filiais ou particularidades operacionais..."></textarea>
           </div>
+
+          <div class="form-feedback" id="contactFeedback"></div>
 
           <!-- AVISO SUTIL DE PRIVACIDADE / LGPD -->
           <p class="form-privacy-note">
