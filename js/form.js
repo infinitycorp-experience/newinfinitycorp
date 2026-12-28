@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function closeModal() {
     modal.classList.remove('is-open');
     document.body.style.overflow = ''; // Destrava o scroll
+    if (window.__icResetSucesso) window.__icResetSucesso();
   }
 
   // 1. ABRIR O MODAL (Escuta global: funciona para o botão flutuante, footer e qualquer página)
@@ -92,7 +93,114 @@ document.addEventListener('DOMContentLoaded', () => {
     return nomes[arquivo] || arquivo;
   }
 
+  // 6. EXPERIÊNCIA DE ENVIO: barra de progresso, tela de sucesso
+  // com SVG animado e contagem regressiva de fechamento (5s).
+  const SUCESSO_SEGUNDOS = 5;
+  const container = modal.querySelector('.modal-container');
+  let sucessoTimer = null;
+  let sucessoInterval = null;
+
+  const painelSucesso = document.createElement('div');
+  painelSucesso.className = 'ic-success';
+  painelSucesso.setAttribute('role', 'status');
+  painelSucesso.setAttribute('aria-live', 'polite');
+  painelSucesso.tabIndex = -1;
+  painelSucesso.innerHTML =
+    '<svg class="ic-success__svg" viewBox="0 0 80 80" aria-hidden="true">' +
+      '<circle class="ic-success__ring" cx="40" cy="40" r="34"></circle>' +
+      '<path class="ic-success__check" d="M26 41.5 L36 51 L55 30"></path>' +
+    '</svg>' +
+    '<h3 class="ic-success__title">Obrigado pelo contato!</h3>' +
+    '<p class="ic-success__text">Recebemos sua solicitação. Nossa equipe entrará em contato em breve.</p>' +
+    '<p class="ic-success__count"></p>' +
+    '<div class="ic-success__countbar" aria-hidden="true"><div class="ic-success__countfill"></div></div>' +
+    '<button type="button" class="ic-success__btn">Fechar agora</button>';
+  if (container) container.appendChild(painelSucesso);
+  const countEl = painelSucesso.querySelector('.ic-success__count');
+  const countFill = painelSucesso.querySelector('.ic-success__countfill');
+  painelSucesso.querySelector('.ic-success__btn').addEventListener('click', closeModal);
+
+  function limparTimersSucesso() {
+    if (sucessoTimer) { clearTimeout(sucessoTimer); sucessoTimer = null; }
+    if (sucessoInterval) { clearInterval(sucessoInterval); sucessoInterval = null; }
+  }
+
+  // Volta o modal ao estado inicial (formulário limpo, sem painel)
+  window.__icResetSucesso = function () {
+    limparTimersSucesso();
+    painelSucesso.classList.remove('is-visible');
+    if (form) form.reset();
+    const feedback = document.getElementById('modalFeedback');
+    if (feedback) {
+      feedback.className = 'form-feedback';
+      feedback.textContent = '';
+      feedback.style.display = 'none';
+    }
+  };
+
+  function mostrarSucesso() {
+    // Reinicia as animações do SVG a cada envio
+    painelSucesso.classList.remove('is-visible');
+    void painelSucesso.offsetWidth;
+    painelSucesso.classList.add('is-visible');
+    painelSucesso.focus({ preventScroll: true });
+
+    let restante = SUCESSO_SEGUNDOS;
+    const atualizar = () => {
+      countEl.textContent = 'Fechando automaticamente em ' + restante + 's';
+      countFill.style.transition = 'none';
+      countFill.style.width = (restante / SUCESSO_SEGUNDOS * 100) + '%';
+      void countFill.offsetWidth;
+      countFill.style.transition = 'width 1s linear';
+      countFill.style.width = ((restante - 1) / SUCESSO_SEGUNDOS * 100) + '%';
+    };
+    atualizar();
+    limparTimersSucesso();
+    sucessoInterval = setInterval(() => {
+      restante -= 1;
+      if (restante > 0) atualizar();
+    }, 1000);
+    sucessoTimer = setTimeout(closeModal, SUCESSO_SEGUNDOS * 1000);
+  }
+
   if (form) {
+    // Barra de progresso injetada logo acima do botão de envio
+    const progresso = document.createElement('div');
+    progresso.className = 'ic-send-progress';
+    progresso.setAttribute('aria-hidden', 'true');
+    progresso.innerHTML =
+      '<div class="ic-send-progress__label"><span class="ic-send-spinner"></span>Enviando sua solicitação...</div>' +
+      '<div class="ic-send-progress__track"><div class="ic-send-progress__fill"></div></div>';
+    const submitBtn0 = form.querySelector('[type="submit"]');
+    if (submitBtn0) form.insertBefore(progresso, submitBtn0);
+    const progressoFill = progresso.querySelector('.ic-send-progress__fill');
+    let progressoRaf = null;
+
+    function iniciarProgresso() {
+      progresso.classList.add('is-visible');
+      let pct = 0;
+      progressoFill.style.width = '0%';
+      const passo = () => {
+        // Avança rápido no começo e desacelera perto de 88%:
+        // só completa (100%) quando o envio realmente termina.
+        pct += (88 - pct) * 0.045 + 0.15;
+        if (pct > 88) pct = 88;
+        progressoFill.style.width = pct + '%';
+        if (pct < 88) progressoRaf = requestAnimationFrame(passo);
+      };
+      progressoRaf = requestAnimationFrame(passo);
+    }
+    function pararProgresso(completar) {
+      if (progressoRaf) cancelAnimationFrame(progressoRaf);
+      progressoRaf = null;
+      if (completar) progressoFill.style.width = '100%';
+    }
+    function esconderProgresso() {
+      pararProgresso(false);
+      progresso.classList.remove('is-visible');
+      progressoFill.style.width = '0%';
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const feedback = document.getElementById('modalFeedback');
@@ -112,6 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
         feedback.textContent = '';
         feedback.style.display = 'none';
       }
+      iniciarProgresso();
 
       try {
         // no-cors + text/plain: o Apps Script recebe, mas não devolve
@@ -124,24 +233,19 @@ document.addEventListener('DOMContentLoaded', () => {
           body: JSON.stringify(dados)
         });
 
-        if (feedback) {
-          feedback.className = 'form-feedback success';
-          feedback.textContent = '✅ Solicitação enviada com sucesso! Nossa equipe entrará em contato em breve.';
-          feedback.style.display = 'block';
-        }
+        pararProgresso(true);
         form.reset();
+        // Respira com a barra em 100% antes da tela de sucesso
         setTimeout(() => {
-          closeModal();
-          if (feedback) {
-            feedback.className = 'form-feedback';
-            feedback.textContent = '';
-            feedback.style.display = 'none';
-          }
-        }, 2500);
+          esconderProgresso();
+          mostrarSucesso();
+        }, 450);
       } catch (err) {
+        esconderProgresso();
         if (feedback) {
+          feedback.setAttribute('role', 'alert');
           feedback.className = 'form-feedback error';
-          feedback.textContent = '❌ Não foi possível enviar agora. Tente novamente ou ligue para (11) 4063-0424.';
+          feedback.textContent = 'Não foi possível enviar agora. Tente novamente ou ligue para (11) 4063-0424.';
           feedback.style.display = 'block';
         }
         // Dados mantidos no formulário para a pessoa tentar de novo
