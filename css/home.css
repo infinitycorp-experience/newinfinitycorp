@@ -58,7 +58,12 @@
   width: 100vw;
   margin-left: calc(-50vw + 50%);
   margin-right: calc(-50vw + 50%);
-  min-height: 90vh;
+  /* Teto de altura: em telas muito altas/verticais (totem retrato),
+     90vh virava uma altura gigante e o conteúdo se perdia no meio.
+     O min() mantém os 90vh no desktop comum (1920x1080 = 972px,
+     abaixo do teto) e limita a 980px, ou 85% da largura em telas
+     estreitas e altas, sem nunca cortar o conteúdo (é altura mínima). */
+  min-height: min(90vh, 980px, 85vw);
   display: flex;
   align-items: center;
   padding: 135px 0 100px;
