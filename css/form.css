@@ -320,6 +320,11 @@
   margin-top: 4px;
 }
 
+.form-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
 .form-submit-btn:hover {
   background: #ea580c;
   transform: translateY(-2px);
