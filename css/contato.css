@@ -549,3 +549,87 @@
   cursor: wait;
   transform: none;
 }
+
+/* =========================================================
+   ENVIO DO FORMULÁRIO — progresso, sucesso animado e
+   contagem regressiva (28/12/2026). Sem biblioteca externa.
+   ========================================================= */
+.ic-send-progress { display: none; margin: 2px 0 10px; }
+.ic-send-progress.is-visible { display: block; }
+.ic-send-progress__label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 7px;
+}
+.ic-send-spinner {
+  width: 15px; height: 15px; flex: none; border-radius: 50%;
+  border: 2.5px solid rgba(249,115,22,.25); border-top-color: #f97316;
+  animation: icSendSpin .7s linear infinite;
+}
+@keyframes icSendSpin { to { transform: rotate(360deg); } }
+.ic-send-progress__track {
+  height: 8px; border-radius: 99px; overflow: hidden;
+  background: #e2e8f0;
+}
+.ic-send-progress__fill {
+  height: 100%; width: 0%; border-radius: 99px;
+  background: linear-gradient(90deg, #0284c7, #22c55e 55%, #f97316);
+  background-size: 200% 100%;
+  transition: width .25s ease;
+  animation: icSendShine 1.2s linear infinite;
+}
+@keyframes icSendShine { to { background-position: -200% 0; } }
+
+/* Painel de sucesso */
+.ic-success {
+  display: none; text-align: center; padding: 34px 26px 28px;
+  background: #ffffff; border-radius: 20px;
+}
+.ic-success.is-visible { display: block; animation: icSuccessIn .35s cubic-bezier(.16,1,.3,1); }
+@keyframes icSuccessIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+/* No modal, cobre todo o conteúdo da caixa */
+.modal-container .ic-success.is-visible {
+  position: absolute; inset: 0; z-index: 5; overflow-y: auto;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.ic-success__svg { width: 96px; height: 96px; margin: 0 auto 18px; display: block; }
+.ic-success__ring {
+  fill: rgba(34,197,94,.10); stroke: #22c55e; stroke-width: 3.5;
+  stroke-linecap: round; stroke-dasharray: 214; stroke-dashoffset: 214;
+  transform: rotate(-90deg); transform-origin: 50% 50%;
+}
+.ic-success__check {
+  fill: none; stroke: #16a34a; stroke-width: 5;
+  stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 52; stroke-dashoffset: 52;
+}
+.ic-success.is-visible .ic-success__ring { animation: icDrawRing .7s ease forwards; }
+.ic-success.is-visible .ic-success__check { animation: icDrawCheck .45s .55s ease forwards; }
+@keyframes icDrawRing { to { stroke-dashoffset: 0; } }
+@keyframes icDrawCheck { to { stroke-dashoffset: 0; } }
+.ic-success__title { font-size: 1.4rem; font-weight: 800; color: #0f172a; margin: 0 0 8px; }
+.ic-success__text { font-size: .95rem; color: #475569; line-height: 1.55; margin: 0 auto 22px; max-width: 380px; }
+.ic-success__count { font-size: .8rem; font-weight: 700; color: #94a3b8; margin: 0 0 8px; }
+.ic-success__countbar {
+  width: 180px; max-width: 70%; height: 5px; margin: 0 auto 20px;
+  border-radius: 99px; background: #e2e8f0; overflow: hidden;
+}
+.ic-success__countfill {
+  height: 100%; width: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, #22c55e, #0284c7);
+}
+.ic-success__btn {
+  display: inline-block; padding: 12px 26px; border: none; border-radius: 10px;
+  background: #f97316; color: #fff; font-size: .95rem; font-weight: 800;
+  cursor: pointer; box-shadow: 0 4px 18px rgba(249,115,22,.35);
+  transition: all .25s ease; font-family: inherit;
+}
+.ic-success__btn:hover { background: #ea580c; transform: translateY(-2px); }
+.ic-success:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ic-send-spinner, .ic-send-progress__fill, .ic-success.is-visible,
+  .ic-success.is-visible .ic-success__ring,
+  .ic-success.is-visible .ic-success__check { animation: none !important; }
+  .ic-success__ring, .ic-success__check { stroke-dashoffset: 0; }
+  .ic-send-progress__fill { transition: none; }
+}
