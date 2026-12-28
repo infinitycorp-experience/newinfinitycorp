@@ -27,6 +27,12 @@
 <link rel="stylesheet" href="css/whatsapp.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/form.css" media="print" onload="this.media='all'">
 
+<!-- CSS crítico anti-flash: modal nasce escondido antes do form.css assíncrono -->
+<style>
+  .modal-overlay{opacity:0;visibility:hidden;pointer-events:none}
+  .modal-overlay.is-open{opacity:1;visibility:visible;pointer-events:auto}
+</style>
+
 </head>
 
 <body>
