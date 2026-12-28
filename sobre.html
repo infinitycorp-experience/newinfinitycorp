@@ -507,6 +507,10 @@
     </div>
 
     <form class="modal-form" id="quoteForm">
+      <!-- Honeypot anti-spam: invisível para humanos, robôs preenchem e são ignorados -->
+      <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;">
+        <label>Não preencha este campo<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
       <div class="form-row">
         <div class="form-group">
           <label for="modalNome">Seu Nome <span>*</span></label>
