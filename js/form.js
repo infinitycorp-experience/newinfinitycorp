@@ -94,8 +94,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 6. EXPERIÊNCIA DE ENVIO: barra de progresso, tela de sucesso
-  // com SVG animado e contagem regressiva de fechamento (5s).
-  const SUCESSO_SEGUNDOS = 5;
+  // com SVG animado e contagem regressiva de fechamento (7s).
+  const SUCESSO_SEGUNDOS = 7;
   const container = modal.querySelector('.modal-container');
   let sucessoTimer = null;
   let sucessoInterval = null;
@@ -129,6 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.__icResetSucesso = function () {
     limparTimersSucesso();
     painelSucesso.classList.remove('is-visible');
+    if (container) container.classList.remove('ic-success-open');
     if (form) form.reset();
     const feedback = document.getElementById('modalFeedback');
     if (feedback) {
@@ -142,6 +143,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Reinicia as animações do SVG a cada envio
     painelSucesso.classList.remove('is-visible');
     void painelSucesso.offsetWidth;
+    // Esconde formulário e cabeçalho (inclusive o botão Enviar)
+    // enquanto o sucesso estiver visível; o reset restaura tudo.
+    if (container) {
+      container.classList.add('ic-success-open');
+      container.scrollTop = 0;
+    }
     painelSucesso.classList.add('is-visible');
     painelSucesso.focus({ preventScroll: true });
 
